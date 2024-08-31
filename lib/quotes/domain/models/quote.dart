@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:quotability/quotes/domain/turn.dart';
+import 'package:quotability/quotes/domain/models/turn.dart';
 
 part 'quote.freezed.dart';
 
