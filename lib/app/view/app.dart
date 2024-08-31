@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:qoutability/counter/counter.dart';
-import 'package:qoutability/l10n/l10n.dart';
+import 'package:quotability/counter/counter.dart';
+import 'package:quotability/l10n/l10n.dart';
 
 class App extends StatelessWidget {
   const App({super.key});

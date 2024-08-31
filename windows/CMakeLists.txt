@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.14)
-project(qoutability LANGUAGES CXX)
+project(quotability LANGUAGES CXX)
 
-set(BINARY_NAME "qoutability")
+set(BINARY_NAME "quotability")
 
 cmake_policy(SET CMP0063 NEW)
 

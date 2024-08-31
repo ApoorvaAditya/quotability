@@ -1,4 +1,4 @@
-name: qoutability
+name: quotability
 
 concurrency:
   group: $-$

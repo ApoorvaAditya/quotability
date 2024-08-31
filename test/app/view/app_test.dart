@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qoutability/app/app.dart';
-import 'package:qoutability/counter/counter.dart';
+import 'package:quotability/app/app.dart';
+import 'package:quotability/counter/counter.dart';
 
 void main() {
   group('App', () {

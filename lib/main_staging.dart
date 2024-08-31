@@ -1,5 +1,5 @@
-import 'package:qoutability/app/app.dart';
-import 'package:qoutability/bootstrap.dart';
+import 'package:quotability/app/app.dart';
+import 'package:quotability/bootstrap.dart';
 
 void main() {
   bootstrap(() => const App());

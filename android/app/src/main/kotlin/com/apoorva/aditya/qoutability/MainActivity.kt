@@ -1,4 +1,4 @@
-package com.apoorva.aditya.qoutability
+package com.apoorva.aditya.quotability
 
 import io.flutter.embedding.android.FlutterActivity
 
