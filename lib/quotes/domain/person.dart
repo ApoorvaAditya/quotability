@@ -1,0 +1,11 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'person.freezed.dart';
+
+@freezed
+class Person with _$Person {
+  factory Person({
+    required String id,
+    required String name,
+  }) = _Person;
+}
