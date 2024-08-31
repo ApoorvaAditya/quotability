@@ -9,10 +9,12 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
   QuotesBloc() : super(const QuotesState.initial()) {
     on<QuotesEvent>((event, emit) {
       event.map(
-        addQuoteClicked: (e) {
-          emit(const QuotesState.addingQuote());
-        },
+        addQuoteClicked: (event) => _onAddQuoteClicked(event, emit),
       );
     });
+  }
+
+  void _onAddQuoteClicked(_AddQuoteClicked _, Emitter<QuotesState> emit) {
+    emit(const QuotesState.addingQuote());
   }
 }
