@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quotability/quotes/presentation/presentation.dart';
+import 'package:quotability/quotes/presentation/view/quotes_screen/widgets/widgets.dart';
+
+class QuotesScreen extends StatelessWidget {
+  const QuotesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => QuotesBloc(),
+      child: const QuotesView(),
+    );
+  }
+}
+
+class QuotesView extends StatelessWidget {
+  const QuotesView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Quotability'),
+      ),
+      body: const Column(
+        children: [
+          AddQuoteCard(),
+        ],
+      ),
+      floatingActionButton: const AddQuoteFloatingActionButton(),
+    );
+  }
+}
