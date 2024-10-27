@@ -13,11 +13,17 @@ class AddQuoteCard extends StatefulWidget {
 class _AddQuoteCardState extends State<AddQuoteCard> {
   final TextEditingController _quoteController = TextEditingController();
   final TextEditingController _sayerController = TextEditingController();
+  final TextEditingController _verbController = TextEditingController();
+  final TextEditingController _saidToController = TextEditingController();
+  final TextEditingController _contextController = TextEditingController();
 
   @override
   void dispose() {
     _quoteController.dispose();
     _sayerController.dispose();
+    _verbController.dispose();
+    _saidToController.dispose();
+    _contextController.dispose();
     super.dispose();
   }
 
@@ -29,7 +35,7 @@ class _AddQuoteCardState extends State<AddQuoteCard> {
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSizes.size16,
-              vertical: AppSizes.size8,
+              vertical: AppSizes.size16,
             ),
             child: Form(
               child: Column(
@@ -70,9 +76,12 @@ class _AddQuoteCardState extends State<AddQuoteCard> {
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
                     children: [
                       IntrinsicWidth(
                         child: TextFormField(
+                          controller: _verbController,
                           decoration: InputDecoration.collapsed(
                             hintText: 'said',
                             hintStyle: Theme.of(context)
@@ -87,11 +96,53 @@ class _AddQuoteCardState extends State<AddQuoteCard> {
                           ),
                           maxLines: null,
                           style: Theme.of(context).textTheme.titleMedium,
-                          textAlign: TextAlign.center,
+                          textAlign: TextAlign.end,
+                          textInputAction: TextInputAction.done,
+                        ),
+                      ),
+                      Text(
+                        ' to ',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      IntrinsicWidth(
+                        child: TextFormField(
+                          controller: _saidToController,
+                          decoration: InputDecoration.collapsed(
+                            hintText: 'someone',
+                            hintStyle: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimaryContainer
+                                      .withAlpha(128),
+                                ),
+                          ),
+                          maxLines: null,
+                          style: Theme.of(context).textTheme.titleMedium,
+                          textAlign: TextAlign.end,
                           textInputAction: TextInputAction.done,
                         ),
                       ),
                     ],
+                  ),
+                  TextFormField(
+                    controller: _contextController,
+                    decoration: InputDecoration.collapsed(
+                      hintText: 'when...',
+                      hintStyle:
+                          Theme.of(context).textTheme.titleMedium?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onPrimaryContainer
+                                    .withAlpha(128),
+                              ),
+                    ),
+                    inputFormatters: [PrefixTextInputFormatter(prefix: '- ')],
+                    style: Theme.of(context).textTheme.titleMedium,
+                    textAlign: TextAlign.end,
+                    textInputAction: TextInputAction.next,
                   ),
                 ],
               ),
