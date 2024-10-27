@@ -1,10 +1,105 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quotability/common/common.dart';
+import 'package:quotability/quotes/presentation/presentation.dart';
 
-class AddQuoteCard extends StatelessWidget {
+class AddQuoteCard extends StatefulWidget {
   const AddQuoteCard({super.key});
 
   @override
+  State<AddQuoteCard> createState() => _AddQuoteCardState();
+}
+
+class _AddQuoteCardState extends State<AddQuoteCard> {
+  final TextEditingController _quoteController = TextEditingController();
+  final TextEditingController _sayerController = TextEditingController();
+
+  @override
+  void dispose() {
+    _quoteController.dispose();
+    _sayerController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return context.select<QuotesBloc, Widget>(
+      (bloc) => bloc.state.maybeWhen(
+        addingQuote: () => Card(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSizes.size16,
+              vertical: AppSizes.size8,
+            ),
+            child: Form(
+              child: Column(
+                children: [
+                  TextFormField(
+                    controller: _quoteController,
+                    decoration: InputDecoration.collapsed(
+                      hintText: 'Quote',
+                      hintStyle:
+                          Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onPrimaryContainer
+                                    .withAlpha(128),
+                              ),
+                    ),
+                    maxLines: null,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                    textAlign: TextAlign.center,
+                    textInputAction: TextInputAction.next,
+                  ),
+                  TextFormField(
+                    controller: _sayerController,
+                    decoration: InputDecoration.collapsed(
+                      hintText: '- Anonymous',
+                      hintStyle:
+                          Theme.of(context).textTheme.titleMedium?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onPrimaryContainer
+                                    .withAlpha(128),
+                              ),
+                    ),
+                    inputFormatters: [PrefixTextInputFormatter(prefix: '- ')],
+                    style: Theme.of(context).textTheme.titleMedium,
+                    textAlign: TextAlign.end,
+                    textInputAction: TextInputAction.next,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      IntrinsicWidth(
+                        child: TextFormField(
+                          decoration: InputDecoration.collapsed(
+                            hintText: 'said',
+                            hintStyle: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimaryContainer
+                                      .withAlpha(128),
+                                ),
+                          ),
+                          maxLines: null,
+                          style: Theme.of(context).textTheme.titleMedium,
+                          textAlign: TextAlign.center,
+                          textInputAction: TextInputAction.done,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        orElse: () => const SizedBox.shrink(),
+      ),
+    );
   }
 }
