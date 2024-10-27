@@ -66,6 +66,11 @@ class _AddQuoteCardState extends State<AddQuoteCard>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return BlocListener<QuotesBloc, QuotesState>(
+      listenWhen: (previous, current) => [
+        const QuotesState.addQuoteInProgress(),
+        const QuotesState.addQuoteCancel(),
+        const QuotesState.addQuoteConfirm(),
+      ].contains(current),
       listener: (context, state) {
         state.maybeWhen(
           addQuoteInProgress: () {
