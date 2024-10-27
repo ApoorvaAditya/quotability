@@ -10,12 +10,14 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(
+        brightness: Brightness.light,
         primaryColor: AppColors.primary,
         colorScheme: const ColorScheme.light(
           primary: AppColors.primary,
           onPrimary: AppColors.onPrimary,
           primaryContainer: AppColors.primaryContainer,
           onPrimaryContainer: AppColors.onPrimaryContainer,
+          secondary: AppColors.secondary,
         ),
         appBarTheme: const AppBarTheme(
           backgroundColor: AppColors.primary,
@@ -24,11 +26,16 @@ class App extends StatelessWidget {
         ),
         cardTheme: CardTheme(
           color: AppColors.primaryContainer,
-          elevation: AppSizes.size2,
-          margin: const EdgeInsets.all(AppSizes.size4),
+          elevation: AppSizes.size0,
+          margin: const EdgeInsets.symmetric(horizontal: AppSizes.size16),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSizes.size8),
           ),
+        ),
+        textSelectionTheme: TextSelectionThemeData(
+          cursorColor: AppColors.onPrimary,
+          selectionColor: AppColors.onPrimary.withAlpha(50),
+          selectionHandleColor: AppColors.onPrimary,
         ),
         useMaterial3: true,
       ),
