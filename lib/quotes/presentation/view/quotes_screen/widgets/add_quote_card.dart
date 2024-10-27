@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quotability/common/common.dart';
+import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/quotes/presentation/presentation.dart';
 
 class AddQuoteCard extends StatefulWidget {
@@ -50,6 +51,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return BlocListener<QuotesBloc, QuotesState>(
       listener: (context, state) {
         state.maybeWhen(
@@ -87,7 +89,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                   TextFormField(
                     controller: _quoteController,
                     decoration: InputDecoration.collapsed(
-                      hintText: 'Quote',
+                      hintText: l10n.quoteTextFieldHint,
                       hintStyle:
                           Theme.of(context).textTheme.headlineSmall?.copyWith(
                                 color: Theme.of(context)
@@ -104,7 +106,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                   TextFormField(
                     controller: _sayerController,
                     decoration: InputDecoration.collapsed(
-                      hintText: '- Anonymous',
+                      hintText: l10n.authorTextFieldHint,
                       hintStyle:
                           Theme.of(context).textTheme.titleMedium?.copyWith(
                                 color: Theme.of(context)
@@ -127,7 +129,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                         child: TextFormField(
                           controller: _verbController,
                           decoration: InputDecoration.collapsed(
-                            hintText: 'said',
+                            hintText: l10n.verbTextFieldHint,
                             hintStyle: Theme.of(context)
                                 .textTheme
                                 .titleMedium
@@ -145,14 +147,14 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                         ),
                       ),
                       Text(
-                        ' to ',
+                        l10n.verbSaidToConjunction,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       IntrinsicWidth(
                         child: TextFormField(
                           controller: _saidToController,
                           decoration: InputDecoration.collapsed(
-                            hintText: 'someone',
+                            hintText: l10n.saidToTextFieldHint,
                             hintStyle: Theme.of(context)
                                 .textTheme
                                 .titleMedium
@@ -174,7 +176,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                   TextFormField(
                     controller: _contextController,
                     decoration: InputDecoration.collapsed(
-                      hintText: 'when...',
+                      hintText: l10n.contextTextFieldHint,
                       hintStyle:
                           Theme.of(context).textTheme.titleMedium?.copyWith(
                                 color: Theme.of(context)

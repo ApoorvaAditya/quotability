@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/quotes/presentation/presentation.dart';
 import 'package:quotability/quotes/presentation/view/quotes_screen/widgets/app_bar_button.dart';
 
@@ -10,8 +11,9 @@ class ConfirmAddingQuoteButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AppBarButton(
-      text: 'Confirm',
+      text: l10n.confirmButtonText,
       onPressed: () {
         final quotesBloc = context.read<QuotesBloc>();
         quotesBloc.state.maybeWhen(

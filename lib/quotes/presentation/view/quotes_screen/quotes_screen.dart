@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/quotes/presentation/presentation.dart';
 import 'package:quotability/quotes/presentation/view/quotes_screen/widgets/widgets.dart';
 
@@ -20,12 +21,14 @@ class QuotesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.primary.withAlpha(255),
       appBar: AppBar(
         leadingWidth: 80,
         leading: const CancelAddingQuoteButton(),
-        title: const Text('Quotability'),
+        title: Text(l10n.quotabilityAppBarTitle),
         actions: const [
           ConfirmAddingQuoteButton(),
         ],

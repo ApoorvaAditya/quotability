@@ -3,5 +3,41 @@
     "counterAppBarTitle": "Counter",
     "@counterAppBarTitle": {
         "description": "Text shown in the AppBar of the Counter Page"
+    },
+    "quotabilityAppBarTitle": "Quotability",
+    "@quotabilityAppBarTitle": {
+        "description": "Text shown in the AppBar of the Quotes Page"
+    },
+    "cancelButtonText": "Cancel",
+    "@cancelButtonText": {
+        "description": "Text shown in the Cancel Button"
+    },
+    "confirmButtonText": "Confirm",
+    "@confirmButtonText": {
+        "description": "Text shown in the Confirm Button"
+    },
+    "quoteTextFieldHint": "Quote",
+    "@quoteTextFieldHint": {
+        "description": "Hint text shown in the Quote TextField"
+    },
+    "authorTextFieldHint": "- Anonymous",
+    "@authorTextFieldHint": {
+        "description": "Hint text shown in the Author TextField, should be prefixed by '- '"
+    },
+    "verbTextFieldHint": "said",
+    "@verbTextFieldHint": {
+        "description": "Hint text shown in the Verb TextField. Should be the natural follow up to the Author's name"
+    },
+    "verbSaidToConjunction": " to ",
+    "@verbSaidToConjunction": {
+        "description": "Conjunction used to connect the verb and the person the quote was said to. Should have spaces on both sides"
+    },
+    "saidToTextFieldHint": "someone",
+    "@saidToTextFieldHint": {
+        "description": "Hint text shown in the Said To TextField"
+    },
+    "contextTextFieldHint": "when...",
+    "@contextTextFieldHint": {
+        "description": "Hint text shown in the Context TextField. Should be a natural follow up to the Said To TextField and should trail off to show that the user can continue the sentence"
     }
 }
