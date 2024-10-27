@@ -21,6 +21,7 @@ class QuotesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.primary.withAlpha(255),
       appBar: AppBar(
         title: const Text('Quotability'),
       ),
