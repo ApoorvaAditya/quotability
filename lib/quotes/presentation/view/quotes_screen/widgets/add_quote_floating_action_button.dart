@@ -13,7 +13,7 @@ class AddQuoteFloatingActionButton extends StatelessWidget {
     return AnimatedScale(
       scale: context.select<QuotesBloc, double>(
         (bloc) => bloc.state.maybeWhen(
-          addingQuote: () => 0.0,
+          addQuoteInProgress: () => 0.0,
           orElse: () => 1.0,
         ),
       ),

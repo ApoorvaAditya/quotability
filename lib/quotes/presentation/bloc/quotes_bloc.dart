@@ -17,7 +17,7 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
   }
 
   void _onAddQuoteClicked(_AddQuoteClicked _, Emitter<QuotesState> emit) {
-    emit(const QuotesState.addingQuote());
+    emit(const QuotesState.addQuoteInProgress());
   }
 
   void _onCancelAddingQuote(_CancelAddingQuote _, Emitter<QuotesState> emit) {

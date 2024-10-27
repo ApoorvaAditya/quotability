@@ -421,38 +421,50 @@ mixin _$QuotesState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() addingQuote,
+    required TResult Function() addQuoteInProgress,
+    required TResult Function() addQuoteCancel,
+    required TResult Function() addQuoteConfirm,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? addingQuote,
+    TResult? Function()? addQuoteInProgress,
+    TResult? Function()? addQuoteCancel,
+    TResult? Function()? addQuoteConfirm,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? addingQuote,
+    TResult Function()? addQuoteInProgress,
+    TResult Function()? addQuoteCancel,
+    TResult Function()? addQuoteConfirm,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_AddingQuote value) addingQuote,
+    required TResult Function(_AddQuoteInProgress value) addQuoteInProgress,
+    required TResult Function(_AddQuoteCancel value) addQuoteCancel,
+    required TResult Function(_AddQuoteConfirm value) addQuoteConfirm,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_AddingQuote value)? addingQuote,
+    TResult? Function(_AddQuoteInProgress value)? addQuoteInProgress,
+    TResult? Function(_AddQuoteCancel value)? addQuoteCancel,
+    TResult? Function(_AddQuoteConfirm value)? addQuoteConfirm,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_AddingQuote value)? addingQuote,
+    TResult Function(_AddQuoteInProgress value)? addQuoteInProgress,
+    TResult Function(_AddQuoteCancel value)? addQuoteCancel,
+    TResult Function(_AddQuoteConfirm value)? addQuoteConfirm,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -521,7 +533,9 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() addingQuote,
+    required TResult Function() addQuoteInProgress,
+    required TResult Function() addQuoteCancel,
+    required TResult Function() addQuoteConfirm,
   }) {
     return initial();
   }
@@ -530,7 +544,9 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? addingQuote,
+    TResult? Function()? addQuoteInProgress,
+    TResult? Function()? addQuoteCancel,
+    TResult? Function()? addQuoteConfirm,
   }) {
     return initial?.call();
   }
@@ -539,7 +555,9 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? addingQuote,
+    TResult Function()? addQuoteInProgress,
+    TResult Function()? addQuoteCancel,
+    TResult Function()? addQuoteConfirm,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -552,7 +570,9 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_AddingQuote value) addingQuote,
+    required TResult Function(_AddQuoteInProgress value) addQuoteInProgress,
+    required TResult Function(_AddQuoteCancel value) addQuoteCancel,
+    required TResult Function(_AddQuoteConfirm value) addQuoteConfirm,
   }) {
     return initial(this);
   }
@@ -561,7 +581,9 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_AddingQuote value)? addingQuote,
+    TResult? Function(_AddQuoteInProgress value)? addQuoteInProgress,
+    TResult? Function(_AddQuoteCancel value)? addQuoteCancel,
+    TResult? Function(_AddQuoteConfirm value)? addQuoteConfirm,
   }) {
     return initial?.call(this);
   }
@@ -570,7 +592,9 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_AddingQuote value)? addingQuote,
+    TResult Function(_AddQuoteInProgress value)? addQuoteInProgress,
+    TResult Function(_AddQuoteCancel value)? addQuoteCancel,
+    TResult Function(_AddQuoteConfirm value)? addQuoteConfirm,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -585,18 +609,18 @@ abstract class _Initial implements QuotesState {
 }
 
 /// @nodoc
-abstract class _$$AddingQuoteImplCopyWith<$Res> {
-  factory _$$AddingQuoteImplCopyWith(
-          _$AddingQuoteImpl value, $Res Function(_$AddingQuoteImpl) then) =
-      __$$AddingQuoteImplCopyWithImpl<$Res>;
+abstract class _$$AddQuoteInProgressImplCopyWith<$Res> {
+  factory _$$AddQuoteInProgressImplCopyWith(_$AddQuoteInProgressImpl value,
+          $Res Function(_$AddQuoteInProgressImpl) then) =
+      __$$AddQuoteInProgressImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$AddingQuoteImplCopyWithImpl<$Res>
-    extends _$QuotesStateCopyWithImpl<$Res, _$AddingQuoteImpl>
-    implements _$$AddingQuoteImplCopyWith<$Res> {
-  __$$AddingQuoteImplCopyWithImpl(
-      _$AddingQuoteImpl _value, $Res Function(_$AddingQuoteImpl) _then)
+class __$$AddQuoteInProgressImplCopyWithImpl<$Res>
+    extends _$QuotesStateCopyWithImpl<$Res, _$AddQuoteInProgressImpl>
+    implements _$$AddQuoteInProgressImplCopyWith<$Res> {
+  __$$AddQuoteInProgressImplCopyWithImpl(_$AddQuoteInProgressImpl _value,
+      $Res Function(_$AddQuoteInProgressImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of QuotesState
@@ -605,18 +629,18 @@ class __$$AddingQuoteImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$AddingQuoteImpl implements _AddingQuote {
-  const _$AddingQuoteImpl();
+class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
+  const _$AddQuoteInProgressImpl();
 
   @override
   String toString() {
-    return 'QuotesState.addingQuote()';
+    return 'QuotesState.addQuoteInProgress()';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$AddingQuoteImpl);
+        (other.runtimeType == runtimeType && other is _$AddQuoteInProgressImpl);
   }
 
   @override
@@ -626,29 +650,35 @@ class _$AddingQuoteImpl implements _AddingQuote {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function() addingQuote,
+    required TResult Function() addQuoteInProgress,
+    required TResult Function() addQuoteCancel,
+    required TResult Function() addQuoteConfirm,
   }) {
-    return addingQuote();
+    return addQuoteInProgress();
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function()? addingQuote,
+    TResult? Function()? addQuoteInProgress,
+    TResult? Function()? addQuoteCancel,
+    TResult? Function()? addQuoteConfirm,
   }) {
-    return addingQuote?.call();
+    return addQuoteInProgress?.call();
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function()? addingQuote,
+    TResult Function()? addQuoteInProgress,
+    TResult Function()? addQuoteCancel,
+    TResult Function()? addQuoteConfirm,
     required TResult orElse(),
   }) {
-    if (addingQuote != null) {
-      return addingQuote();
+    if (addQuoteInProgress != null) {
+      return addQuoteInProgress();
     }
     return orElse();
   }
@@ -657,34 +687,274 @@ class _$AddingQuoteImpl implements _AddingQuote {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
-    required TResult Function(_AddingQuote value) addingQuote,
+    required TResult Function(_AddQuoteInProgress value) addQuoteInProgress,
+    required TResult Function(_AddQuoteCancel value) addQuoteCancel,
+    required TResult Function(_AddQuoteConfirm value) addQuoteConfirm,
   }) {
-    return addingQuote(this);
+    return addQuoteInProgress(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
-    TResult? Function(_AddingQuote value)? addingQuote,
+    TResult? Function(_AddQuoteInProgress value)? addQuoteInProgress,
+    TResult? Function(_AddQuoteCancel value)? addQuoteCancel,
+    TResult? Function(_AddQuoteConfirm value)? addQuoteConfirm,
   }) {
-    return addingQuote?.call(this);
+    return addQuoteInProgress?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
-    TResult Function(_AddingQuote value)? addingQuote,
+    TResult Function(_AddQuoteInProgress value)? addQuoteInProgress,
+    TResult Function(_AddQuoteCancel value)? addQuoteCancel,
+    TResult Function(_AddQuoteConfirm value)? addQuoteConfirm,
     required TResult orElse(),
   }) {
-    if (addingQuote != null) {
-      return addingQuote(this);
+    if (addQuoteInProgress != null) {
+      return addQuoteInProgress(this);
     }
     return orElse();
   }
 }
 
-abstract class _AddingQuote implements QuotesState {
-  const factory _AddingQuote() = _$AddingQuoteImpl;
+abstract class _AddQuoteInProgress implements QuotesState {
+  const factory _AddQuoteInProgress() = _$AddQuoteInProgressImpl;
+}
+
+/// @nodoc
+abstract class _$$AddQuoteCancelImplCopyWith<$Res> {
+  factory _$$AddQuoteCancelImplCopyWith(_$AddQuoteCancelImpl value,
+          $Res Function(_$AddQuoteCancelImpl) then) =
+      __$$AddQuoteCancelImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AddQuoteCancelImplCopyWithImpl<$Res>
+    extends _$QuotesStateCopyWithImpl<$Res, _$AddQuoteCancelImpl>
+    implements _$$AddQuoteCancelImplCopyWith<$Res> {
+  __$$AddQuoteCancelImplCopyWithImpl(
+      _$AddQuoteCancelImpl _value, $Res Function(_$AddQuoteCancelImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of QuotesState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$AddQuoteCancelImpl implements _AddQuoteCancel {
+  const _$AddQuoteCancelImpl();
+
+  @override
+  String toString() {
+    return 'QuotesState.addQuoteCancel()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$AddQuoteCancelImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() addQuoteInProgress,
+    required TResult Function() addQuoteCancel,
+    required TResult Function() addQuoteConfirm,
+  }) {
+    return addQuoteCancel();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? addQuoteInProgress,
+    TResult? Function()? addQuoteCancel,
+    TResult? Function()? addQuoteConfirm,
+  }) {
+    return addQuoteCancel?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? addQuoteInProgress,
+    TResult Function()? addQuoteCancel,
+    TResult Function()? addQuoteConfirm,
+    required TResult orElse(),
+  }) {
+    if (addQuoteCancel != null) {
+      return addQuoteCancel();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_AddQuoteInProgress value) addQuoteInProgress,
+    required TResult Function(_AddQuoteCancel value) addQuoteCancel,
+    required TResult Function(_AddQuoteConfirm value) addQuoteConfirm,
+  }) {
+    return addQuoteCancel(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_AddQuoteInProgress value)? addQuoteInProgress,
+    TResult? Function(_AddQuoteCancel value)? addQuoteCancel,
+    TResult? Function(_AddQuoteConfirm value)? addQuoteConfirm,
+  }) {
+    return addQuoteCancel?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_AddQuoteInProgress value)? addQuoteInProgress,
+    TResult Function(_AddQuoteCancel value)? addQuoteCancel,
+    TResult Function(_AddQuoteConfirm value)? addQuoteConfirm,
+    required TResult orElse(),
+  }) {
+    if (addQuoteCancel != null) {
+      return addQuoteCancel(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _AddQuoteCancel implements QuotesState {
+  const factory _AddQuoteCancel() = _$AddQuoteCancelImpl;
+}
+
+/// @nodoc
+abstract class _$$AddQuoteConfirmImplCopyWith<$Res> {
+  factory _$$AddQuoteConfirmImplCopyWith(_$AddQuoteConfirmImpl value,
+          $Res Function(_$AddQuoteConfirmImpl) then) =
+      __$$AddQuoteConfirmImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AddQuoteConfirmImplCopyWithImpl<$Res>
+    extends _$QuotesStateCopyWithImpl<$Res, _$AddQuoteConfirmImpl>
+    implements _$$AddQuoteConfirmImplCopyWith<$Res> {
+  __$$AddQuoteConfirmImplCopyWithImpl(
+      _$AddQuoteConfirmImpl _value, $Res Function(_$AddQuoteConfirmImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of QuotesState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
+  const _$AddQuoteConfirmImpl();
+
+  @override
+  String toString() {
+    return 'QuotesState.addQuoteConfirm()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$AddQuoteConfirmImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() addQuoteInProgress,
+    required TResult Function() addQuoteCancel,
+    required TResult Function() addQuoteConfirm,
+  }) {
+    return addQuoteConfirm();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? addQuoteInProgress,
+    TResult? Function()? addQuoteCancel,
+    TResult? Function()? addQuoteConfirm,
+  }) {
+    return addQuoteConfirm?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? addQuoteInProgress,
+    TResult Function()? addQuoteCancel,
+    TResult Function()? addQuoteConfirm,
+    required TResult orElse(),
+  }) {
+    if (addQuoteConfirm != null) {
+      return addQuoteConfirm();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_AddQuoteInProgress value) addQuoteInProgress,
+    required TResult Function(_AddQuoteCancel value) addQuoteCancel,
+    required TResult Function(_AddQuoteConfirm value) addQuoteConfirm,
+  }) {
+    return addQuoteConfirm(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_AddQuoteInProgress value)? addQuoteInProgress,
+    TResult? Function(_AddQuoteCancel value)? addQuoteCancel,
+    TResult? Function(_AddQuoteConfirm value)? addQuoteConfirm,
+  }) {
+    return addQuoteConfirm?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_AddQuoteInProgress value)? addQuoteInProgress,
+    TResult Function(_AddQuoteCancel value)? addQuoteCancel,
+    TResult Function(_AddQuoteConfirm value)? addQuoteConfirm,
+    required TResult orElse(),
+  }) {
+    if (addQuoteConfirm != null) {
+      return addQuoteConfirm(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _AddQuoteConfirm implements QuotesState {
+  const factory _AddQuoteConfirm() = _$AddQuoteConfirmImpl;
 }

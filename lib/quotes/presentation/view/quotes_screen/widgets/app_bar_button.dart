@@ -21,7 +21,7 @@ class AppBarButton extends StatelessWidget {
         duration: AppDurations.animationDuration,
         opacity: context.select<QuotesBloc, double>(
           (bloc) => bloc.state.maybeWhen(
-            addingQuote: () => 1.0,
+            addQuoteInProgress: () => 1.0,
             orElse: () => 0.0,
           ),
         ),
