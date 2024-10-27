@@ -13,9 +13,13 @@ class CancelAddingQuoteButton extends StatelessWidget {
     return AppBarButton(
       text: 'Cancel',
       onPressed: () {
-        context
-            .read<QuotesBloc>()
-            .add(const QuotesEvent.addQuoteCancelClicked());
+        final quotesBloc = context.read<QuotesBloc>();
+        quotesBloc.state.maybeWhen(
+          addQuoteInProgress: () {
+            quotesBloc.add(const QuotesEvent.addQuoteCancelClicked());
+          },
+          orElse: () {},
+        );
       },
     );
   }

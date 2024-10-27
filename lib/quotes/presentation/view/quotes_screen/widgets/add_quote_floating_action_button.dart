@@ -20,7 +20,13 @@ class AddQuoteFloatingActionButton extends StatelessWidget {
       duration: AppDurations.animationDuration,
       child: FloatingActionButton(
         onPressed: () {
-          context.read<QuotesBloc>().add(const QuotesEvent.addQuoteClicked());
+          final quotesBloc = context.read<QuotesBloc>();
+          quotesBloc.state.maybeMap(
+            initial: (_) {
+              quotesBloc.add(const QuotesEvent.addQuoteClicked());
+            },
+            orElse: () {},
+          );
         },
         child: const Icon(Icons.add),
       ),
