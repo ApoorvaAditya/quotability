@@ -17,7 +17,7 @@ final _privateConstructorUsedError = UnsupportedError(
 /// @nodoc
 mixin _$Quote {
   String get id => throw _privateConstructorUsedError;
-  List<Turn> get quote => throw _privateConstructorUsedError;
+  List<Turn> get turns => throw _privateConstructorUsedError;
   DateTime get dateCreated => throw _privateConstructorUsedError;
 
   /// Create a copy of Quote
@@ -31,7 +31,7 @@ abstract class $QuoteCopyWith<$Res> {
   factory $QuoteCopyWith(Quote value, $Res Function(Quote) then) =
       _$QuoteCopyWithImpl<$Res, Quote>;
   @useResult
-  $Res call({String id, List<Turn> quote, DateTime dateCreated});
+  $Res call({String id, List<Turn> turns, DateTime dateCreated});
 }
 
 /// @nodoc
@@ -50,7 +50,7 @@ class _$QuoteCopyWithImpl<$Res, $Val extends Quote>
   @override
   $Res call({
     Object? id = null,
-    Object? quote = null,
+    Object? turns = null,
     Object? dateCreated = null,
   }) {
     return _then(_value.copyWith(
@@ -58,9 +58,9 @@ class _$QuoteCopyWithImpl<$Res, $Val extends Quote>
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as String,
-      quote: null == quote
-          ? _value.quote
-          : quote // ignore: cast_nullable_to_non_nullable
+      turns: null == turns
+          ? _value.turns
+          : turns // ignore: cast_nullable_to_non_nullable
               as List<Turn>,
       dateCreated: null == dateCreated
           ? _value.dateCreated
@@ -77,7 +77,7 @@ abstract class _$$QuoteImplCopyWith<$Res> implements $QuoteCopyWith<$Res> {
       __$$QuoteImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, List<Turn> quote, DateTime dateCreated});
+  $Res call({String id, List<Turn> turns, DateTime dateCreated});
 }
 
 /// @nodoc
@@ -94,7 +94,7 @@ class __$$QuoteImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? quote = null,
+    Object? turns = null,
     Object? dateCreated = null,
   }) {
     return _then(_$QuoteImpl(
@@ -102,9 +102,9 @@ class __$$QuoteImplCopyWithImpl<$Res>
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as String,
-      quote: null == quote
-          ? _value._quote
-          : quote // ignore: cast_nullable_to_non_nullable
+      turns: null == turns
+          ? _value._turns
+          : turns // ignore: cast_nullable_to_non_nullable
               as List<Turn>,
       dateCreated: null == dateCreated
           ? _value.dateCreated
@@ -119,18 +119,18 @@ class __$$QuoteImplCopyWithImpl<$Res>
 class _$QuoteImpl implements _Quote {
   _$QuoteImpl(
       {required this.id,
-      required final List<Turn> quote,
+      required final List<Turn> turns,
       required this.dateCreated})
-      : _quote = quote;
+      : _turns = turns;
 
   @override
   final String id;
-  final List<Turn> _quote;
+  final List<Turn> _turns;
   @override
-  List<Turn> get quote {
-    if (_quote is EqualUnmodifiableListView) return _quote;
+  List<Turn> get turns {
+    if (_turns is EqualUnmodifiableListView) return _turns;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_quote);
+    return EqualUnmodifiableListView(_turns);
   }
 
   @override
@@ -138,7 +138,7 @@ class _$QuoteImpl implements _Quote {
 
   @override
   String toString() {
-    return 'Quote(id: $id, quote: $quote, dateCreated: $dateCreated)';
+    return 'Quote(id: $id, turns: $turns, dateCreated: $dateCreated)';
   }
 
   @override
@@ -147,14 +147,14 @@ class _$QuoteImpl implements _Quote {
         (other.runtimeType == runtimeType &&
             other is _$QuoteImpl &&
             (identical(other.id, id) || other.id == id) &&
-            const DeepCollectionEquality().equals(other._quote, _quote) &&
+            const DeepCollectionEquality().equals(other._turns, _turns) &&
             (identical(other.dateCreated, dateCreated) ||
                 other.dateCreated == dateCreated));
   }
 
   @override
   int get hashCode => Object.hash(runtimeType, id,
-      const DeepCollectionEquality().hash(_quote), dateCreated);
+      const DeepCollectionEquality().hash(_turns), dateCreated);
 
   /// Create a copy of Quote
   /// with the given fields replaced by the non-null parameter values.
@@ -168,13 +168,13 @@ class _$QuoteImpl implements _Quote {
 abstract class _Quote implements Quote {
   factory _Quote(
       {required final String id,
-      required final List<Turn> quote,
+      required final List<Turn> turns,
       required final DateTime dateCreated}) = _$QuoteImpl;
 
   @override
   String get id;
   @override
-  List<Turn> get quote;
+  List<Turn> get turns;
   @override
   DateTime get dateCreated;
 

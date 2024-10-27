@@ -7,7 +7,7 @@ part 'quote.freezed.dart';
 class Quote with _$Quote {
   factory Quote({
     required String id,
-    required List<Turn> quote,
+    required List<Turn> turns,
     required DateTime dateCreated,
   }) = _Quote;
 }
