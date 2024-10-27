@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quotability/common/common.dart';
 import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/quotes/presentation/presentation.dart';
+import 'package:quotability/quotes/presentation/view/quotes_screen/widgets/add_quote_card/add_quote_card_text_form_field.dart';
 
 class AddQuoteCard extends StatefulWidget {
   const AddQuoteCard({super.key});
@@ -86,39 +87,16 @@ class _AddQuoteCardState extends State<AddQuoteCard>
             child: Form(
               child: Column(
                 children: [
-                  TextFormField(
+                  AddQuoteCardTextFormField(
                     controller: _quoteController,
-                    decoration: InputDecoration.collapsed(
-                      hintText: l10n.quoteTextFieldHint,
-                      hintStyle:
-                          Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onPrimaryContainer
-                                    .withAlpha(128),
-                              ),
-                    ),
-                    maxLines: null,
+                    hintText: l10n.quoteTextFieldHint,
                     style: Theme.of(context).textTheme.headlineSmall,
                     textAlign: TextAlign.center,
-                    textInputAction: TextInputAction.next,
                   ),
-                  TextFormField(
+                  AddQuoteCardTextFormField(
                     controller: _sayerController,
-                    decoration: InputDecoration.collapsed(
-                      hintText: l10n.authorTextFieldHint,
-                      hintStyle:
-                          Theme.of(context).textTheme.titleMedium?.copyWith(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onPrimaryContainer
-                                    .withAlpha(128),
-                              ),
-                    ),
+                    hintText: l10n.authorTextFieldHint,
                     inputFormatters: [PrefixTextInputFormatter(prefix: '- ')],
-                    style: Theme.of(context).textTheme.titleMedium,
-                    textAlign: TextAlign.end,
-                    textInputAction: TextInputAction.next,
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -126,24 +104,9 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                     textBaseline: TextBaseline.alphabetic,
                     children: [
                       IntrinsicWidth(
-                        child: TextFormField(
+                        child: AddQuoteCardTextFormField(
                           controller: _verbController,
-                          decoration: InputDecoration.collapsed(
-                            hintText: l10n.verbTextFieldHint,
-                            hintStyle: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onPrimaryContainer
-                                      .withAlpha(128),
-                                ),
-                          ),
-                          maxLines: null,
-                          style: Theme.of(context).textTheme.titleMedium,
-                          textAlign: TextAlign.end,
-                          textInputAction: TextInputAction.done,
+                          hintText: l10n.verbTextFieldHint,
                         ),
                       ),
                       Text(
@@ -151,44 +114,17 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       IntrinsicWidth(
-                        child: TextFormField(
+                        child: AddQuoteCardTextFormField(
                           controller: _saidToController,
-                          decoration: InputDecoration.collapsed(
-                            hintText: l10n.saidToTextFieldHint,
-                            hintStyle: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onPrimaryContainer
-                                      .withAlpha(128),
-                                ),
-                          ),
-                          maxLines: null,
-                          style: Theme.of(context).textTheme.titleMedium,
-                          textAlign: TextAlign.end,
-                          textInputAction: TextInputAction.done,
+                          hintText: l10n.saidToTextFieldHint,
                         ),
                       ),
                     ],
                   ),
-                  TextFormField(
+                  AddQuoteCardTextFormField(
                     controller: _contextController,
-                    decoration: InputDecoration.collapsed(
-                      hintText: l10n.contextTextFieldHint,
-                      hintStyle:
-                          Theme.of(context).textTheme.titleMedium?.copyWith(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onPrimaryContainer
-                                    .withAlpha(128),
-                              ),
-                    ),
-                    inputFormatters: [PrefixTextInputFormatter(prefix: '- ')],
-                    style: Theme.of(context).textTheme.titleMedium,
-                    textAlign: TextAlign.end,
-                    textInputAction: TextInputAction.next,
+                    hintText: l10n.contextTextFieldHint,
+                    textInputAction: TextInputAction.done,
                   ),
                 ],
               ),
