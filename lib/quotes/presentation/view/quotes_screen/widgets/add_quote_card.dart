@@ -10,12 +10,30 @@ class AddQuoteCard extends StatefulWidget {
   State<AddQuoteCard> createState() => _AddQuoteCardState();
 }
 
-class _AddQuoteCardState extends State<AddQuoteCard> {
+class _AddQuoteCardState extends State<AddQuoteCard>
+    with SingleTickerProviderStateMixin {
   final TextEditingController _quoteController = TextEditingController();
   final TextEditingController _sayerController = TextEditingController();
   final TextEditingController _verbController = TextEditingController();
   final TextEditingController _saidToController = TextEditingController();
   final TextEditingController _contextController = TextEditingController();
+
+  late final AnimationController _animationController;
+  late final Animation<double> _sizeAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _animationController = AnimationController(
+      vsync: this,
+      duration: AppDurations.animationDuration,
+    );
+    _sizeAnimation = CurvedAnimation(
+      parent: _animationController,
+      curve: AppCurves.animationCurve,
+    );
+  }
 
   @override
   void dispose() {
@@ -24,14 +42,40 @@ class _AddQuoteCardState extends State<AddQuoteCard> {
     _verbController.dispose();
     _saidToController.dispose();
     _contextController.dispose();
+
+    _animationController.dispose();
+
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return context.select<QuotesBloc, Widget>(
-      (bloc) => bloc.state.maybeWhen(
-        addingQuote: () => Card(
+    return BlocListener<QuotesBloc, QuotesState>(
+      listener: (context, state) {
+        state.maybeMap(
+          addQuoteInProgress: (_) {
+            _animationController.forward();
+          },
+          addQuoteCancel: (_) {
+            _animationController.reverse().whenCompleteOrCancel(() {
+              context
+                  .read<QuotesBloc>()
+                  .add(const QuotesEvent.addQuoteCancelCompleted());
+            });
+          },
+          addQuoteConfirm: (_) {
+            _animationController.reset();
+            context
+                .read<QuotesBloc>()
+                .add(const QuotesEvent.addQuoteConfirmCompleted());
+          },
+          orElse: () {},
+        );
+      },
+      child: SizeTransition(
+        sizeFactor: _sizeAnimation,
+        axisAlignment: -1,
+        child: Card(
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSizes.size16,
@@ -149,7 +193,6 @@ class _AddQuoteCardState extends State<AddQuoteCard> {
             ),
           ),
         ),
-        orElse: () => const SizedBox.shrink(),
       ),
     );
   }
