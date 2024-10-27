@@ -20,21 +20,27 @@ mixin _$QuotesEvent {
   TResult when<TResult extends Object?>({
     required TResult Function() addQuoteClicked,
     required TResult Function() addQuoteCancelClicked,
+    required TResult Function() addQuoteCancelCompleted,
     required TResult Function() addQuoteConfirmClicked,
+    required TResult Function() addQuoteConfirmCompleted,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? addQuoteClicked,
     TResult? Function()? addQuoteCancelClicked,
+    TResult? Function()? addQuoteCancelCompleted,
     TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function()? addQuoteConfirmCompleted,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? addQuoteClicked,
     TResult Function()? addQuoteCancelClicked,
+    TResult Function()? addQuoteCancelCompleted,
     TResult Function()? addQuoteConfirmClicked,
+    TResult Function()? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -43,22 +49,31 @@ mixin _$QuotesEvent {
     required TResult Function(_AddQuoteClicked value) addQuoteClicked,
     required TResult Function(_AddQuoteCancelClicked value)
         addQuoteCancelClicked,
+    required TResult Function(_AddQuoteCancelCompleted value)
+        addQuoteCancelCompleted,
     required TResult Function(_AddQuoteConfirmClicked value)
         addQuoteConfirmClicked,
+    required TResult Function(_AddQuoteConfirmCompleted value)
+        addQuoteConfirmCompleted,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_AddQuoteClicked value)? addQuoteClicked,
     TResult? Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult? Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
     TResult? Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult? Function(_AddQuoteConfirmCompleted value)?
+        addQuoteConfirmCompleted,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_AddQuoteClicked value)? addQuoteClicked,
     TResult Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
     TResult Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult Function(_AddQuoteConfirmCompleted value)? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -128,7 +143,9 @@ class _$AddQuoteClickedImpl implements _AddQuoteClicked {
   TResult when<TResult extends Object?>({
     required TResult Function() addQuoteClicked,
     required TResult Function() addQuoteCancelClicked,
+    required TResult Function() addQuoteCancelCompleted,
     required TResult Function() addQuoteConfirmClicked,
+    required TResult Function() addQuoteConfirmCompleted,
   }) {
     return addQuoteClicked();
   }
@@ -138,7 +155,9 @@ class _$AddQuoteClickedImpl implements _AddQuoteClicked {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? addQuoteClicked,
     TResult? Function()? addQuoteCancelClicked,
+    TResult? Function()? addQuoteCancelCompleted,
     TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function()? addQuoteConfirmCompleted,
   }) {
     return addQuoteClicked?.call();
   }
@@ -148,7 +167,9 @@ class _$AddQuoteClickedImpl implements _AddQuoteClicked {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? addQuoteClicked,
     TResult Function()? addQuoteCancelClicked,
+    TResult Function()? addQuoteCancelCompleted,
     TResult Function()? addQuoteConfirmClicked,
+    TResult Function()? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
     if (addQuoteClicked != null) {
@@ -163,8 +184,12 @@ class _$AddQuoteClickedImpl implements _AddQuoteClicked {
     required TResult Function(_AddQuoteClicked value) addQuoteClicked,
     required TResult Function(_AddQuoteCancelClicked value)
         addQuoteCancelClicked,
+    required TResult Function(_AddQuoteCancelCompleted value)
+        addQuoteCancelCompleted,
     required TResult Function(_AddQuoteConfirmClicked value)
         addQuoteConfirmClicked,
+    required TResult Function(_AddQuoteConfirmCompleted value)
+        addQuoteConfirmCompleted,
   }) {
     return addQuoteClicked(this);
   }
@@ -174,7 +199,10 @@ class _$AddQuoteClickedImpl implements _AddQuoteClicked {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_AddQuoteClicked value)? addQuoteClicked,
     TResult? Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult? Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
     TResult? Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult? Function(_AddQuoteConfirmCompleted value)?
+        addQuoteConfirmCompleted,
   }) {
     return addQuoteClicked?.call(this);
   }
@@ -184,7 +212,9 @@ class _$AddQuoteClickedImpl implements _AddQuoteClicked {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_AddQuoteClicked value)? addQuoteClicked,
     TResult Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
     TResult Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult Function(_AddQuoteConfirmCompleted value)? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
     if (addQuoteClicked != null) {
@@ -243,7 +273,9 @@ class _$AddQuoteCancelClickedImpl implements _AddQuoteCancelClicked {
   TResult when<TResult extends Object?>({
     required TResult Function() addQuoteClicked,
     required TResult Function() addQuoteCancelClicked,
+    required TResult Function() addQuoteCancelCompleted,
     required TResult Function() addQuoteConfirmClicked,
+    required TResult Function() addQuoteConfirmCompleted,
   }) {
     return addQuoteCancelClicked();
   }
@@ -253,7 +285,9 @@ class _$AddQuoteCancelClickedImpl implements _AddQuoteCancelClicked {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? addQuoteClicked,
     TResult? Function()? addQuoteCancelClicked,
+    TResult? Function()? addQuoteCancelCompleted,
     TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function()? addQuoteConfirmCompleted,
   }) {
     return addQuoteCancelClicked?.call();
   }
@@ -263,7 +297,9 @@ class _$AddQuoteCancelClickedImpl implements _AddQuoteCancelClicked {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? addQuoteClicked,
     TResult Function()? addQuoteCancelClicked,
+    TResult Function()? addQuoteCancelCompleted,
     TResult Function()? addQuoteConfirmClicked,
+    TResult Function()? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
     if (addQuoteCancelClicked != null) {
@@ -278,8 +314,12 @@ class _$AddQuoteCancelClickedImpl implements _AddQuoteCancelClicked {
     required TResult Function(_AddQuoteClicked value) addQuoteClicked,
     required TResult Function(_AddQuoteCancelClicked value)
         addQuoteCancelClicked,
+    required TResult Function(_AddQuoteCancelCompleted value)
+        addQuoteCancelCompleted,
     required TResult Function(_AddQuoteConfirmClicked value)
         addQuoteConfirmClicked,
+    required TResult Function(_AddQuoteConfirmCompleted value)
+        addQuoteConfirmCompleted,
   }) {
     return addQuoteCancelClicked(this);
   }
@@ -289,7 +329,10 @@ class _$AddQuoteCancelClickedImpl implements _AddQuoteCancelClicked {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_AddQuoteClicked value)? addQuoteClicked,
     TResult? Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult? Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
     TResult? Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult? Function(_AddQuoteConfirmCompleted value)?
+        addQuoteConfirmCompleted,
   }) {
     return addQuoteCancelClicked?.call(this);
   }
@@ -299,7 +342,9 @@ class _$AddQuoteCancelClickedImpl implements _AddQuoteCancelClicked {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_AddQuoteClicked value)? addQuoteClicked,
     TResult Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
     TResult Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult Function(_AddQuoteConfirmCompleted value)? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
     if (addQuoteCancelClicked != null) {
@@ -311,6 +356,137 @@ class _$AddQuoteCancelClickedImpl implements _AddQuoteCancelClicked {
 
 abstract class _AddQuoteCancelClicked implements QuotesEvent {
   const factory _AddQuoteCancelClicked() = _$AddQuoteCancelClickedImpl;
+}
+
+/// @nodoc
+abstract class _$$AddQuoteCancelCompletedImplCopyWith<$Res> {
+  factory _$$AddQuoteCancelCompletedImplCopyWith(
+          _$AddQuoteCancelCompletedImpl value,
+          $Res Function(_$AddQuoteCancelCompletedImpl) then) =
+      __$$AddQuoteCancelCompletedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AddQuoteCancelCompletedImplCopyWithImpl<$Res>
+    extends _$QuotesEventCopyWithImpl<$Res, _$AddQuoteCancelCompletedImpl>
+    implements _$$AddQuoteCancelCompletedImplCopyWith<$Res> {
+  __$$AddQuoteCancelCompletedImplCopyWithImpl(
+      _$AddQuoteCancelCompletedImpl _value,
+      $Res Function(_$AddQuoteCancelCompletedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of QuotesEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$AddQuoteCancelCompletedImpl implements _AddQuoteCancelCompleted {
+  const _$AddQuoteCancelCompletedImpl();
+
+  @override
+  String toString() {
+    return 'QuotesEvent.addQuoteCancelCompleted()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AddQuoteCancelCompletedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() addQuoteClicked,
+    required TResult Function() addQuoteCancelClicked,
+    required TResult Function() addQuoteCancelCompleted,
+    required TResult Function() addQuoteConfirmClicked,
+    required TResult Function() addQuoteConfirmCompleted,
+  }) {
+    return addQuoteCancelCompleted();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? addQuoteClicked,
+    TResult? Function()? addQuoteCancelClicked,
+    TResult? Function()? addQuoteCancelCompleted,
+    TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function()? addQuoteConfirmCompleted,
+  }) {
+    return addQuoteCancelCompleted?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? addQuoteClicked,
+    TResult Function()? addQuoteCancelClicked,
+    TResult Function()? addQuoteCancelCompleted,
+    TResult Function()? addQuoteConfirmClicked,
+    TResult Function()? addQuoteConfirmCompleted,
+    required TResult orElse(),
+  }) {
+    if (addQuoteCancelCompleted != null) {
+      return addQuoteCancelCompleted();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_AddQuoteClicked value) addQuoteClicked,
+    required TResult Function(_AddQuoteCancelClicked value)
+        addQuoteCancelClicked,
+    required TResult Function(_AddQuoteCancelCompleted value)
+        addQuoteCancelCompleted,
+    required TResult Function(_AddQuoteConfirmClicked value)
+        addQuoteConfirmClicked,
+    required TResult Function(_AddQuoteConfirmCompleted value)
+        addQuoteConfirmCompleted,
+  }) {
+    return addQuoteCancelCompleted(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_AddQuoteClicked value)? addQuoteClicked,
+    TResult? Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult? Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
+    TResult? Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult? Function(_AddQuoteConfirmCompleted value)?
+        addQuoteConfirmCompleted,
+  }) {
+    return addQuoteCancelCompleted?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_AddQuoteClicked value)? addQuoteClicked,
+    TResult Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
+    TResult Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult Function(_AddQuoteConfirmCompleted value)? addQuoteConfirmCompleted,
+    required TResult orElse(),
+  }) {
+    if (addQuoteCancelCompleted != null) {
+      return addQuoteCancelCompleted(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _AddQuoteCancelCompleted implements QuotesEvent {
+  const factory _AddQuoteCancelCompleted() = _$AddQuoteCancelCompletedImpl;
 }
 
 /// @nodoc
@@ -359,7 +535,9 @@ class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
   TResult when<TResult extends Object?>({
     required TResult Function() addQuoteClicked,
     required TResult Function() addQuoteCancelClicked,
+    required TResult Function() addQuoteCancelCompleted,
     required TResult Function() addQuoteConfirmClicked,
+    required TResult Function() addQuoteConfirmCompleted,
   }) {
     return addQuoteConfirmClicked();
   }
@@ -369,7 +547,9 @@ class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? addQuoteClicked,
     TResult? Function()? addQuoteCancelClicked,
+    TResult? Function()? addQuoteCancelCompleted,
     TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function()? addQuoteConfirmCompleted,
   }) {
     return addQuoteConfirmClicked?.call();
   }
@@ -379,7 +559,9 @@ class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? addQuoteClicked,
     TResult Function()? addQuoteCancelClicked,
+    TResult Function()? addQuoteCancelCompleted,
     TResult Function()? addQuoteConfirmClicked,
+    TResult Function()? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
     if (addQuoteConfirmClicked != null) {
@@ -394,8 +576,12 @@ class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
     required TResult Function(_AddQuoteClicked value) addQuoteClicked,
     required TResult Function(_AddQuoteCancelClicked value)
         addQuoteCancelClicked,
+    required TResult Function(_AddQuoteCancelCompleted value)
+        addQuoteCancelCompleted,
     required TResult Function(_AddQuoteConfirmClicked value)
         addQuoteConfirmClicked,
+    required TResult Function(_AddQuoteConfirmCompleted value)
+        addQuoteConfirmCompleted,
   }) {
     return addQuoteConfirmClicked(this);
   }
@@ -405,7 +591,10 @@ class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_AddQuoteClicked value)? addQuoteClicked,
     TResult? Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult? Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
     TResult? Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult? Function(_AddQuoteConfirmCompleted value)?
+        addQuoteConfirmCompleted,
   }) {
     return addQuoteConfirmClicked?.call(this);
   }
@@ -415,7 +604,9 @@ class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_AddQuoteClicked value)? addQuoteClicked,
     TResult Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
     TResult Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult Function(_AddQuoteConfirmCompleted value)? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
     if (addQuoteConfirmClicked != null) {
@@ -427,6 +618,137 @@ class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
 
 abstract class _AddQuoteConfirmClicked implements QuotesEvent {
   const factory _AddQuoteConfirmClicked() = _$AddQuoteConfirmClickedImpl;
+}
+
+/// @nodoc
+abstract class _$$AddQuoteConfirmCompletedImplCopyWith<$Res> {
+  factory _$$AddQuoteConfirmCompletedImplCopyWith(
+          _$AddQuoteConfirmCompletedImpl value,
+          $Res Function(_$AddQuoteConfirmCompletedImpl) then) =
+      __$$AddQuoteConfirmCompletedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AddQuoteConfirmCompletedImplCopyWithImpl<$Res>
+    extends _$QuotesEventCopyWithImpl<$Res, _$AddQuoteConfirmCompletedImpl>
+    implements _$$AddQuoteConfirmCompletedImplCopyWith<$Res> {
+  __$$AddQuoteConfirmCompletedImplCopyWithImpl(
+      _$AddQuoteConfirmCompletedImpl _value,
+      $Res Function(_$AddQuoteConfirmCompletedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of QuotesEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$AddQuoteConfirmCompletedImpl implements _AddQuoteConfirmCompleted {
+  const _$AddQuoteConfirmCompletedImpl();
+
+  @override
+  String toString() {
+    return 'QuotesEvent.addQuoteConfirmCompleted()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AddQuoteConfirmCompletedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() addQuoteClicked,
+    required TResult Function() addQuoteCancelClicked,
+    required TResult Function() addQuoteCancelCompleted,
+    required TResult Function() addQuoteConfirmClicked,
+    required TResult Function() addQuoteConfirmCompleted,
+  }) {
+    return addQuoteConfirmCompleted();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? addQuoteClicked,
+    TResult? Function()? addQuoteCancelClicked,
+    TResult? Function()? addQuoteCancelCompleted,
+    TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function()? addQuoteConfirmCompleted,
+  }) {
+    return addQuoteConfirmCompleted?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? addQuoteClicked,
+    TResult Function()? addQuoteCancelClicked,
+    TResult Function()? addQuoteCancelCompleted,
+    TResult Function()? addQuoteConfirmClicked,
+    TResult Function()? addQuoteConfirmCompleted,
+    required TResult orElse(),
+  }) {
+    if (addQuoteConfirmCompleted != null) {
+      return addQuoteConfirmCompleted();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_AddQuoteClicked value) addQuoteClicked,
+    required TResult Function(_AddQuoteCancelClicked value)
+        addQuoteCancelClicked,
+    required TResult Function(_AddQuoteCancelCompleted value)
+        addQuoteCancelCompleted,
+    required TResult Function(_AddQuoteConfirmClicked value)
+        addQuoteConfirmClicked,
+    required TResult Function(_AddQuoteConfirmCompleted value)
+        addQuoteConfirmCompleted,
+  }) {
+    return addQuoteConfirmCompleted(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_AddQuoteClicked value)? addQuoteClicked,
+    TResult? Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult? Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
+    TResult? Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult? Function(_AddQuoteConfirmCompleted value)?
+        addQuoteConfirmCompleted,
+  }) {
+    return addQuoteConfirmCompleted?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_AddQuoteClicked value)? addQuoteClicked,
+    TResult Function(_AddQuoteCancelClicked value)? addQuoteCancelClicked,
+    TResult Function(_AddQuoteCancelCompleted value)? addQuoteCancelCompleted,
+    TResult Function(_AddQuoteConfirmClicked value)? addQuoteConfirmClicked,
+    TResult Function(_AddQuoteConfirmCompleted value)? addQuoteConfirmCompleted,
+    required TResult orElse(),
+  }) {
+    if (addQuoteConfirmCompleted != null) {
+      return addQuoteConfirmCompleted(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _AddQuoteConfirmCompleted implements QuotesEvent {
+  const factory _AddQuoteConfirmCompleted() = _$AddQuoteConfirmCompletedImpl;
 }
 
 /// @nodoc
