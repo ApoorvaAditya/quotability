@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quotability/common/common.dart';
 import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/quotes/quotes.dart';
 
@@ -9,17 +10,25 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(
-        primaryColor: Colors.white,
+        primaryColor: AppColors.primary,
         colorScheme: const ColorScheme.light(
-          primary: Colors.white,
-          onPrimary: Colors.black,
-          secondary: Colors.black,
-          onSecondary: Colors.white,
+          primary: AppColors.primary,
+          onPrimary: AppColors.onPrimary,
+          primaryContainer: AppColors.primaryContainer,
+          onPrimaryContainer: AppColors.onPrimaryContainer,
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.white,
-          elevation: 5,
+          backgroundColor: AppColors.primary,
+          elevation: AppSizes.size4,
           centerTitle: true,
+        ),
+        cardTheme: CardTheme(
+          color: AppColors.primaryContainer,
+          elevation: AppSizes.size2,
+          margin: const EdgeInsets.all(AppSizes.size4),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSizes.size8),
+          ),
         ),
         useMaterial3: true,
       ),
