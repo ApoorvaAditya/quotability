@@ -13,7 +13,9 @@ class ConfirmAddingQuoteButton extends StatelessWidget {
     return AppBarButton(
       text: 'Confirm',
       onPressed: () {
-        context.read<QuotesBloc>().add(const QuotesEvent.confirmAddingQuote());
+        context
+            .read<QuotesBloc>()
+            .add(const QuotesEvent.addQuoteConfirmClicked());
       },
     );
   }

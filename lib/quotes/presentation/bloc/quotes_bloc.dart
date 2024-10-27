@@ -10,8 +10,9 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
     on<QuotesEvent>((event, emit) {
       event.map(
         addQuoteClicked: (event) => _onAddQuoteClicked(event, emit),
-        cancelAddingQuote: (event) => _onCancelAddingQuote(event, emit),
-        confirmAddingQuote: (event) => _onConfirmAddingQuote(event, emit),
+        addQuoteCancelClicked: (event) => _onAddQuoteCancelClicked(event, emit),
+        addQuoteConfirmClicked: (event) =>
+            _onAddQuoteConfirmClicked(event, emit),
       );
     });
   }
@@ -20,12 +21,15 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
     emit(const QuotesState.addQuoteInProgress());
   }
 
-  void _onCancelAddingQuote(_CancelAddingQuote _, Emitter<QuotesState> emit) {
+  void _onAddQuoteCancelClicked(
+    _AddQuoteCancelClicked _,
+    Emitter<QuotesState> emit,
+  ) {
     emit(const QuotesState.initial());
   }
 
-  void _onConfirmAddingQuote(
-    _ConfirmAddingQuote event,
+  void _onAddQuoteConfirmClicked(
+    _AddQuoteConfirmClicked event,
     Emitter<QuotesState> emit,
   ) {
     emit(const QuotesState.initial());
