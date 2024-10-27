@@ -18,7 +18,7 @@ class AppBarButton extends StatelessWidget {
     return TextButton(
       onPressed: onPressed,
       child: AnimatedOpacity(
-        duration: const Duration(milliseconds: 200),
+        duration: AppDurations.animationDuration,
         opacity: context.select<QuotesBloc, double>(
           (bloc) => bloc.state.maybeWhen(
             addingQuote: () => 1.0,
