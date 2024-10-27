@@ -23,7 +23,12 @@ class QuotesView extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.primary.withAlpha(255),
       appBar: AppBar(
+        leadingWidth: 80,
+        leading: const CancelAddingQuoteButton(),
         title: const Text('Quotability'),
+        actions: const [
+          ConfirmAddingQuoteButton(),
+        ],
       ),
       body: const Column(
         children: [
