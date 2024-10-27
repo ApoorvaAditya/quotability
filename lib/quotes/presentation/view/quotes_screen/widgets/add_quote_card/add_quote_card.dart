@@ -54,6 +54,14 @@ class _AddQuoteCardState extends State<AddQuoteCard>
     super.dispose();
   }
 
+  void clearAllFields() {
+    _quoteController.clear();
+    _sayerController.clear();
+    _verbController.clear();
+    _saidToController.clear();
+    _contextController.clear();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -68,6 +76,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
           addQuoteCancel: () {
             FocusUtilities.closeKeyboard();
             _animationController.reverse().whenCompleteOrCancel(() {
+              clearAllFields();
               context
                   .read<QuotesBloc>()
                   .add(const QuotesEvent.addQuoteCancelCompleted());
@@ -76,6 +85,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
           addQuoteConfirm: () {
             FocusUtilities.closeKeyboard();
             _animationController.reset();
+            clearAllFields();
             context
                 .read<QuotesBloc>()
                 .add(const QuotesEvent.addQuoteConfirmCompleted());
