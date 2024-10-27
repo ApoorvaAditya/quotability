@@ -52,18 +52,18 @@ class _AddQuoteCardState extends State<AddQuoteCard>
   Widget build(BuildContext context) {
     return BlocListener<QuotesBloc, QuotesState>(
       listener: (context, state) {
-        state.maybeMap(
-          addQuoteInProgress: (_) {
+        state.maybeWhen(
+          addQuoteInProgress: () {
             _animationController.forward();
           },
-          addQuoteCancel: (_) {
+          addQuoteCancel: () {
             _animationController.reverse().whenCompleteOrCancel(() {
               context
                   .read<QuotesBloc>()
                   .add(const QuotesEvent.addQuoteCancelCompleted());
             });
           },
-          addQuoteConfirm: (_) {
+          addQuoteConfirm: () {
             _animationController.reset();
             context
                 .read<QuotesBloc>()
