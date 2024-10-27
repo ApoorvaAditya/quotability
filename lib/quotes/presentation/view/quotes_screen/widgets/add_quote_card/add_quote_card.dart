@@ -20,6 +20,8 @@ class _AddQuoteCardState extends State<AddQuoteCard>
   final TextEditingController _saidToController = TextEditingController();
   final TextEditingController _contextController = TextEditingController();
 
+  final FocusNode _focusNode = FocusNode();
+
   late final AnimationController _animationController;
   late final Animation<double> _sizeAnimation;
 
@@ -45,6 +47,8 @@ class _AddQuoteCardState extends State<AddQuoteCard>
     _saidToController.dispose();
     _contextController.dispose();
 
+    _focusNode.dispose();
+
     _animationController.dispose();
 
     super.dispose();
@@ -57,9 +61,12 @@ class _AddQuoteCardState extends State<AddQuoteCard>
       listener: (context, state) {
         state.maybeWhen(
           addQuoteInProgress: () {
-            _animationController.forward();
+            _animationController
+                .forward()
+                .whenComplete(_focusNode.requestFocus);
           },
           addQuoteCancel: () {
+            FocusUtilities.closeKeyboard();
             _animationController.reverse().whenCompleteOrCancel(() {
               context
                   .read<QuotesBloc>()
@@ -67,6 +74,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
             });
           },
           addQuoteConfirm: () {
+            FocusUtilities.closeKeyboard();
             _animationController.reset();
             context
                 .read<QuotesBloc>()
@@ -90,6 +98,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                   AddQuoteCardTextFormField(
                     controller: _quoteController,
                     hintText: l10n.quoteTextFieldHint,
+                    focusNode: _focusNode,
                     style: Theme.of(context).textTheme.headlineSmall,
                     textAlign: TextAlign.center,
                   ),

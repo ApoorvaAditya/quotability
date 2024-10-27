@@ -5,11 +5,12 @@ class AddQuoteCardTextFormField extends StatelessWidget {
   const AddQuoteCardTextFormField({
     required this.controller,
     required this.hintText,
+    this.focusNode,
     this.inputFormatters,
     this.maxLines,
+    this.style,
     this.textAlign = TextAlign.end,
     this.textInputAction = TextInputAction.next,
-    this.style,
     super.key,
   });
 
@@ -17,6 +18,7 @@ class AddQuoteCardTextFormField extends StatelessWidget {
   final String hintText;
   final TextAlign textAlign;
   final TextInputAction textInputAction;
+  final FocusNode? focusNode;
   final List<TextInputFormatter>? inputFormatters;
   final int? maxLines;
   final TextStyle? style;
@@ -33,6 +35,7 @@ class AddQuoteCardTextFormField extends StatelessWidget {
               Theme.of(context).colorScheme.onPrimaryContainer.withAlpha(128),
         ),
       ),
+      focusNode: focusNode,
       inputFormatters: inputFormatters,
       maxLines: maxLines,
       style: fieldStyle,
