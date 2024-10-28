@@ -8,13 +8,27 @@ part 'quotes_bloc.freezed.dart';
 class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
   QuotesBloc() : super(const QuotesState.initial()) {
     on<QuotesEvent>((event, emit) {
-      event.map(
-        addQuoteClicked: (_) => emit(const QuotesState.addQuoteInProgress()),
-        addQuoteCancelClicked: (_) => emit(const QuotesState.addQuoteCancel()),
-        addQuoteCancelCompleted: (_) => emit(const QuotesState.initial()),
-        addQuoteConfirmClicked: (_) =>
-            emit(const QuotesState.addQuoteConfirm()),
-        addQuoteConfirmCompleted: (_) => emit(const QuotesState.initial()),
+      event.when(
+        addQuoteClicked: () =>
+            emit(const QuotesState.addQuoteInProgress(isFormValid: false)),
+        addQuoteFormChanged: (
+          quote,
+          sayer,
+          verb,
+          saidTo,
+          context,
+        ) {
+          final isFormValid = !(quote.isEmpty &&
+              sayer.isEmpty &&
+              verb.isEmpty &&
+              saidTo.isEmpty &&
+              context.isEmpty);
+          emit(QuotesState.addQuoteInProgress(isFormValid: isFormValid));
+        },
+        addQuoteCancelClicked: () => emit(const QuotesState.addQuoteCancel()),
+        addQuoteCancelCompleted: () => emit(const QuotesState.initial()),
+        addQuoteConfirmClicked: () => emit(const QuotesState.addQuoteConfirm()),
+        addQuoteConfirmCompleted: () => emit(const QuotesState.initial()),
       );
     });
   }

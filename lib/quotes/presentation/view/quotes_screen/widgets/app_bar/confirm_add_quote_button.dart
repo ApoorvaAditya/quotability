@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quotability/l10n/l10n.dart';
@@ -12,15 +14,23 @@ class ConfirmAddingQuoteButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AppBarButton(
-      text: l10n.confirmButtonText,
-      onPressed: () {
-        final quotesBloc = context.read<QuotesBloc>();
-        quotesBloc.state.maybeWhen(
-          addQuoteInProgress: () {
-            quotesBloc.add(const QuotesEvent.addQuoteConfirmClicked());
-          },
-          orElse: () {},
+    return BlocBuilder<QuotesBloc, QuotesState>(
+      builder: (context, state) {
+        return AppBarButton(
+          text: l10n.confirmButtonText,
+          onPressed: state.maybeWhen(
+            addQuoteInProgress: (isFormValid) {
+              if (isFormValid) {
+                return () {
+                  context
+                      .read<QuotesBloc>()
+                      .add(const QuotesEvent.addQuoteConfirmCompleted());
+                };
+              }
+              return null;
+            },
+            orElse: () => null,
+          ),
         );
       },
     );

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quotability/common/common.dart';
@@ -24,6 +26,18 @@ class _AddQuoteCardState extends State<AddQuoteCard>
 
   late final AnimationController _animationController;
   late final Animation<double> _sizeAnimation;
+
+  void _addFormChangedEvent() {
+    context.read<QuotesBloc>().add(
+          QuotesEvent.addQuoteFormChanged(
+            quote: _quoteController.text,
+            sayer: _sayerController.text,
+            verb: _verbController.text,
+            saidTo: _saidToController.text,
+            context: _contextController.text,
+          ),
+        );
+  }
 
   @override
   void initState() {
@@ -66,14 +80,15 @@ class _AddQuoteCardState extends State<AddQuoteCard>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return BlocListener<QuotesBloc, QuotesState>(
-      listenWhen: (previous, current) => [
-        const QuotesState.addQuoteInProgress(),
-        const QuotesState.addQuoteCancel(),
-        const QuotesState.addQuoteConfirm(),
-      ].contains(current),
+      listenWhen: (_, current) => current.maybeWhen(
+        addQuoteInProgress: (_) => true,
+        addQuoteCancel: () => true,
+        addQuoteConfirm: () => true,
+        orElse: () => false,
+      ),
       listener: (context, state) {
         state.maybeWhen(
-          addQuoteInProgress: () {
+          addQuoteInProgress: (_) {
             _animationController
                 .forward()
                 .whenComplete(_focusNode.requestFocus);
@@ -114,6 +129,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                     controller: _quoteController,
                     hintText: l10n.quoteTextFieldHint,
                     focusNode: _focusNode,
+                    onChanged: (_) => _addFormChangedEvent(),
                     style: Theme.of(context).textTheme.headlineSmall,
                     textAlign: TextAlign.center,
                   ),
@@ -121,6 +137,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                     controller: _sayerController,
                     hintText: l10n.authorTextFieldHint,
                     inputFormatters: [PrefixTextInputFormatter(prefix: '- ')],
+                    onChanged: (_) => _addFormChangedEvent(),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -131,6 +148,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                         child: AddQuoteCardTextFormField(
                           controller: _verbController,
                           hintText: l10n.verbTextFieldHint,
+                          onChanged: (_) => _addFormChangedEvent(),
                         ),
                       ),
                       Text(
@@ -141,6 +159,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                         child: AddQuoteCardTextFormField(
                           controller: _saidToController,
                           hintText: l10n.saidToTextFieldHint,
+                          onChanged: (_) => _addFormChangedEvent(),
                         ),
                       ),
                     ],
@@ -148,6 +167,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                   AddQuoteCardTextFormField(
                     controller: _contextController,
                     hintText: l10n.contextTextFieldHint,
+                    onChanged: (_) => _addFormChangedEvent(),
                     textInputAction: TextInputAction.done,
                   ),
                 ],

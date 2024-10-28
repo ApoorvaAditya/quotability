@@ -11,7 +11,7 @@ class AppBarButton extends StatelessWidget {
   });
 
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class AppBarButton extends StatelessWidget {
         duration: AppDurations.animationDuration,
         opacity: context.select<QuotesBloc, double>(
           (bloc) => bloc.state.maybeWhen(
-            addQuoteInProgress: () => 1.0,
+            addQuoteInProgress: (_) => 1.0,
             orElse: () => 0.0,
           ),
         ),
@@ -29,9 +29,6 @@ class AppBarButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppSizes.size4),
           child: Text(
             text,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onPrimary,
-            ),
           ),
         ),
       ),

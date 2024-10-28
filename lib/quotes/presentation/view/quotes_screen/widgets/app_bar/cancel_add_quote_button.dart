@@ -17,7 +17,7 @@ class CancelAddingQuoteButton extends StatelessWidget {
       onPressed: () {
         final quotesBloc = context.read<QuotesBloc>();
         quotesBloc.state.maybeWhen(
-          addQuoteInProgress: () {
+          addQuoteInProgress: (_) {
             quotesBloc.add(const QuotesEvent.addQuoteCancelClicked());
           },
           orElse: () {},

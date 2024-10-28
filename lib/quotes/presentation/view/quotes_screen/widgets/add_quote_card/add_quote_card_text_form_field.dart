@@ -8,6 +8,7 @@ class AddQuoteCardTextFormField extends StatelessWidget {
     this.focusNode,
     this.inputFormatters,
     this.maxLines,
+    this.onChanged,
     this.style,
     this.textAlign = TextAlign.end,
     this.textInputAction = TextInputAction.next,
@@ -21,6 +22,7 @@ class AddQuoteCardTextFormField extends StatelessWidget {
   final FocusNode? focusNode;
   final List<TextInputFormatter>? inputFormatters;
   final int? maxLines;
+  final void Function(String)? onChanged;
   final TextStyle? style;
 
   @override
@@ -38,6 +40,7 @@ class AddQuoteCardTextFormField extends StatelessWidget {
       focusNode: focusNode,
       inputFormatters: inputFormatters,
       maxLines: maxLines,
+      onChanged: onChanged,
       style: fieldStyle,
       textAlign: textAlign,
       textInputAction: textInputAction,

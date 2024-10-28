@@ -37,6 +37,11 @@ class App extends StatelessWidget {
           selectionColor: AppColors.onPrimary.withAlpha(50),
           selectionHandleColor: AppColors.onPrimary,
         ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.onPrimary,
+          ),
+        ),
         useMaterial3: true,
       ),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
