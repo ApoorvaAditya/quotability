@@ -24,7 +24,7 @@ class ConfirmAddingQuoteButton extends StatelessWidget {
               ? () {
                   context
                       .read<QuotesBloc>()
-                      .add(const QuotesEvent.addQuoteConfirmCompleted());
+                      .add(const QuotesEvent.addQuoteConfirmClicked());
                 }
               : null,
         );
