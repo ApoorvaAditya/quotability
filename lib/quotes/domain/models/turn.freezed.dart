@@ -16,12 +16,11 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$Turn {
-  String get id => throw _privateConstructorUsedError;
   String get utterance => throw _privateConstructorUsedError;
-  Person? get sayer => throw _privateConstructorUsedError;
-  String? get verb => throw _privateConstructorUsedError;
-  Person? get saidTo => throw _privateConstructorUsedError;
-  String? get context => throw _privateConstructorUsedError;
+  Person get sayer => throw _privateConstructorUsedError;
+  String get verb => throw _privateConstructorUsedError;
+  Person get saidTo => throw _privateConstructorUsedError;
+  String get context => throw _privateConstructorUsedError;
 
   /// Create a copy of Turn
   /// with the given fields replaced by the non-null parameter values.
@@ -35,15 +34,14 @@ abstract class $TurnCopyWith<$Res> {
       _$TurnCopyWithImpl<$Res, Turn>;
   @useResult
   $Res call(
-      {String id,
-      String utterance,
-      Person? sayer,
-      String? verb,
-      Person? saidTo,
-      String? context});
+      {String utterance,
+      Person sayer,
+      String verb,
+      Person saidTo,
+      String context});
 
-  $PersonCopyWith<$Res>? get sayer;
-  $PersonCopyWith<$Res>? get saidTo;
+  $PersonCopyWith<$Res> get sayer;
+  $PersonCopyWith<$Res> get saidTo;
 }
 
 /// @nodoc
@@ -61,38 +59,33 @@ class _$TurnCopyWithImpl<$Res, $Val extends Turn>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
     Object? utterance = null,
-    Object? sayer = freezed,
-    Object? verb = freezed,
-    Object? saidTo = freezed,
-    Object? context = freezed,
+    Object? sayer = null,
+    Object? verb = null,
+    Object? saidTo = null,
+    Object? context = null,
   }) {
     return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
       utterance: null == utterance
           ? _value.utterance
           : utterance // ignore: cast_nullable_to_non_nullable
               as String,
-      sayer: freezed == sayer
+      sayer: null == sayer
           ? _value.sayer
           : sayer // ignore: cast_nullable_to_non_nullable
-              as Person?,
-      verb: freezed == verb
+              as Person,
+      verb: null == verb
           ? _value.verb
           : verb // ignore: cast_nullable_to_non_nullable
-              as String?,
-      saidTo: freezed == saidTo
+              as String,
+      saidTo: null == saidTo
           ? _value.saidTo
           : saidTo // ignore: cast_nullable_to_non_nullable
-              as Person?,
-      context: freezed == context
+              as Person,
+      context: null == context
           ? _value.context
           : context // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
     ) as $Val);
   }
 
@@ -100,12 +93,8 @@ class _$TurnCopyWithImpl<$Res, $Val extends Turn>
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $PersonCopyWith<$Res>? get sayer {
-    if (_value.sayer == null) {
-      return null;
-    }
-
-    return $PersonCopyWith<$Res>(_value.sayer!, (value) {
+  $PersonCopyWith<$Res> get sayer {
+    return $PersonCopyWith<$Res>(_value.sayer, (value) {
       return _then(_value.copyWith(sayer: value) as $Val);
     });
   }
@@ -114,12 +103,8 @@ class _$TurnCopyWithImpl<$Res, $Val extends Turn>
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $PersonCopyWith<$Res>? get saidTo {
-    if (_value.saidTo == null) {
-      return null;
-    }
-
-    return $PersonCopyWith<$Res>(_value.saidTo!, (value) {
+  $PersonCopyWith<$Res> get saidTo {
+    return $PersonCopyWith<$Res>(_value.saidTo, (value) {
       return _then(_value.copyWith(saidTo: value) as $Val);
     });
   }
@@ -133,17 +118,16 @@ abstract class _$$TurnImplCopyWith<$Res> implements $TurnCopyWith<$Res> {
   @override
   @useResult
   $Res call(
-      {String id,
-      String utterance,
-      Person? sayer,
-      String? verb,
-      Person? saidTo,
-      String? context});
+      {String utterance,
+      Person sayer,
+      String verb,
+      Person saidTo,
+      String context});
 
   @override
-  $PersonCopyWith<$Res>? get sayer;
+  $PersonCopyWith<$Res> get sayer;
   @override
-  $PersonCopyWith<$Res>? get saidTo;
+  $PersonCopyWith<$Res> get saidTo;
 }
 
 /// @nodoc
@@ -158,38 +142,33 @@ class __$$TurnImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
     Object? utterance = null,
-    Object? sayer = freezed,
-    Object? verb = freezed,
-    Object? saidTo = freezed,
-    Object? context = freezed,
+    Object? sayer = null,
+    Object? verb = null,
+    Object? saidTo = null,
+    Object? context = null,
   }) {
     return _then(_$TurnImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
       utterance: null == utterance
           ? _value.utterance
           : utterance // ignore: cast_nullable_to_non_nullable
               as String,
-      sayer: freezed == sayer
+      sayer: null == sayer
           ? _value.sayer
           : sayer // ignore: cast_nullable_to_non_nullable
-              as Person?,
-      verb: freezed == verb
+              as Person,
+      verb: null == verb
           ? _value.verb
           : verb // ignore: cast_nullable_to_non_nullable
-              as String?,
-      saidTo: freezed == saidTo
+              as String,
+      saidTo: null == saidTo
           ? _value.saidTo
           : saidTo // ignore: cast_nullable_to_non_nullable
-              as Person?,
-      context: freezed == context
+              as Person,
+      context: null == context
           ? _value.context
           : context // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
     ));
   }
 }
@@ -197,30 +176,32 @@ class __$$TurnImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$TurnImpl implements _Turn {
-  _$TurnImpl(
-      {required this.id,
-      required this.utterance,
-      this.sayer,
-      this.verb,
-      this.saidTo,
-      this.context});
+  const _$TurnImpl(
+      {this.utterance = '',
+      this.sayer = const Person(),
+      this.verb = '',
+      this.saidTo = const Person(),
+      this.context = ''});
 
   @override
-  final String id;
-  @override
+  @JsonKey()
   final String utterance;
   @override
-  final Person? sayer;
+  @JsonKey()
+  final Person sayer;
   @override
-  final String? verb;
+  @JsonKey()
+  final String verb;
   @override
-  final Person? saidTo;
+  @JsonKey()
+  final Person saidTo;
   @override
-  final String? context;
+  @JsonKey()
+  final String context;
 
   @override
   String toString() {
-    return 'Turn(id: $id, utterance: $utterance, sayer: $sayer, verb: $verb, saidTo: $saidTo, context: $context)';
+    return 'Turn(utterance: $utterance, sayer: $sayer, verb: $verb, saidTo: $saidTo, context: $context)';
   }
 
   @override
@@ -228,7 +209,6 @@ class _$TurnImpl implements _Turn {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$TurnImpl &&
-            (identical(other.id, id) || other.id == id) &&
             (identical(other.utterance, utterance) ||
                 other.utterance == utterance) &&
             (identical(other.sayer, sayer) || other.sayer == sayer) &&
@@ -239,7 +219,7 @@ class _$TurnImpl implements _Turn {
 
   @override
   int get hashCode =>
-      Object.hash(runtimeType, id, utterance, sayer, verb, saidTo, context);
+      Object.hash(runtimeType, utterance, sayer, verb, saidTo, context);
 
   /// Create a copy of Turn
   /// with the given fields replaced by the non-null parameter values.
@@ -251,26 +231,23 @@ class _$TurnImpl implements _Turn {
 }
 
 abstract class _Turn implements Turn {
-  factory _Turn(
-      {required final String id,
-      required final String utterance,
-      final Person? sayer,
-      final String? verb,
-      final Person? saidTo,
-      final String? context}) = _$TurnImpl;
+  const factory _Turn(
+      {final String utterance,
+      final Person sayer,
+      final String verb,
+      final Person saidTo,
+      final String context}) = _$TurnImpl;
 
-  @override
-  String get id;
   @override
   String get utterance;
   @override
-  Person? get sayer;
+  Person get sayer;
   @override
-  String? get verb;
+  String get verb;
   @override
-  Person? get saidTo;
+  Person get saidTo;
   @override
-  String? get context;
+  String get context;
 
   /// Create a copy of Turn
   /// with the given fields replaced by the non-null parameter values.

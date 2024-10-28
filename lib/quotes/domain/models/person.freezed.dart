@@ -16,7 +16,7 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$Person {
-  String get id => throw _privateConstructorUsedError;
+  String? get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
 
   /// Create a copy of Person
@@ -30,7 +30,7 @@ abstract class $PersonCopyWith<$Res> {
   factory $PersonCopyWith(Person value, $Res Function(Person) then) =
       _$PersonCopyWithImpl<$Res, Person>;
   @useResult
-  $Res call({String id, String name});
+  $Res call({String? id, String name});
 }
 
 /// @nodoc
@@ -48,14 +48,14 @@ class _$PersonCopyWithImpl<$Res, $Val extends Person>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
+    Object? id = freezed,
     Object? name = null,
   }) {
     return _then(_value.copyWith(
-      id: null == id
+      id: freezed == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -71,7 +71,7 @@ abstract class _$$PersonImplCopyWith<$Res> implements $PersonCopyWith<$Res> {
       __$$PersonImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, String name});
+  $Res call({String? id, String name});
 }
 
 /// @nodoc
@@ -87,14 +87,14 @@ class __$$PersonImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
+    Object? id = freezed,
     Object? name = null,
   }) {
     return _then(_$PersonImpl(
-      id: null == id
+      id: freezed == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -106,11 +106,12 @@ class __$$PersonImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$PersonImpl implements _Person {
-  _$PersonImpl({required this.id, required this.name});
+  const _$PersonImpl({this.id, this.name = ''});
 
   @override
-  final String id;
+  final String? id;
   @override
+  @JsonKey()
   final String name;
 
   @override
@@ -140,11 +141,10 @@ class _$PersonImpl implements _Person {
 }
 
 abstract class _Person implements Person {
-  factory _Person({required final String id, required final String name}) =
-      _$PersonImpl;
+  const factory _Person({final String? id, final String name}) = _$PersonImpl;
 
   @override
-  String get id;
+  String? get id;
   @override
   String get name;
 

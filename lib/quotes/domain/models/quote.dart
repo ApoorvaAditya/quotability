@@ -5,9 +5,9 @@ part 'quote.freezed.dart';
 
 @freezed
 class Quote with _$Quote {
-  factory Quote({
-    required String id,
-    required List<Turn> turns,
-    required DateTime dateCreated,
+  const factory Quote({
+    String? id,
+    @Default([]) List<Turn> turns,
+    DateTime? dateCreated,
   }) = _Quote;
 }

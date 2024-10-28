@@ -5,12 +5,11 @@ part 'turn.freezed.dart';
 
 @freezed
 class Turn with _$Turn {
-  factory Turn({
-    required String id,
-    required String utterance,
-    Person? sayer,
-    String? verb,
-    Person? saidTo,
-    String? context,
+  const factory Turn({
+    @Default('') String utterance,
+    @Default(Person()) Person sayer,
+    @Default('') String verb,
+    @Default(Person()) Person saidTo,
+    @Default('') String context,
   }) = _Turn;
 }

@@ -16,9 +16,9 @@ final _privateConstructorUsedError = UnsupportedError(
 
 /// @nodoc
 mixin _$Quote {
-  String get id => throw _privateConstructorUsedError;
+  String? get id => throw _privateConstructorUsedError;
   List<Turn> get turns => throw _privateConstructorUsedError;
-  DateTime get dateCreated => throw _privateConstructorUsedError;
+  DateTime? get dateCreated => throw _privateConstructorUsedError;
 
   /// Create a copy of Quote
   /// with the given fields replaced by the non-null parameter values.
@@ -31,7 +31,7 @@ abstract class $QuoteCopyWith<$Res> {
   factory $QuoteCopyWith(Quote value, $Res Function(Quote) then) =
       _$QuoteCopyWithImpl<$Res, Quote>;
   @useResult
-  $Res call({String id, List<Turn> turns, DateTime dateCreated});
+  $Res call({String? id, List<Turn> turns, DateTime? dateCreated});
 }
 
 /// @nodoc
@@ -49,23 +49,23 @@ class _$QuoteCopyWithImpl<$Res, $Val extends Quote>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
+    Object? id = freezed,
     Object? turns = null,
-    Object? dateCreated = null,
+    Object? dateCreated = freezed,
   }) {
     return _then(_value.copyWith(
-      id: null == id
+      id: freezed == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       turns: null == turns
           ? _value.turns
           : turns // ignore: cast_nullable_to_non_nullable
               as List<Turn>,
-      dateCreated: null == dateCreated
+      dateCreated: freezed == dateCreated
           ? _value.dateCreated
           : dateCreated // ignore: cast_nullable_to_non_nullable
-              as DateTime,
+              as DateTime?,
     ) as $Val);
   }
 }
@@ -77,7 +77,7 @@ abstract class _$$QuoteImplCopyWith<$Res> implements $QuoteCopyWith<$Res> {
       __$$QuoteImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, List<Turn> turns, DateTime dateCreated});
+  $Res call({String? id, List<Turn> turns, DateTime? dateCreated});
 }
 
 /// @nodoc
@@ -93,23 +93,23 @@ class __$$QuoteImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
+    Object? id = freezed,
     Object? turns = null,
-    Object? dateCreated = null,
+    Object? dateCreated = freezed,
   }) {
     return _then(_$QuoteImpl(
-      id: null == id
+      id: freezed == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
       turns: null == turns
           ? _value._turns
           : turns // ignore: cast_nullable_to_non_nullable
               as List<Turn>,
-      dateCreated: null == dateCreated
+      dateCreated: freezed == dateCreated
           ? _value.dateCreated
           : dateCreated // ignore: cast_nullable_to_non_nullable
-              as DateTime,
+              as DateTime?,
     ));
   }
 }
@@ -117,16 +117,15 @@ class __$$QuoteImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$QuoteImpl implements _Quote {
-  _$QuoteImpl(
-      {required this.id,
-      required final List<Turn> turns,
-      required this.dateCreated})
+  const _$QuoteImpl(
+      {this.id, final List<Turn> turns = const [], this.dateCreated})
       : _turns = turns;
 
   @override
-  final String id;
+  final String? id;
   final List<Turn> _turns;
   @override
+  @JsonKey()
   List<Turn> get turns {
     if (_turns is EqualUnmodifiableListView) return _turns;
     // ignore: implicit_dynamic_type
@@ -134,7 +133,7 @@ class _$QuoteImpl implements _Quote {
   }
 
   @override
-  final DateTime dateCreated;
+  final DateTime? dateCreated;
 
   @override
   String toString() {
@@ -166,17 +165,17 @@ class _$QuoteImpl implements _Quote {
 }
 
 abstract class _Quote implements Quote {
-  factory _Quote(
-      {required final String id,
-      required final List<Turn> turns,
-      required final DateTime dateCreated}) = _$QuoteImpl;
+  const factory _Quote(
+      {final String? id,
+      final List<Turn> turns,
+      final DateTime? dateCreated}) = _$QuoteImpl;
 
   @override
-  String get id;
+  String? get id;
   @override
   List<Turn> get turns;
   @override
-  DateTime get dateCreated;
+  DateTime? get dateCreated;
 
   /// Create a copy of Quote
   /// with the given fields replaced by the non-null parameter values.
