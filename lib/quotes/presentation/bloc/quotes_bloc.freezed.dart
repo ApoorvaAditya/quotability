@@ -1052,7 +1052,7 @@ mixin _$QuotesState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function(bool isFormValid) addQuoteInProgress,
+    required TResult Function(Quote quote) addQuoteInProgress,
     required TResult Function() addQuoteCancel,
     required TResult Function() addQuoteConfirm,
   }) =>
@@ -1060,7 +1060,7 @@ mixin _$QuotesState {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function(bool isFormValid)? addQuoteInProgress,
+    TResult? Function(Quote quote)? addQuoteInProgress,
     TResult? Function()? addQuoteCancel,
     TResult? Function()? addQuoteConfirm,
   }) =>
@@ -1068,7 +1068,7 @@ mixin _$QuotesState {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function(bool isFormValid)? addQuoteInProgress,
+    TResult Function(Quote quote)? addQuoteInProgress,
     TResult Function()? addQuoteCancel,
     TResult Function()? addQuoteConfirm,
     required TResult orElse(),
@@ -1164,7 +1164,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function(bool isFormValid) addQuoteInProgress,
+    required TResult Function(Quote quote) addQuoteInProgress,
     required TResult Function() addQuoteCancel,
     required TResult Function() addQuoteConfirm,
   }) {
@@ -1175,7 +1175,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function(bool isFormValid)? addQuoteInProgress,
+    TResult? Function(Quote quote)? addQuoteInProgress,
     TResult? Function()? addQuoteCancel,
     TResult? Function()? addQuoteConfirm,
   }) {
@@ -1186,7 +1186,7 @@ class _$InitialImpl implements _Initial {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function(bool isFormValid)? addQuoteInProgress,
+    TResult Function(Quote quote)? addQuoteInProgress,
     TResult Function()? addQuoteCancel,
     TResult Function()? addQuoteConfirm,
     required TResult orElse(),
@@ -1245,7 +1245,9 @@ abstract class _$$AddQuoteInProgressImplCopyWith<$Res> {
           $Res Function(_$AddQuoteInProgressImpl) then) =
       __$$AddQuoteInProgressImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({bool isFormValid});
+  $Res call({Quote quote});
+
+  $QuoteCopyWith<$Res> get quote;
 }
 
 /// @nodoc
@@ -1261,28 +1263,38 @@ class __$$AddQuoteInProgressImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? isFormValid = null,
+    Object? quote = null,
   }) {
     return _then(_$AddQuoteInProgressImpl(
-      isFormValid: null == isFormValid
-          ? _value.isFormValid
-          : isFormValid // ignore: cast_nullable_to_non_nullable
-              as bool,
+      quote: null == quote
+          ? _value.quote
+          : quote // ignore: cast_nullable_to_non_nullable
+              as Quote,
     ));
+  }
+
+  /// Create a copy of QuotesState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $QuoteCopyWith<$Res> get quote {
+    return $QuoteCopyWith<$Res>(_value.quote, (value) {
+      return _then(_value.copyWith(quote: value));
+    });
   }
 }
 
 /// @nodoc
 
 class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
-  const _$AddQuoteInProgressImpl({required this.isFormValid});
+  const _$AddQuoteInProgressImpl({required this.quote});
 
   @override
-  final bool isFormValid;
+  final Quote quote;
 
   @override
   String toString() {
-    return 'QuotesState.addQuoteInProgress(isFormValid: $isFormValid)';
+    return 'QuotesState.addQuoteInProgress(quote: $quote)';
   }
 
   @override
@@ -1290,12 +1302,11 @@ class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$AddQuoteInProgressImpl &&
-            (identical(other.isFormValid, isFormValid) ||
-                other.isFormValid == isFormValid));
+            (identical(other.quote, quote) || other.quote == quote));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, isFormValid);
+  int get hashCode => Object.hash(runtimeType, quote);
 
   /// Create a copy of QuotesState
   /// with the given fields replaced by the non-null parameter values.
@@ -1310,35 +1321,35 @@ class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function(bool isFormValid) addQuoteInProgress,
+    required TResult Function(Quote quote) addQuoteInProgress,
     required TResult Function() addQuoteCancel,
     required TResult Function() addQuoteConfirm,
   }) {
-    return addQuoteInProgress(isFormValid);
+    return addQuoteInProgress(quote);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function(bool isFormValid)? addQuoteInProgress,
+    TResult? Function(Quote quote)? addQuoteInProgress,
     TResult? Function()? addQuoteCancel,
     TResult? Function()? addQuoteConfirm,
   }) {
-    return addQuoteInProgress?.call(isFormValid);
+    return addQuoteInProgress?.call(quote);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function(bool isFormValid)? addQuoteInProgress,
+    TResult Function(Quote quote)? addQuoteInProgress,
     TResult Function()? addQuoteCancel,
     TResult Function()? addQuoteConfirm,
     required TResult orElse(),
   }) {
     if (addQuoteInProgress != null) {
-      return addQuoteInProgress(isFormValid);
+      return addQuoteInProgress(quote);
     }
     return orElse();
   }
@@ -1382,10 +1393,10 @@ class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
 }
 
 abstract class _AddQuoteInProgress implements QuotesState {
-  const factory _AddQuoteInProgress({required final bool isFormValid}) =
+  const factory _AddQuoteInProgress({required final Quote quote}) =
       _$AddQuoteInProgressImpl;
 
-  bool get isFormValid;
+  Quote get quote;
 
   /// Create a copy of QuotesState
   /// with the given fields replaced by the non-null parameter values.
@@ -1436,7 +1447,7 @@ class _$AddQuoteCancelImpl implements _AddQuoteCancel {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function(bool isFormValid) addQuoteInProgress,
+    required TResult Function(Quote quote) addQuoteInProgress,
     required TResult Function() addQuoteCancel,
     required TResult Function() addQuoteConfirm,
   }) {
@@ -1447,7 +1458,7 @@ class _$AddQuoteCancelImpl implements _AddQuoteCancel {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function(bool isFormValid)? addQuoteInProgress,
+    TResult? Function(Quote quote)? addQuoteInProgress,
     TResult? Function()? addQuoteCancel,
     TResult? Function()? addQuoteConfirm,
   }) {
@@ -1458,7 +1469,7 @@ class _$AddQuoteCancelImpl implements _AddQuoteCancel {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function(bool isFormValid)? addQuoteInProgress,
+    TResult Function(Quote quote)? addQuoteInProgress,
     TResult Function()? addQuoteCancel,
     TResult Function()? addQuoteConfirm,
     required TResult orElse(),
@@ -1553,7 +1564,7 @@ class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
-    required TResult Function(bool isFormValid) addQuoteInProgress,
+    required TResult Function(Quote quote) addQuoteInProgress,
     required TResult Function() addQuoteCancel,
     required TResult Function() addQuoteConfirm,
   }) {
@@ -1564,7 +1575,7 @@ class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
-    TResult? Function(bool isFormValid)? addQuoteInProgress,
+    TResult? Function(Quote quote)? addQuoteInProgress,
     TResult? Function()? addQuoteCancel,
     TResult? Function()? addQuoteConfirm,
   }) {
@@ -1575,7 +1586,7 @@ class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
-    TResult Function(bool isFormValid)? addQuoteInProgress,
+    TResult Function(Quote quote)? addQuoteInProgress,
     TResult Function()? addQuoteCancel,
     TResult Function()? addQuoteConfirm,
     required TResult orElse(),
