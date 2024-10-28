@@ -14,7 +14,17 @@ class ConfirmAddingQuoteButton extends StatelessWidget {
     final l10n = context.l10n;
     return BlocSelector<QuotesBloc, QuotesState, bool>(
       selector: (state) => state.maybeWhen(
-        addQuoteInProgress: (isFormValid) => isFormValid,
+        addQuoteInProgress: (quote) {
+          if (quote.turns.isEmpty) {
+            return false;
+          }
+          final turn = quote.turns.first;
+          return turn.utterance.isNotEmpty ||
+              turn.sayer.name.isNotEmpty ||
+              turn.verb.isNotEmpty ||
+              turn.saidTo.name.isNotEmpty ||
+              turn.context.isNotEmpty;
+        },
         orElse: () => false,
       ),
       builder: (context, enableConfirmButton) {
