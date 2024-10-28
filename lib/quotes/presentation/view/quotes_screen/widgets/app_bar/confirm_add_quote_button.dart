@@ -12,23 +12,21 @@ class ConfirmAddingQuoteButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return BlocBuilder<QuotesBloc, QuotesState>(
-      builder: (context, state) {
+    return BlocSelector<QuotesBloc, QuotesState, bool>(
+      selector: (state) => state.maybeWhen(
+        addQuoteInProgress: (isFormValid) => isFormValid,
+        orElse: () => false,
+      ),
+      builder: (context, enableConfirmButton) {
         return AppBarButton(
           text: l10n.confirmButtonText,
-          onPressed: state.maybeWhen(
-            addQuoteInProgress: (isFormValid) {
-              if (isFormValid) {
-                return () {
+          onPressed: enableConfirmButton
+              ? () {
                   context
                       .read<QuotesBloc>()
                       .add(const QuotesEvent.addQuoteConfirmCompleted());
-                };
-              }
-              return null;
-            },
-            orElse: () => null,
-          ),
+                }
+              : null,
         );
       },
     );

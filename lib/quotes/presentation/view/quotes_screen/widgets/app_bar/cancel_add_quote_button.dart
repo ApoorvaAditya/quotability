@@ -17,15 +17,25 @@ class CancelAddingQuoteButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(
         vertical: AppSizes.size8,
       ),
-      child: AppBarButton(
-        text: l10n.cancelButtonText,
-        onPressed: () {
-          final quotesBloc = context.read<QuotesBloc>();
-          quotesBloc.state.maybeWhen(
+      child: BlocSelector<QuotesBloc, QuotesState, bool>(
+        selector: (state) {
+          return state.maybeWhen(
             addQuoteInProgress: (_) {
-              quotesBloc.add(const QuotesEvent.addQuoteCancelClicked());
+              return true;
             },
-            orElse: () {},
+            orElse: () => false,
+          );
+        },
+        builder: (context, enableCancelButton) {
+          return AppBarButton(
+            text: l10n.cancelButtonText,
+            onPressed: enableCancelButton
+                ? () {
+                    context
+                        .read<QuotesBloc>()
+                        .add(const QuotesEvent.addQuoteCancelClicked());
+                  }
+                : null,
           );
         },
       ),
