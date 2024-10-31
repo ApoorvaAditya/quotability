@@ -13,7 +13,7 @@ class AddQuoteCard extends StatefulWidget {
 }
 
 class _AddQuoteCardState extends State<AddQuoteCard>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   final TextEditingController _quoteController = TextEditingController();
   final TextEditingController _sayerController = TextEditingController();
   final TextEditingController _verbController = TextEditingController();
@@ -22,8 +22,48 @@ class _AddQuoteCardState extends State<AddQuoteCard>
 
   final FocusNode _focusNode = FocusNode();
 
-  late final AnimationController _animationController;
-  late final Animation<double> _sizeAnimation;
+  late final AnimationController _cardAnimationController = AnimationController(
+    vsync: this,
+    duration: AppDurations.animationDuration,
+  );
+  late final Animation<double> _cardSizeAnimation = CurvedAnimation(
+    parent: _cardAnimationController,
+    curve: AppCurves.animationCurve,
+  );
+  late final AnimationController _textFieldSizeAnimationController =
+      AnimationController(
+    vsync: this,
+    duration: AppDurations.animationDuration,
+  )..value = 1;
+  late final Animation<double> _textFieldSizeAnimation = Tween<double>(
+    begin: 0,
+    end: 1,
+  ).animate(_textFieldSizeAnimationController);
+  late final Animation<double> _textFieldSizeNoAnimation =
+      const AlwaysStoppedAnimation(1);
+
+  @override
+  void dispose() {
+    _quoteController.dispose();
+    _sayerController.dispose();
+    _verbController.dispose();
+    _saidToController.dispose();
+    _contextController.dispose();
+
+    _focusNode.dispose();
+
+    _cardAnimationController.dispose();
+
+    super.dispose();
+  }
+
+  void clearAllFields() {
+    _quoteController.clear();
+    _sayerController.clear();
+    _verbController.clear();
+    _saidToController.clear();
+    _contextController.clear();
+  }
 
   void _addFormChangedEvent() {
     context.read<QuotesBloc>().add(
@@ -38,81 +78,50 @@ class _AddQuoteCardState extends State<AddQuoteCard>
   }
 
   @override
-  void initState() {
-    super.initState();
-
-    _animationController = AnimationController(
-      vsync: this,
-      duration: AppDurations.animationDuration,
-    );
-    _sizeAnimation = CurvedAnimation(
-      parent: _animationController,
-      curve: AppCurves.animationCurve,
-    );
-  }
-
-  @override
-  void dispose() {
-    _quoteController.dispose();
-    _sayerController.dispose();
-    _verbController.dispose();
-    _saidToController.dispose();
-    _contextController.dispose();
-
-    _focusNode.dispose();
-
-    _animationController.dispose();
-
-    super.dispose();
-  }
-
-  void clearAllFields() {
-    _quoteController.clear();
-    _sayerController.clear();
-    _verbController.clear();
-    _saidToController.clear();
-    _contextController.clear();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return BlocListener<QuotesBloc, QuotesState>(
       listenWhen: (_, current) => current.maybeWhen(
         addQuoteInProgress: (_) => true,
         addQuoteCancel: () => true,
-        addQuoteConfirm: () => true,
+        addQuoteConfirm: (_) => true,
         orElse: () => false,
       ),
       listener: (context, state) {
         state.maybeWhen(
           addQuoteInProgress: (_) {
-            _animationController
+            _cardAnimationController
                 .forward()
                 .whenComplete(_focusNode.requestFocus);
           },
           addQuoteCancel: () {
             FocusUtilities.closeKeyboard();
-            _animationController.reverse().whenCompleteOrCancel(() {
+            _cardAnimationController.reverse().whenCompleteOrCancel(() {
               clearAllFields();
+              _textFieldSizeAnimationController.value = 1;
               context
                   .read<QuotesBloc>()
                   .add(const QuotesEvent.addQuoteCancelCompleted());
             });
           },
-          addQuoteConfirm: () {
+          addQuoteConfirm: (_) {
             FocusUtilities.closeKeyboard();
-            _animationController.reset();
-            clearAllFields();
-            context
-                .read<QuotesBloc>()
-                .add(const QuotesEvent.addQuoteConfirmCompleted());
+            _textFieldSizeAnimationController
+                .reverse()
+                .whenCompleteOrCancel(() {
+              clearAllFields();
+              _cardAnimationController.reset();
+              _textFieldSizeAnimationController.value = 1;
+              context
+                  .read<QuotesBloc>()
+                  .add(const QuotesEvent.addQuoteConfirmCompleted());
+            });
           },
           orElse: () {},
         );
       },
       child: SizeTransition(
-        sizeFactor: _sizeAnimation,
+        sizeFactor: _cardSizeAnimation,
         axisAlignment: -1,
         child: Card(
           child: Padding(
@@ -137,36 +146,63 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                     inputFormatters: [PrefixTextInputFormatter(prefix: '- ')],
                     onChanged: (_) => _addFormChangedEvent(),
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      IntrinsicWidth(
-                        child: AddQuoteCardTextFormField(
-                          controller: _verbController,
-                          hintText: l10n.verbTextFieldHint,
-                          onChanged: (_) => _addFormChangedEvent(),
+                  SizeTransition(
+                    axisAlignment: -1,
+                    sizeFactor: (_verbController.text.isEmpty &&
+                            _saidToController.text.isEmpty)
+                        ? _textFieldSizeAnimation
+                        : _textFieldSizeNoAnimation,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        IntrinsicWidth(
+                          child: AddQuoteCardTextFormField(
+                            controller: _verbController,
+                            hintText: l10n.verbTextFieldHint,
+                            onChanged: (_) => _addFormChangedEvent(),
+                          ),
                         ),
-                      ),
-                      Text(
-                        l10n.verbSaidToConjunction,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      IntrinsicWidth(
-                        child: AddQuoteCardTextFormField(
-                          controller: _saidToController,
-                          hintText: l10n.saidToTextFieldHint,
-                          onChanged: (_) => _addFormChangedEvent(),
+                        Text(
+                          l10n.verbSaidToConjunction,
+                          style: Theme.of(context).textTheme.titleMedium,
                         ),
-                      ),
-                    ],
+                        IntrinsicWidth(
+                          child: AddQuoteCardTextFormField(
+                            controller: _saidToController,
+                            hintText: l10n.saidToTextFieldHint,
+                            onChanged: (_) => _addFormChangedEvent(),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  AddQuoteCardTextFormField(
-                    controller: _contextController,
-                    hintText: l10n.contextTextFieldHint,
-                    onChanged: (_) => _addFormChangedEvent(),
-                    textInputAction: TextInputAction.done,
+                  BlocSelector<QuotesBloc, QuotesState, Animation<double>>(
+                    selector: (state) {
+                      return state.maybeWhen(
+                        addQuoteConfirm: (quote) {
+                          if (quote.turns.isEmpty ||
+                              quote.turns.first.context.isEmpty) {
+                            return _textFieldSizeAnimation;
+                          }
+                          return _textFieldSizeNoAnimation;
+                        },
+                        orElse: () => _textFieldSizeAnimation,
+                      );
+                    },
+                    builder: (context, sizeAnimation) {
+                      return SizeTransition(
+                        axisAlignment: -1,
+                        sizeFactor: sizeAnimation,
+                        child: AddQuoteCardTextFormField(
+                          controller: _contextController,
+                          hintText: l10n.contextTextFieldHint,
+                          onChanged: (_) => _addFormChangedEvent(),
+                          textInputAction: TextInputAction.done,
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),

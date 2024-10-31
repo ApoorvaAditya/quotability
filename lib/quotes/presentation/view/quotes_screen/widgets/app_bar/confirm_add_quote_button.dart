@@ -32,9 +32,17 @@ class ConfirmAddingQuoteButton extends StatelessWidget {
           text: l10n.confirmButtonText,
           onPressed: enableConfirmButton
               ? () {
-                  context
-                      .read<QuotesBloc>()
-                      .add(const QuotesEvent.addQuoteConfirmClicked());
+                  final quotesBloc = context.read<QuotesBloc>();
+                  quotesBloc.state.maybeWhen(
+                    addQuoteInProgress: (quote) {
+                      quotesBloc.add(
+                        QuotesEvent.addQuoteConfirmClicked(
+                          quote: quote,
+                        ),
+                      );
+                    },
+                    orElse: () {},
+                  );
                 }
               : null,
         );
