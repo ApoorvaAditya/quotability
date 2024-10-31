@@ -16,6 +16,6 @@ class QuotesEvent with _$QuotesEvent {
   const factory QuotesEvent.addQuoteConfirmClicked({
     required Quote quote,
   }) = _AddQuoteConfirmClicked;
-  const factory QuotesEvent.addQuoteConfirmCompleted() =
+  const factory QuotesEvent.addQuoteConfirmCompleted({required Quote quote}) =
       _AddQuoteConfirmCompleted;
 }

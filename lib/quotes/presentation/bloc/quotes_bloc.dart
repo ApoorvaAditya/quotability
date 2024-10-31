@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:quotability/quotes/application/quotes_service/quotes_service.dart';
 import 'package:quotability/quotes/domain/domain.dart';
 
 part 'quotes_event.dart';
@@ -9,7 +10,9 @@ part 'quotes_bloc.freezed.dart';
 
 @injectable
 class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
-  QuotesBloc() : super(const QuotesState.initial()) {
+  QuotesBloc({required QuotesService quotesService})
+      : _quotesService = quotesService,
+        super(const QuotesState.initial()) {
     on<QuotesEvent>((event, emit) {
       event.when(
         addQuoteClicked: () => emit(
@@ -42,8 +45,13 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
         addQuoteCancelCompleted: () => emit(const QuotesState.initial()),
         addQuoteConfirmClicked: (quote) =>
             emit(QuotesState.addQuoteConfirm(quote: quote)),
-        addQuoteConfirmCompleted: () => emit(const QuotesState.initial()),
+        addQuoteConfirmCompleted: (quote) {
+          _quotesService.addQuote(quote);
+          emit(const QuotesState.initial());
+        },
       );
     });
   }
+
+  final QuotesService _quotesService;
 }

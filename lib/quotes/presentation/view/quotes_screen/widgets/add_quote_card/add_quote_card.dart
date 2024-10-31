@@ -104,7 +104,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                   .add(const QuotesEvent.addQuoteCancelCompleted());
             });
           },
-          addQuoteConfirm: (_) {
+          addQuoteConfirm: (quote) {
             FocusUtilities.closeKeyboard();
             _textFieldSizeAnimationController
                 .reverse()
@@ -114,7 +114,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
               _textFieldSizeAnimationController.value = 1;
               context
                   .read<QuotesBloc>()
-                  .add(const QuotesEvent.addQuoteConfirmCompleted());
+                  .add(QuotesEvent.addQuoteConfirmCompleted(quote: quote));
             });
           },
           orElse: () {},
