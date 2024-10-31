@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quotability/di/di.dart';
 import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/quotes/presentation/presentation.dart';
 import 'package:quotability/quotes/presentation/view/quotes_screen/widgets/widgets.dart';
@@ -10,7 +11,7 @@ class QuotesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => QuotesBloc(),
+      create: (_) => getIt.get<QuotesBloc>(),
       child: const QuotesView(),
     );
   }
