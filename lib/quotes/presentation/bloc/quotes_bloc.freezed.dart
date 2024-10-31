@@ -24,7 +24,7 @@ mixin _$QuotesEvent {
         addQuoteFormChanged,
     required TResult Function() addQuoteCancelClicked,
     required TResult Function() addQuoteCancelCompleted,
-    required TResult Function() addQuoteConfirmClicked,
+    required TResult Function(Quote quote) addQuoteConfirmClicked,
     required TResult Function() addQuoteConfirmCompleted,
   }) =>
       throw _privateConstructorUsedError;
@@ -36,7 +36,7 @@ mixin _$QuotesEvent {
         addQuoteFormChanged,
     TResult? Function()? addQuoteCancelClicked,
     TResult? Function()? addQuoteCancelCompleted,
-    TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function(Quote quote)? addQuoteConfirmClicked,
     TResult? Function()? addQuoteConfirmCompleted,
   }) =>
       throw _privateConstructorUsedError;
@@ -48,7 +48,7 @@ mixin _$QuotesEvent {
         addQuoteFormChanged,
     TResult Function()? addQuoteCancelClicked,
     TResult Function()? addQuoteCancelCompleted,
-    TResult Function()? addQuoteConfirmClicked,
+    TResult Function(Quote quote)? addQuoteConfirmClicked,
     TResult Function()? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) =>
@@ -159,7 +159,7 @@ class _$AddQuoteClickedImpl implements _AddQuoteClicked {
         addQuoteFormChanged,
     required TResult Function() addQuoteCancelClicked,
     required TResult Function() addQuoteCancelCompleted,
-    required TResult Function() addQuoteConfirmClicked,
+    required TResult Function(Quote quote) addQuoteConfirmClicked,
     required TResult Function() addQuoteConfirmCompleted,
   }) {
     return addQuoteClicked();
@@ -174,7 +174,7 @@ class _$AddQuoteClickedImpl implements _AddQuoteClicked {
         addQuoteFormChanged,
     TResult? Function()? addQuoteCancelClicked,
     TResult? Function()? addQuoteCancelCompleted,
-    TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function(Quote quote)? addQuoteConfirmClicked,
     TResult? Function()? addQuoteConfirmCompleted,
   }) {
     return addQuoteClicked?.call();
@@ -189,7 +189,7 @@ class _$AddQuoteClickedImpl implements _AddQuoteClicked {
         addQuoteFormChanged,
     TResult Function()? addQuoteCancelClicked,
     TResult Function()? addQuoteCancelCompleted,
-    TResult Function()? addQuoteConfirmClicked,
+    TResult Function(Quote quote)? addQuoteConfirmClicked,
     TResult Function()? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
@@ -366,7 +366,7 @@ class _$AddQuoteFormChangedImpl implements _AddQuoteFormChanged {
         addQuoteFormChanged,
     required TResult Function() addQuoteCancelClicked,
     required TResult Function() addQuoteCancelCompleted,
-    required TResult Function() addQuoteConfirmClicked,
+    required TResult Function(Quote quote) addQuoteConfirmClicked,
     required TResult Function() addQuoteConfirmCompleted,
   }) {
     return addQuoteFormChanged(quote, sayer, verb, saidTo, context);
@@ -381,7 +381,7 @@ class _$AddQuoteFormChangedImpl implements _AddQuoteFormChanged {
         addQuoteFormChanged,
     TResult? Function()? addQuoteCancelClicked,
     TResult? Function()? addQuoteCancelCompleted,
-    TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function(Quote quote)? addQuoteConfirmClicked,
     TResult? Function()? addQuoteConfirmCompleted,
   }) {
     return addQuoteFormChanged?.call(quote, sayer, verb, saidTo, context);
@@ -396,7 +396,7 @@ class _$AddQuoteFormChangedImpl implements _AddQuoteFormChanged {
         addQuoteFormChanged,
     TResult Function()? addQuoteCancelClicked,
     TResult Function()? addQuoteCancelCompleted,
-    TResult Function()? addQuoteConfirmClicked,
+    TResult Function(Quote quote)? addQuoteConfirmClicked,
     TResult Function()? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
@@ -525,7 +525,7 @@ class _$AddQuoteCancelClickedImpl implements _AddQuoteCancelClicked {
         addQuoteFormChanged,
     required TResult Function() addQuoteCancelClicked,
     required TResult Function() addQuoteCancelCompleted,
-    required TResult Function() addQuoteConfirmClicked,
+    required TResult Function(Quote quote) addQuoteConfirmClicked,
     required TResult Function() addQuoteConfirmCompleted,
   }) {
     return addQuoteCancelClicked();
@@ -540,7 +540,7 @@ class _$AddQuoteCancelClickedImpl implements _AddQuoteCancelClicked {
         addQuoteFormChanged,
     TResult? Function()? addQuoteCancelClicked,
     TResult? Function()? addQuoteCancelCompleted,
-    TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function(Quote quote)? addQuoteConfirmClicked,
     TResult? Function()? addQuoteConfirmCompleted,
   }) {
     return addQuoteCancelClicked?.call();
@@ -555,7 +555,7 @@ class _$AddQuoteCancelClickedImpl implements _AddQuoteCancelClicked {
         addQuoteFormChanged,
     TResult Function()? addQuoteCancelClicked,
     TResult Function()? addQuoteCancelCompleted,
-    TResult Function()? addQuoteConfirmClicked,
+    TResult Function(Quote quote)? addQuoteConfirmClicked,
     TResult Function()? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
@@ -668,7 +668,7 @@ class _$AddQuoteCancelCompletedImpl implements _AddQuoteCancelCompleted {
         addQuoteFormChanged,
     required TResult Function() addQuoteCancelClicked,
     required TResult Function() addQuoteCancelCompleted,
-    required TResult Function() addQuoteConfirmClicked,
+    required TResult Function(Quote quote) addQuoteConfirmClicked,
     required TResult Function() addQuoteConfirmCompleted,
   }) {
     return addQuoteCancelCompleted();
@@ -683,7 +683,7 @@ class _$AddQuoteCancelCompletedImpl implements _AddQuoteCancelCompleted {
         addQuoteFormChanged,
     TResult? Function()? addQuoteCancelClicked,
     TResult? Function()? addQuoteCancelCompleted,
-    TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function(Quote quote)? addQuoteConfirmClicked,
     TResult? Function()? addQuoteConfirmCompleted,
   }) {
     return addQuoteCancelCompleted?.call();
@@ -698,7 +698,7 @@ class _$AddQuoteCancelCompletedImpl implements _AddQuoteCancelCompleted {
         addQuoteFormChanged,
     TResult Function()? addQuoteCancelClicked,
     TResult Function()? addQuoteCancelCompleted,
-    TResult Function()? addQuoteConfirmClicked,
+    TResult Function(Quote quote)? addQuoteConfirmClicked,
     TResult Function()? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
@@ -767,6 +767,10 @@ abstract class _$$AddQuoteConfirmClickedImplCopyWith<$Res> {
           _$AddQuoteConfirmClickedImpl value,
           $Res Function(_$AddQuoteConfirmClickedImpl) then) =
       __$$AddQuoteConfirmClickedImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({Quote quote});
+
+  $QuoteCopyWith<$Res> get quote;
 }
 
 /// @nodoc
@@ -780,27 +784,62 @@ class __$$AddQuoteConfirmClickedImplCopyWithImpl<$Res>
 
   /// Create a copy of QuotesEvent
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quote = null,
+  }) {
+    return _then(_$AddQuoteConfirmClickedImpl(
+      quote: null == quote
+          ? _value.quote
+          : quote // ignore: cast_nullable_to_non_nullable
+              as Quote,
+    ));
+  }
+
+  /// Create a copy of QuotesEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $QuoteCopyWith<$Res> get quote {
+    return $QuoteCopyWith<$Res>(_value.quote, (value) {
+      return _then(_value.copyWith(quote: value));
+    });
+  }
 }
 
 /// @nodoc
 
 class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
-  const _$AddQuoteConfirmClickedImpl();
+  const _$AddQuoteConfirmClickedImpl({required this.quote});
+
+  @override
+  final Quote quote;
 
   @override
   String toString() {
-    return 'QuotesEvent.addQuoteConfirmClicked()';
+    return 'QuotesEvent.addQuoteConfirmClicked(quote: $quote)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$AddQuoteConfirmClickedImpl);
+            other is _$AddQuoteConfirmClickedImpl &&
+            (identical(other.quote, quote) || other.quote == quote));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, quote);
+
+  /// Create a copy of QuotesEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AddQuoteConfirmClickedImplCopyWith<_$AddQuoteConfirmClickedImpl>
+      get copyWith => __$$AddQuoteConfirmClickedImplCopyWithImpl<
+          _$AddQuoteConfirmClickedImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -811,10 +850,10 @@ class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
         addQuoteFormChanged,
     required TResult Function() addQuoteCancelClicked,
     required TResult Function() addQuoteCancelCompleted,
-    required TResult Function() addQuoteConfirmClicked,
+    required TResult Function(Quote quote) addQuoteConfirmClicked,
     required TResult Function() addQuoteConfirmCompleted,
   }) {
-    return addQuoteConfirmClicked();
+    return addQuoteConfirmClicked(quote);
   }
 
   @override
@@ -826,10 +865,10 @@ class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
         addQuoteFormChanged,
     TResult? Function()? addQuoteCancelClicked,
     TResult? Function()? addQuoteCancelCompleted,
-    TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function(Quote quote)? addQuoteConfirmClicked,
     TResult? Function()? addQuoteConfirmCompleted,
   }) {
-    return addQuoteConfirmClicked?.call();
+    return addQuoteConfirmClicked?.call(quote);
   }
 
   @override
@@ -841,12 +880,12 @@ class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
         addQuoteFormChanged,
     TResult Function()? addQuoteCancelClicked,
     TResult Function()? addQuoteCancelCompleted,
-    TResult Function()? addQuoteConfirmClicked,
+    TResult Function(Quote quote)? addQuoteConfirmClicked,
     TResult Function()? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
     if (addQuoteConfirmClicked != null) {
-      return addQuoteConfirmClicked();
+      return addQuoteConfirmClicked(quote);
     }
     return orElse();
   }
@@ -901,7 +940,16 @@ class _$AddQuoteConfirmClickedImpl implements _AddQuoteConfirmClicked {
 }
 
 abstract class _AddQuoteConfirmClicked implements QuotesEvent {
-  const factory _AddQuoteConfirmClicked() = _$AddQuoteConfirmClickedImpl;
+  const factory _AddQuoteConfirmClicked({required final Quote quote}) =
+      _$AddQuoteConfirmClickedImpl;
+
+  Quote get quote;
+
+  /// Create a copy of QuotesEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AddQuoteConfirmClickedImplCopyWith<_$AddQuoteConfirmClickedImpl>
+      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -954,7 +1002,7 @@ class _$AddQuoteConfirmCompletedImpl implements _AddQuoteConfirmCompleted {
         addQuoteFormChanged,
     required TResult Function() addQuoteCancelClicked,
     required TResult Function() addQuoteCancelCompleted,
-    required TResult Function() addQuoteConfirmClicked,
+    required TResult Function(Quote quote) addQuoteConfirmClicked,
     required TResult Function() addQuoteConfirmCompleted,
   }) {
     return addQuoteConfirmCompleted();
@@ -969,7 +1017,7 @@ class _$AddQuoteConfirmCompletedImpl implements _AddQuoteConfirmCompleted {
         addQuoteFormChanged,
     TResult? Function()? addQuoteCancelClicked,
     TResult? Function()? addQuoteCancelCompleted,
-    TResult? Function()? addQuoteConfirmClicked,
+    TResult? Function(Quote quote)? addQuoteConfirmClicked,
     TResult? Function()? addQuoteConfirmCompleted,
   }) {
     return addQuoteConfirmCompleted?.call();
@@ -984,7 +1032,7 @@ class _$AddQuoteConfirmCompletedImpl implements _AddQuoteConfirmCompleted {
         addQuoteFormChanged,
     TResult Function()? addQuoteCancelClicked,
     TResult Function()? addQuoteCancelCompleted,
-    TResult Function()? addQuoteConfirmClicked,
+    TResult Function(Quote quote)? addQuoteConfirmClicked,
     TResult Function()? addQuoteConfirmCompleted,
     required TResult orElse(),
   }) {
@@ -1054,7 +1102,7 @@ mixin _$QuotesState {
     required TResult Function() initial,
     required TResult Function(Quote quote) addQuoteInProgress,
     required TResult Function() addQuoteCancel,
-    required TResult Function() addQuoteConfirm,
+    required TResult Function(Quote quote) addQuoteConfirm,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -1062,7 +1110,7 @@ mixin _$QuotesState {
     TResult? Function()? initial,
     TResult? Function(Quote quote)? addQuoteInProgress,
     TResult? Function()? addQuoteCancel,
-    TResult? Function()? addQuoteConfirm,
+    TResult? Function(Quote quote)? addQuoteConfirm,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -1070,7 +1118,7 @@ mixin _$QuotesState {
     TResult Function()? initial,
     TResult Function(Quote quote)? addQuoteInProgress,
     TResult Function()? addQuoteCancel,
-    TResult Function()? addQuoteConfirm,
+    TResult Function(Quote quote)? addQuoteConfirm,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -1166,7 +1214,7 @@ class _$InitialImpl implements _Initial {
     required TResult Function() initial,
     required TResult Function(Quote quote) addQuoteInProgress,
     required TResult Function() addQuoteCancel,
-    required TResult Function() addQuoteConfirm,
+    required TResult Function(Quote quote) addQuoteConfirm,
   }) {
     return initial();
   }
@@ -1177,7 +1225,7 @@ class _$InitialImpl implements _Initial {
     TResult? Function()? initial,
     TResult? Function(Quote quote)? addQuoteInProgress,
     TResult? Function()? addQuoteCancel,
-    TResult? Function()? addQuoteConfirm,
+    TResult? Function(Quote quote)? addQuoteConfirm,
   }) {
     return initial?.call();
   }
@@ -1188,7 +1236,7 @@ class _$InitialImpl implements _Initial {
     TResult Function()? initial,
     TResult Function(Quote quote)? addQuoteInProgress,
     TResult Function()? addQuoteCancel,
-    TResult Function()? addQuoteConfirm,
+    TResult Function(Quote quote)? addQuoteConfirm,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -1323,7 +1371,7 @@ class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
     required TResult Function() initial,
     required TResult Function(Quote quote) addQuoteInProgress,
     required TResult Function() addQuoteCancel,
-    required TResult Function() addQuoteConfirm,
+    required TResult Function(Quote quote) addQuoteConfirm,
   }) {
     return addQuoteInProgress(quote);
   }
@@ -1334,7 +1382,7 @@ class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
     TResult? Function()? initial,
     TResult? Function(Quote quote)? addQuoteInProgress,
     TResult? Function()? addQuoteCancel,
-    TResult? Function()? addQuoteConfirm,
+    TResult? Function(Quote quote)? addQuoteConfirm,
   }) {
     return addQuoteInProgress?.call(quote);
   }
@@ -1345,7 +1393,7 @@ class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
     TResult Function()? initial,
     TResult Function(Quote quote)? addQuoteInProgress,
     TResult Function()? addQuoteCancel,
-    TResult Function()? addQuoteConfirm,
+    TResult Function(Quote quote)? addQuoteConfirm,
     required TResult orElse(),
   }) {
     if (addQuoteInProgress != null) {
@@ -1449,7 +1497,7 @@ class _$AddQuoteCancelImpl implements _AddQuoteCancel {
     required TResult Function() initial,
     required TResult Function(Quote quote) addQuoteInProgress,
     required TResult Function() addQuoteCancel,
-    required TResult Function() addQuoteConfirm,
+    required TResult Function(Quote quote) addQuoteConfirm,
   }) {
     return addQuoteCancel();
   }
@@ -1460,7 +1508,7 @@ class _$AddQuoteCancelImpl implements _AddQuoteCancel {
     TResult? Function()? initial,
     TResult? Function(Quote quote)? addQuoteInProgress,
     TResult? Function()? addQuoteCancel,
-    TResult? Function()? addQuoteConfirm,
+    TResult? Function(Quote quote)? addQuoteConfirm,
   }) {
     return addQuoteCancel?.call();
   }
@@ -1471,7 +1519,7 @@ class _$AddQuoteCancelImpl implements _AddQuoteCancel {
     TResult Function()? initial,
     TResult Function(Quote quote)? addQuoteInProgress,
     TResult Function()? addQuoteCancel,
-    TResult Function()? addQuoteConfirm,
+    TResult Function(Quote quote)? addQuoteConfirm,
     required TResult orElse(),
   }) {
     if (addQuoteCancel != null) {
@@ -1527,6 +1575,10 @@ abstract class _$$AddQuoteConfirmImplCopyWith<$Res> {
   factory _$$AddQuoteConfirmImplCopyWith(_$AddQuoteConfirmImpl value,
           $Res Function(_$AddQuoteConfirmImpl) then) =
       __$$AddQuoteConfirmImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({Quote quote});
+
+  $QuoteCopyWith<$Res> get quote;
 }
 
 /// @nodoc
@@ -1539,26 +1591,62 @@ class __$$AddQuoteConfirmImplCopyWithImpl<$Res>
 
   /// Create a copy of QuotesState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quote = null,
+  }) {
+    return _then(_$AddQuoteConfirmImpl(
+      quote: null == quote
+          ? _value.quote
+          : quote // ignore: cast_nullable_to_non_nullable
+              as Quote,
+    ));
+  }
+
+  /// Create a copy of QuotesState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $QuoteCopyWith<$Res> get quote {
+    return $QuoteCopyWith<$Res>(_value.quote, (value) {
+      return _then(_value.copyWith(quote: value));
+    });
+  }
 }
 
 /// @nodoc
 
 class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
-  const _$AddQuoteConfirmImpl();
+  const _$AddQuoteConfirmImpl({required this.quote});
+
+  @override
+  final Quote quote;
 
   @override
   String toString() {
-    return 'QuotesState.addQuoteConfirm()';
+    return 'QuotesState.addQuoteConfirm(quote: $quote)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$AddQuoteConfirmImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$AddQuoteConfirmImpl &&
+            (identical(other.quote, quote) || other.quote == quote));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, quote);
+
+  /// Create a copy of QuotesState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AddQuoteConfirmImplCopyWith<_$AddQuoteConfirmImpl> get copyWith =>
+      __$$AddQuoteConfirmImplCopyWithImpl<_$AddQuoteConfirmImpl>(
+          this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -1566,9 +1654,9 @@ class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
     required TResult Function() initial,
     required TResult Function(Quote quote) addQuoteInProgress,
     required TResult Function() addQuoteCancel,
-    required TResult Function() addQuoteConfirm,
+    required TResult Function(Quote quote) addQuoteConfirm,
   }) {
-    return addQuoteConfirm();
+    return addQuoteConfirm(quote);
   }
 
   @override
@@ -1577,9 +1665,9 @@ class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
     TResult? Function()? initial,
     TResult? Function(Quote quote)? addQuoteInProgress,
     TResult? Function()? addQuoteCancel,
-    TResult? Function()? addQuoteConfirm,
+    TResult? Function(Quote quote)? addQuoteConfirm,
   }) {
-    return addQuoteConfirm?.call();
+    return addQuoteConfirm?.call(quote);
   }
 
   @override
@@ -1588,11 +1676,11 @@ class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
     TResult Function()? initial,
     TResult Function(Quote quote)? addQuoteInProgress,
     TResult Function()? addQuoteCancel,
-    TResult Function()? addQuoteConfirm,
+    TResult Function(Quote quote)? addQuoteConfirm,
     required TResult orElse(),
   }) {
     if (addQuoteConfirm != null) {
-      return addQuoteConfirm();
+      return addQuoteConfirm(quote);
     }
     return orElse();
   }
@@ -1636,5 +1724,14 @@ class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
 }
 
 abstract class _AddQuoteConfirm implements QuotesState {
-  const factory _AddQuoteConfirm() = _$AddQuoteConfirmImpl;
+  const factory _AddQuoteConfirm({required final Quote quote}) =
+      _$AddQuoteConfirmImpl;
+
+  Quote get quote;
+
+  /// Create a copy of QuotesState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AddQuoteConfirmImplCopyWith<_$AddQuoteConfirmImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

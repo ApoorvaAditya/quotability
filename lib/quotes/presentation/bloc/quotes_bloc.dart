@@ -38,7 +38,8 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
         },
         addQuoteCancelClicked: () => emit(const QuotesState.addQuoteCancel()),
         addQuoteCancelCompleted: () => emit(const QuotesState.initial()),
-        addQuoteConfirmClicked: () => emit(const QuotesState.addQuoteConfirm()),
+        addQuoteConfirmClicked: (quote) =>
+            emit(QuotesState.addQuoteConfirm(quote: quote)),
         addQuoteConfirmCompleted: () => emit(const QuotesState.initial()),
       );
     });

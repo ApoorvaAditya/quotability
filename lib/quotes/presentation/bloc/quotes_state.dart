@@ -7,5 +7,7 @@ class QuotesState with _$QuotesState {
     required Quote quote,
   }) = _AddQuoteInProgress;
   const factory QuotesState.addQuoteCancel() = _AddQuoteCancel;
-  const factory QuotesState.addQuoteConfirm() = _AddQuoteConfirm;
+  const factory QuotesState.addQuoteConfirm({
+    required Quote quote,
+  }) = _AddQuoteConfirm;
 }
