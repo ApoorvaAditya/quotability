@@ -27,7 +27,10 @@ class App extends StatelessWidget {
         cardTheme: CardTheme(
           color: AppColors.primaryContainer,
           elevation: AppSizes.size0,
-          margin: const EdgeInsets.symmetric(horizontal: AppSizes.size16),
+          margin: const EdgeInsets.symmetric(
+            horizontal: AppSizes.size16,
+            vertical: AppSizes.size8,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSizes.size8),
           ),
