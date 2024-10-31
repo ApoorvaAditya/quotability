@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:quotability/quotes/application/quotes_service/quotes_service.dart';
+import 'package:quotability/quotes/application/application.dart';
 import 'package:quotability/quotes/domain/domain.dart';
 
 part 'quotes_event.dart';
@@ -10,13 +10,16 @@ part 'quotes_bloc.freezed.dart';
 
 @injectable
 class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
-  QuotesBloc({required QuotesService quotesService})
+  QuotesBloc({required IQuotesService quotesService})
       : _quotesService = quotesService,
-        super(const QuotesState.initial()) {
+        super(QuotesState.initial(quotes: quotesService.quotes)) {
     on<QuotesEvent>((event, emit) {
       event.when(
         addQuoteClicked: () => emit(
-          const QuotesState.addQuoteInProgress(quote: Quote()),
+          QuotesState.addQuoteInProgress(
+            quotes: state.quotes,
+            quote: const Quote(),
+          ),
         ),
         addQuoteFormChanged: (
           quote,
@@ -27,6 +30,7 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
         ) {
           emit(
             QuotesState.addQuoteInProgress(
+              quotes: state.quotes,
               quote: Quote(
                 turns: [
                   Turn(
@@ -41,17 +45,21 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
             ),
           );
         },
-        addQuoteCancelClicked: () => emit(const QuotesState.addQuoteCancel()),
-        addQuoteCancelCompleted: () => emit(const QuotesState.initial()),
-        addQuoteConfirmClicked: (quote) =>
-            emit(QuotesState.addQuoteConfirm(quote: quote)),
+        addQuoteCancelClicked: () => emit(
+          QuotesState.addQuoteCancel(quotes: state.quotes),
+        ),
+        addQuoteCancelCompleted: () =>
+            emit(QuotesState.initial(quotes: _quotesService.quotes)),
+        addQuoteConfirmClicked: (quote) => emit(
+          QuotesState.addQuoteConfirm(quotes: state.quotes, quote: quote),
+        ),
         addQuoteConfirmCompleted: (quote) {
           _quotesService.addQuote(quote);
-          emit(const QuotesState.initial());
+          emit(QuotesState.initial(quotes: _quotesService.quotes));
         },
       );
     });
   }
 
-  final QuotesService _quotesService;
+  final IQuotesService _quotesService;
 }

@@ -14,7 +14,7 @@ class ConfirmAddingQuoteButton extends StatelessWidget {
     final l10n = context.l10n;
     return BlocSelector<QuotesBloc, QuotesState, bool>(
       selector: (state) => state.maybeWhen(
-        addQuoteInProgress: (quote) {
+        addQuoteInProgress: (_, quote) {
           if (quote.turns.isEmpty) {
             return false;
           }
@@ -34,7 +34,7 @@ class ConfirmAddingQuoteButton extends StatelessWidget {
               ? () {
                   final quotesBloc = context.read<QuotesBloc>();
                   quotesBloc.state.maybeWhen(
-                    addQuoteInProgress: (quote) {
+                    addQuoteInProgress: (_, quote) {
                       quotesBloc.add(
                         QuotesEvent.addQuoteConfirmClicked(
                           quote: quote,

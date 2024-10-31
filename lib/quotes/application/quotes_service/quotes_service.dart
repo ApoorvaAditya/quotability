@@ -4,10 +4,13 @@ import 'package:quotability/quotes/domain/models/quote.dart';
 
 @Singleton(as: IQuotesService)
 class QuotesService implements IQuotesService {
-  final List<Quote> _quotes = [];
+  List<Quote> _quotes = [];
 
   @override
   void addQuote(Quote quote) {
-    _quotes.add(quote);
+    _quotes = [quote, ..._quotes];
   }
+
+  @override
+  List<Quote> get quotes => _quotes;
 }

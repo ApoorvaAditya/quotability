@@ -20,7 +20,7 @@ class CancelAddingQuoteButton extends StatelessWidget {
       child: BlocSelector<QuotesBloc, QuotesState, bool>(
         selector: (state) {
           return state.maybeWhen(
-            addQuoteInProgress: (_) {
+            addQuoteInProgress: (_, __) {
               return true;
             },
             orElse: () => false,

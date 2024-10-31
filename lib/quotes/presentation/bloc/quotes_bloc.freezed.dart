@@ -1145,28 +1145,30 @@ abstract class _AddQuoteConfirmCompleted implements QuotesEvent {
 
 /// @nodoc
 mixin _$QuotesState {
+  List<Quote> get quotes => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function(Quote quote) addQuoteInProgress,
-    required TResult Function() addQuoteCancel,
-    required TResult Function(Quote quote) addQuoteConfirm,
+    required TResult Function(List<Quote> quotes) initial,
+    required TResult Function(List<Quote> quotes, Quote quote)
+        addQuoteInProgress,
+    required TResult Function(List<Quote> quotes) addQuoteCancel,
+    required TResult Function(List<Quote> quotes, Quote quote) addQuoteConfirm,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function(Quote quote)? addQuoteInProgress,
-    TResult? Function()? addQuoteCancel,
-    TResult? Function(Quote quote)? addQuoteConfirm,
+    TResult? Function(List<Quote> quotes)? initial,
+    TResult? Function(List<Quote> quotes, Quote quote)? addQuoteInProgress,
+    TResult? Function(List<Quote> quotes)? addQuoteCancel,
+    TResult? Function(List<Quote> quotes, Quote quote)? addQuoteConfirm,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function(Quote quote)? addQuoteInProgress,
-    TResult Function()? addQuoteCancel,
-    TResult Function(Quote quote)? addQuoteConfirm,
+    TResult Function(List<Quote> quotes)? initial,
+    TResult Function(List<Quote> quotes, Quote quote)? addQuoteInProgress,
+    TResult Function(List<Quote> quotes)? addQuoteCancel,
+    TResult Function(List<Quote> quotes, Quote quote)? addQuoteConfirm,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -1195,6 +1197,12 @@ mixin _$QuotesState {
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
+
+  /// Create a copy of QuotesState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $QuotesStateCopyWith<QuotesState> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -1202,6 +1210,8 @@ abstract class $QuotesStateCopyWith<$Res> {
   factory $QuotesStateCopyWith(
           QuotesState value, $Res Function(QuotesState) then) =
       _$QuotesStateCopyWithImpl<$Res, QuotesState>;
+  @useResult
+  $Res call({List<Quote> quotes});
 }
 
 /// @nodoc
@@ -1216,13 +1226,29 @@ class _$QuotesStateCopyWithImpl<$Res, $Val extends QuotesState>
 
   /// Create a copy of QuotesState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quotes = null,
+  }) {
+    return _then(_value.copyWith(
+      quotes: null == quotes
+          ? _value.quotes
+          : quotes // ignore: cast_nullable_to_non_nullable
+              as List<Quote>,
+    ) as $Val);
+  }
 }
 
 /// @nodoc
-abstract class _$$InitialImplCopyWith<$Res> {
+abstract class _$$InitialImplCopyWith<$Res>
+    implements $QuotesStateCopyWith<$Res> {
   factory _$$InitialImplCopyWith(
           _$InitialImpl value, $Res Function(_$InitialImpl) then) =
       __$$InitialImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<Quote> quotes});
 }
 
 /// @nodoc
@@ -1235,60 +1261,92 @@ class __$$InitialImplCopyWithImpl<$Res>
 
   /// Create a copy of QuotesState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quotes = null,
+  }) {
+    return _then(_$InitialImpl(
+      quotes: null == quotes
+          ? _value._quotes
+          : quotes // ignore: cast_nullable_to_non_nullable
+              as List<Quote>,
+    ));
+  }
 }
 
 /// @nodoc
 
 class _$InitialImpl implements _Initial {
-  const _$InitialImpl();
+  const _$InitialImpl({required final List<Quote> quotes}) : _quotes = quotes;
+
+  final List<Quote> _quotes;
+  @override
+  List<Quote> get quotes {
+    if (_quotes is EqualUnmodifiableListView) return _quotes;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_quotes);
+  }
 
   @override
   String toString() {
-    return 'QuotesState.initial()';
+    return 'QuotesState.initial(quotes: $quotes)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$InitialImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$InitialImpl &&
+            const DeepCollectionEquality().equals(other._quotes, _quotes));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_quotes));
+
+  /// Create a copy of QuotesState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$InitialImplCopyWith<_$InitialImpl> get copyWith =>
+      __$$InitialImplCopyWithImpl<_$InitialImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function(Quote quote) addQuoteInProgress,
-    required TResult Function() addQuoteCancel,
-    required TResult Function(Quote quote) addQuoteConfirm,
+    required TResult Function(List<Quote> quotes) initial,
+    required TResult Function(List<Quote> quotes, Quote quote)
+        addQuoteInProgress,
+    required TResult Function(List<Quote> quotes) addQuoteCancel,
+    required TResult Function(List<Quote> quotes, Quote quote) addQuoteConfirm,
   }) {
-    return initial();
+    return initial(quotes);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function(Quote quote)? addQuoteInProgress,
-    TResult? Function()? addQuoteCancel,
-    TResult? Function(Quote quote)? addQuoteConfirm,
+    TResult? Function(List<Quote> quotes)? initial,
+    TResult? Function(List<Quote> quotes, Quote quote)? addQuoteInProgress,
+    TResult? Function(List<Quote> quotes)? addQuoteCancel,
+    TResult? Function(List<Quote> quotes, Quote quote)? addQuoteConfirm,
   }) {
-    return initial?.call();
+    return initial?.call(quotes);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function(Quote quote)? addQuoteInProgress,
-    TResult Function()? addQuoteCancel,
-    TResult Function(Quote quote)? addQuoteConfirm,
+    TResult Function(List<Quote> quotes)? initial,
+    TResult Function(List<Quote> quotes, Quote quote)? addQuoteInProgress,
+    TResult Function(List<Quote> quotes)? addQuoteCancel,
+    TResult Function(List<Quote> quotes, Quote quote)? addQuoteConfirm,
     required TResult orElse(),
   }) {
     if (initial != null) {
-      return initial();
+      return initial(quotes);
     }
     return orElse();
   }
@@ -1332,16 +1390,28 @@ class _$InitialImpl implements _Initial {
 }
 
 abstract class _Initial implements QuotesState {
-  const factory _Initial() = _$InitialImpl;
+  const factory _Initial({required final List<Quote> quotes}) = _$InitialImpl;
+
+  @override
+  List<Quote> get quotes;
+
+  /// Create a copy of QuotesState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$InitialImplCopyWith<_$InitialImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$AddQuoteInProgressImplCopyWith<$Res> {
+abstract class _$$AddQuoteInProgressImplCopyWith<$Res>
+    implements $QuotesStateCopyWith<$Res> {
   factory _$$AddQuoteInProgressImplCopyWith(_$AddQuoteInProgressImpl value,
           $Res Function(_$AddQuoteInProgressImpl) then) =
       __$$AddQuoteInProgressImplCopyWithImpl<$Res>;
+  @override
   @useResult
-  $Res call({Quote quote});
+  $Res call({List<Quote> quotes, Quote quote});
 
   $QuoteCopyWith<$Res> get quote;
 }
@@ -1359,9 +1429,14 @@ class __$$AddQuoteInProgressImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? quotes = null,
     Object? quote = null,
   }) {
     return _then(_$AddQuoteInProgressImpl(
+      quotes: null == quotes
+          ? _value._quotes
+          : quotes // ignore: cast_nullable_to_non_nullable
+              as List<Quote>,
       quote: null == quote
           ? _value.quote
           : quote // ignore: cast_nullable_to_non_nullable
@@ -1383,14 +1458,24 @@ class __$$AddQuoteInProgressImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
-  const _$AddQuoteInProgressImpl({required this.quote});
+  const _$AddQuoteInProgressImpl(
+      {required final List<Quote> quotes, required this.quote})
+      : _quotes = quotes;
+
+  final List<Quote> _quotes;
+  @override
+  List<Quote> get quotes {
+    if (_quotes is EqualUnmodifiableListView) return _quotes;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_quotes);
+  }
 
   @override
   final Quote quote;
 
   @override
   String toString() {
-    return 'QuotesState.addQuoteInProgress(quote: $quote)';
+    return 'QuotesState.addQuoteInProgress(quotes: $quotes, quote: $quote)';
   }
 
   @override
@@ -1398,11 +1483,13 @@ class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$AddQuoteInProgressImpl &&
+            const DeepCollectionEquality().equals(other._quotes, _quotes) &&
             (identical(other.quote, quote) || other.quote == quote));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, quote);
+  int get hashCode => Object.hash(
+      runtimeType, const DeepCollectionEquality().hash(_quotes), quote);
 
   /// Create a copy of QuotesState
   /// with the given fields replaced by the non-null parameter values.
@@ -1416,36 +1503,37 @@ class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function(Quote quote) addQuoteInProgress,
-    required TResult Function() addQuoteCancel,
-    required TResult Function(Quote quote) addQuoteConfirm,
+    required TResult Function(List<Quote> quotes) initial,
+    required TResult Function(List<Quote> quotes, Quote quote)
+        addQuoteInProgress,
+    required TResult Function(List<Quote> quotes) addQuoteCancel,
+    required TResult Function(List<Quote> quotes, Quote quote) addQuoteConfirm,
   }) {
-    return addQuoteInProgress(quote);
+    return addQuoteInProgress(quotes, quote);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function(Quote quote)? addQuoteInProgress,
-    TResult? Function()? addQuoteCancel,
-    TResult? Function(Quote quote)? addQuoteConfirm,
+    TResult? Function(List<Quote> quotes)? initial,
+    TResult? Function(List<Quote> quotes, Quote quote)? addQuoteInProgress,
+    TResult? Function(List<Quote> quotes)? addQuoteCancel,
+    TResult? Function(List<Quote> quotes, Quote quote)? addQuoteConfirm,
   }) {
-    return addQuoteInProgress?.call(quote);
+    return addQuoteInProgress?.call(quotes, quote);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function(Quote quote)? addQuoteInProgress,
-    TResult Function()? addQuoteCancel,
-    TResult Function(Quote quote)? addQuoteConfirm,
+    TResult Function(List<Quote> quotes)? initial,
+    TResult Function(List<Quote> quotes, Quote quote)? addQuoteInProgress,
+    TResult Function(List<Quote> quotes)? addQuoteCancel,
+    TResult Function(List<Quote> quotes, Quote quote)? addQuoteConfirm,
     required TResult orElse(),
   }) {
     if (addQuoteInProgress != null) {
-      return addQuoteInProgress(quote);
+      return addQuoteInProgress(quotes, quote);
     }
     return orElse();
   }
@@ -1489,23 +1577,31 @@ class _$AddQuoteInProgressImpl implements _AddQuoteInProgress {
 }
 
 abstract class _AddQuoteInProgress implements QuotesState {
-  const factory _AddQuoteInProgress({required final Quote quote}) =
-      _$AddQuoteInProgressImpl;
+  const factory _AddQuoteInProgress(
+      {required final List<Quote> quotes,
+      required final Quote quote}) = _$AddQuoteInProgressImpl;
 
+  @override
+  List<Quote> get quotes;
   Quote get quote;
 
   /// Create a copy of QuotesState
   /// with the given fields replaced by the non-null parameter values.
+  @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$AddQuoteInProgressImplCopyWith<_$AddQuoteInProgressImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$AddQuoteCancelImplCopyWith<$Res> {
+abstract class _$$AddQuoteCancelImplCopyWith<$Res>
+    implements $QuotesStateCopyWith<$Res> {
   factory _$$AddQuoteCancelImplCopyWith(_$AddQuoteCancelImpl value,
           $Res Function(_$AddQuoteCancelImpl) then) =
       __$$AddQuoteCancelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<Quote> quotes});
 }
 
 /// @nodoc
@@ -1518,60 +1614,94 @@ class __$$AddQuoteCancelImplCopyWithImpl<$Res>
 
   /// Create a copy of QuotesState
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? quotes = null,
+  }) {
+    return _then(_$AddQuoteCancelImpl(
+      quotes: null == quotes
+          ? _value._quotes
+          : quotes // ignore: cast_nullable_to_non_nullable
+              as List<Quote>,
+    ));
+  }
 }
 
 /// @nodoc
 
 class _$AddQuoteCancelImpl implements _AddQuoteCancel {
-  const _$AddQuoteCancelImpl();
+  const _$AddQuoteCancelImpl({required final List<Quote> quotes})
+      : _quotes = quotes;
+
+  final List<Quote> _quotes;
+  @override
+  List<Quote> get quotes {
+    if (_quotes is EqualUnmodifiableListView) return _quotes;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_quotes);
+  }
 
   @override
   String toString() {
-    return 'QuotesState.addQuoteCancel()';
+    return 'QuotesState.addQuoteCancel(quotes: $quotes)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$AddQuoteCancelImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$AddQuoteCancelImpl &&
+            const DeepCollectionEquality().equals(other._quotes, _quotes));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_quotes));
+
+  /// Create a copy of QuotesState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AddQuoteCancelImplCopyWith<_$AddQuoteCancelImpl> get copyWith =>
+      __$$AddQuoteCancelImplCopyWithImpl<_$AddQuoteCancelImpl>(
+          this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function(Quote quote) addQuoteInProgress,
-    required TResult Function() addQuoteCancel,
-    required TResult Function(Quote quote) addQuoteConfirm,
+    required TResult Function(List<Quote> quotes) initial,
+    required TResult Function(List<Quote> quotes, Quote quote)
+        addQuoteInProgress,
+    required TResult Function(List<Quote> quotes) addQuoteCancel,
+    required TResult Function(List<Quote> quotes, Quote quote) addQuoteConfirm,
   }) {
-    return addQuoteCancel();
+    return addQuoteCancel(quotes);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function(Quote quote)? addQuoteInProgress,
-    TResult? Function()? addQuoteCancel,
-    TResult? Function(Quote quote)? addQuoteConfirm,
+    TResult? Function(List<Quote> quotes)? initial,
+    TResult? Function(List<Quote> quotes, Quote quote)? addQuoteInProgress,
+    TResult? Function(List<Quote> quotes)? addQuoteCancel,
+    TResult? Function(List<Quote> quotes, Quote quote)? addQuoteConfirm,
   }) {
-    return addQuoteCancel?.call();
+    return addQuoteCancel?.call(quotes);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function(Quote quote)? addQuoteInProgress,
-    TResult Function()? addQuoteCancel,
-    TResult Function(Quote quote)? addQuoteConfirm,
+    TResult Function(List<Quote> quotes)? initial,
+    TResult Function(List<Quote> quotes, Quote quote)? addQuoteInProgress,
+    TResult Function(List<Quote> quotes)? addQuoteCancel,
+    TResult Function(List<Quote> quotes, Quote quote)? addQuoteConfirm,
     required TResult orElse(),
   }) {
     if (addQuoteCancel != null) {
-      return addQuoteCancel();
+      return addQuoteCancel(quotes);
     }
     return orElse();
   }
@@ -1615,16 +1745,29 @@ class _$AddQuoteCancelImpl implements _AddQuoteCancel {
 }
 
 abstract class _AddQuoteCancel implements QuotesState {
-  const factory _AddQuoteCancel() = _$AddQuoteCancelImpl;
+  const factory _AddQuoteCancel({required final List<Quote> quotes}) =
+      _$AddQuoteCancelImpl;
+
+  @override
+  List<Quote> get quotes;
+
+  /// Create a copy of QuotesState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$AddQuoteCancelImplCopyWith<_$AddQuoteCancelImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$AddQuoteConfirmImplCopyWith<$Res> {
+abstract class _$$AddQuoteConfirmImplCopyWith<$Res>
+    implements $QuotesStateCopyWith<$Res> {
   factory _$$AddQuoteConfirmImplCopyWith(_$AddQuoteConfirmImpl value,
           $Res Function(_$AddQuoteConfirmImpl) then) =
       __$$AddQuoteConfirmImplCopyWithImpl<$Res>;
+  @override
   @useResult
-  $Res call({Quote quote});
+  $Res call({List<Quote> quotes, Quote quote});
 
   $QuoteCopyWith<$Res> get quote;
 }
@@ -1642,9 +1785,14 @@ class __$$AddQuoteConfirmImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? quotes = null,
     Object? quote = null,
   }) {
     return _then(_$AddQuoteConfirmImpl(
+      quotes: null == quotes
+          ? _value._quotes
+          : quotes // ignore: cast_nullable_to_non_nullable
+              as List<Quote>,
       quote: null == quote
           ? _value.quote
           : quote // ignore: cast_nullable_to_non_nullable
@@ -1666,14 +1814,24 @@ class __$$AddQuoteConfirmImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
-  const _$AddQuoteConfirmImpl({required this.quote});
+  const _$AddQuoteConfirmImpl(
+      {required final List<Quote> quotes, required this.quote})
+      : _quotes = quotes;
+
+  final List<Quote> _quotes;
+  @override
+  List<Quote> get quotes {
+    if (_quotes is EqualUnmodifiableListView) return _quotes;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_quotes);
+  }
 
   @override
   final Quote quote;
 
   @override
   String toString() {
-    return 'QuotesState.addQuoteConfirm(quote: $quote)';
+    return 'QuotesState.addQuoteConfirm(quotes: $quotes, quote: $quote)';
   }
 
   @override
@@ -1681,11 +1839,13 @@ class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$AddQuoteConfirmImpl &&
+            const DeepCollectionEquality().equals(other._quotes, _quotes) &&
             (identical(other.quote, quote) || other.quote == quote));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, quote);
+  int get hashCode => Object.hash(
+      runtimeType, const DeepCollectionEquality().hash(_quotes), quote);
 
   /// Create a copy of QuotesState
   /// with the given fields replaced by the non-null parameter values.
@@ -1699,36 +1859,37 @@ class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() initial,
-    required TResult Function(Quote quote) addQuoteInProgress,
-    required TResult Function() addQuoteCancel,
-    required TResult Function(Quote quote) addQuoteConfirm,
+    required TResult Function(List<Quote> quotes) initial,
+    required TResult Function(List<Quote> quotes, Quote quote)
+        addQuoteInProgress,
+    required TResult Function(List<Quote> quotes) addQuoteCancel,
+    required TResult Function(List<Quote> quotes, Quote quote) addQuoteConfirm,
   }) {
-    return addQuoteConfirm(quote);
+    return addQuoteConfirm(quotes, quote);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? initial,
-    TResult? Function(Quote quote)? addQuoteInProgress,
-    TResult? Function()? addQuoteCancel,
-    TResult? Function(Quote quote)? addQuoteConfirm,
+    TResult? Function(List<Quote> quotes)? initial,
+    TResult? Function(List<Quote> quotes, Quote quote)? addQuoteInProgress,
+    TResult? Function(List<Quote> quotes)? addQuoteCancel,
+    TResult? Function(List<Quote> quotes, Quote quote)? addQuoteConfirm,
   }) {
-    return addQuoteConfirm?.call(quote);
+    return addQuoteConfirm?.call(quotes, quote);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? initial,
-    TResult Function(Quote quote)? addQuoteInProgress,
-    TResult Function()? addQuoteCancel,
-    TResult Function(Quote quote)? addQuoteConfirm,
+    TResult Function(List<Quote> quotes)? initial,
+    TResult Function(List<Quote> quotes, Quote quote)? addQuoteInProgress,
+    TResult Function(List<Quote> quotes)? addQuoteCancel,
+    TResult Function(List<Quote> quotes, Quote quote)? addQuoteConfirm,
     required TResult orElse(),
   }) {
     if (addQuoteConfirm != null) {
-      return addQuoteConfirm(quote);
+      return addQuoteConfirm(quotes, quote);
     }
     return orElse();
   }
@@ -1772,13 +1933,17 @@ class _$AddQuoteConfirmImpl implements _AddQuoteConfirm {
 }
 
 abstract class _AddQuoteConfirm implements QuotesState {
-  const factory _AddQuoteConfirm({required final Quote quote}) =
-      _$AddQuoteConfirmImpl;
+  const factory _AddQuoteConfirm(
+      {required final List<Quote> quotes,
+      required final Quote quote}) = _$AddQuoteConfirmImpl;
 
+  @override
+  List<Quote> get quotes;
   Quote get quote;
 
   /// Create a copy of QuotesState
   /// with the given fields replaced by the non-null parameter values.
+  @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$AddQuoteConfirmImplCopyWith<_$AddQuoteConfirmImpl> get copyWith =>
       throw _privateConstructorUsedError;

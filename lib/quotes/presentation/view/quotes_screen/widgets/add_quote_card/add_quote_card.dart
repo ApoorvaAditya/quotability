@@ -82,19 +82,19 @@ class _AddQuoteCardState extends State<AddQuoteCard>
     final l10n = context.l10n;
     return BlocListener<QuotesBloc, QuotesState>(
       listenWhen: (_, current) => current.maybeWhen(
-        addQuoteInProgress: (_) => true,
-        addQuoteCancel: () => true,
-        addQuoteConfirm: (_) => true,
+        addQuoteInProgress: (_, __) => true,
+        addQuoteCancel: (_) => true,
+        addQuoteConfirm: (_, __) => true,
         orElse: () => false,
       ),
       listener: (context, state) {
         state.maybeWhen(
-          addQuoteInProgress: (_) {
+          addQuoteInProgress: (_, __) {
             _cardAnimationController
                 .forward()
                 .whenComplete(_focusNode.requestFocus);
           },
-          addQuoteCancel: () {
+          addQuoteCancel: (_) {
             FocusUtilities.closeKeyboard();
             _cardAnimationController.reverse().whenCompleteOrCancel(() {
               clearAllFields();
@@ -104,7 +104,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                   .add(const QuotesEvent.addQuoteCancelCompleted());
             });
           },
-          addQuoteConfirm: (quote) {
+          addQuoteConfirm: (_, quote) {
             FocusUtilities.closeKeyboard();
             _textFieldSizeAnimationController
                 .reverse()
@@ -181,7 +181,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                   BlocSelector<QuotesBloc, QuotesState, Animation<double>>(
                     selector: (state) {
                       return state.maybeWhen(
-                        addQuoteConfirm: (quote) {
+                        addQuoteConfirm: (_, quote) {
                           if (quote.turns.isEmpty ||
                               quote.turns.first.context.isEmpty) {
                             return _textFieldSizeAnimation;
