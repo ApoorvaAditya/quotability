@@ -20,10 +20,10 @@ class AppBarButton extends StatelessWidget {
       child: AnimatedOpacity(
         duration: AppDurations.animationDuration,
         opacity: context.select<QuotesBloc, double>(
-          (bloc) => bloc.state.maybeWhen(
-            addQuoteInProgress: (_, __) => 1.0,
-            orElse: () => 0.0,
-          ),
+          (bloc) => switch (bloc.state) {
+            QuotesStateAddQuoteInProgress() => 1.0,
+            _ => 0.0,
+          },
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSizes.size4),

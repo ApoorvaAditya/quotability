@@ -12,21 +12,20 @@ class AddQuoteFloatingActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedScale(
       scale: context.select<QuotesBloc, double>(
-        (bloc) => bloc.state.maybeWhen(
-          addQuoteInProgress: (_, __) => 0.0,
-          orElse: () => 1.0,
-        ),
+        (bloc) => switch (bloc.state) {
+          QuotesStateAddQuoteInProgress() => 0.0,
+          _ => 1.0,
+        },
       ),
       duration: AppDurations.animationDuration,
       child: FloatingActionButton(
         onPressed: () {
           final quotesBloc = context.read<QuotesBloc>();
-          quotesBloc.state.maybeMap(
-            initial: (_) {
+          switch (quotesBloc.state) {
+            case QuotesStateInitial():
               quotesBloc.add(const QuotesEvent.addQuoteClicked());
-            },
-            orElse: () {},
-          );
+            default:
+          }
         },
         child: const Icon(Icons.add),
       ),

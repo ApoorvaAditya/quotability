@@ -14,20 +14,21 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
       : _quotesService = quotesService,
         super(QuotesState.initial(quotes: quotesService.quotes)) {
     on<QuotesEvent>((event, emit) {
-      event.when(
-        addQuoteClicked: () => emit(
-          QuotesState.addQuoteInProgress(
-            quotes: state.quotes,
-            quote: const Quote(),
-          ),
-        ),
-        addQuoteFormChanged: (
-          quote,
-          sayer,
-          verb,
-          saidTo,
-          context,
-        ) {
+      switch (event) {
+        case QuotesEventAddQuoteClicked():
+          emit(
+            QuotesState.addQuoteInProgress(
+              quotes: state.quotes,
+              quote: const Quote(),
+            ),
+          );
+        case QuotesEventAddQuoteFormChanged(
+            :final quote,
+            :final sayer,
+            :final verb,
+            :final saidTo,
+            :final context,
+          ):
           emit(
             QuotesState.addQuoteInProgress(
               quotes: state.quotes,
@@ -44,20 +45,20 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
               ),
             ),
           );
-        },
-        addQuoteCancelClicked: () => emit(
-          QuotesState.addQuoteCancel(quotes: state.quotes),
-        ),
-        addQuoteCancelCompleted: () =>
-            emit(QuotesState.initial(quotes: _quotesService.quotes)),
-        addQuoteConfirmClicked: (quote) => emit(
-          QuotesState.addQuoteConfirm(quotes: state.quotes, quote: quote),
-        ),
-        addQuoteConfirmCompleted: (quote) {
+        case QuotesEventAddQuoteCancelClicked():
+          emit(
+            QuotesState.addQuoteCancel(quotes: state.quotes),
+          );
+        case QuotesEventAddQuoteCancelCompleted():
+          emit(QuotesState.initial(quotes: _quotesService.quotes));
+        case QuotesEventAddQuoteConfirmClicked(:final quote):
+          emit(
+            QuotesState.addQuoteConfirm(quotes: state.quotes, quote: quote),
+          );
+        case QuotesEventAddQuoteConfirmCompleted(:final quote):
           _quotesService.addQuote(quote);
           emit(QuotesState.initial(quotes: _quotesService.quotes));
-        },
-      );
+      }
     });
   }
 

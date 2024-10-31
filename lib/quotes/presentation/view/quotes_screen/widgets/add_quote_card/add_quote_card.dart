@@ -81,20 +81,19 @@ class _AddQuoteCardState extends State<AddQuoteCard>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return BlocListener<QuotesBloc, QuotesState>(
-      listenWhen: (_, current) => current.maybeWhen(
-        addQuoteInProgress: (_, __) => true,
-        addQuoteCancel: (_) => true,
-        addQuoteConfirm: (_, __) => true,
-        orElse: () => false,
-      ),
+      listenWhen: (_, current) => switch (current) {
+        QuotesStateAddQuoteInProgress() => true,
+        QuotesStateAddQuoteCancel() => true,
+        QuotesStateAddQuoteConfirm() => true,
+        _ => false,
+      },
       listener: (context, state) {
-        state.maybeWhen(
-          addQuoteInProgress: (_, __) {
+        switch (state) {
+          case QuotesStateAddQuoteInProgress():
             _cardAnimationController
                 .forward()
                 .whenComplete(_focusNode.requestFocus);
-          },
-          addQuoteCancel: (_) {
+          case QuotesStateAddQuoteCancel():
             FocusUtilities.closeKeyboard();
             _cardAnimationController.reverse().whenCompleteOrCancel(() {
               clearAllFields();
@@ -103,8 +102,7 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                   .read<QuotesBloc>()
                   .add(const QuotesEvent.addQuoteCancelCompleted());
             });
-          },
-          addQuoteConfirm: (_, quote) {
+          case QuotesStateAddQuoteConfirm(:final quote):
             FocusUtilities.closeKeyboard();
             _textFieldSizeAnimationController
                 .reverse()
@@ -116,9 +114,8 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                   .read<QuotesBloc>()
                   .add(QuotesEvent.addQuoteConfirmCompleted(quote: quote));
             });
-          },
-          orElse: () {},
-        );
+          default:
+        }
       },
       child: SizeTransition(
         sizeFactor: _cardSizeAnimation,
@@ -180,16 +177,14 @@ class _AddQuoteCardState extends State<AddQuoteCard>
                   ),
                   BlocSelector<QuotesBloc, QuotesState, Animation<double>>(
                     selector: (state) {
-                      return state.maybeWhen(
-                        addQuoteConfirm: (_, quote) {
-                          if (quote.turns.isEmpty ||
-                              quote.turns.first.context.isEmpty) {
-                            return _textFieldSizeAnimation;
-                          }
-                          return _textFieldSizeNoAnimation;
-                        },
-                        orElse: () => _textFieldSizeAnimation,
-                      );
+                      return switch (state) {
+                        QuotesStateAddQuoteConfirm(:final quote) =>
+                          (quote.turns.isEmpty ||
+                                  quote.turns.first.context.isEmpty)
+                              ? _textFieldSizeAnimation
+                              : _textFieldSizeNoAnimation,
+                        _ => _textFieldSizeAnimation,
+                      };
                     },
                     builder: (context, sizeAnimation) {
                       return SizeTransition(

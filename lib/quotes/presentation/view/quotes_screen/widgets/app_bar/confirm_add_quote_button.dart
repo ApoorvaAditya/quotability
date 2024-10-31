@@ -13,36 +13,25 @@ class ConfirmAddingQuoteButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return BlocSelector<QuotesBloc, QuotesState, bool>(
-      selector: (state) => state.maybeWhen(
-        addQuoteInProgress: (_, quote) {
-          if (quote.turns.isEmpty) {
-            return false;
-          }
-          final turn = quote.turns.first;
-          return turn.utterance.isNotEmpty ||
-              turn.sayer.name.isNotEmpty ||
-              turn.verb.isNotEmpty ||
-              turn.saidTo.name.isNotEmpty ||
-              turn.context.isNotEmpty;
-        },
-        orElse: () => false,
-      ),
+      selector: (state) => switch (state) {
+        QuotesStateAddQuoteInProgress(:final quote) => quote.turns.isNotEmpty,
+        _ => false,
+      },
       builder: (context, enableConfirmButton) {
         return AppBarButton(
           text: l10n.confirmButtonText,
           onPressed: enableConfirmButton
               ? () {
                   final quotesBloc = context.read<QuotesBloc>();
-                  quotesBloc.state.maybeWhen(
-                    addQuoteInProgress: (_, quote) {
+                  switch (quotesBloc.state) {
+                    case QuotesStateAddQuoteInProgress(:final quote):
                       quotesBloc.add(
                         QuotesEvent.addQuoteConfirmClicked(
                           quote: quote,
                         ),
                       );
-                    },
-                    orElse: () {},
-                  );
+                    default:
+                  }
                 }
               : null,
         );

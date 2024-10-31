@@ -5,19 +5,20 @@ abstract interface class QuotesStateCommon {
 }
 
 @freezed
-class QuotesState with _$QuotesState implements QuotesStateCommon {
-  const factory QuotesState.initial({required List<Quote> quotes}) = _Initial;
+sealed class QuotesState with _$QuotesState implements QuotesStateCommon {
+  const factory QuotesState.initial({required List<Quote> quotes}) =
+      QuotesStateInitial;
 
   const factory QuotesState.addQuoteInProgress({
     required List<Quote> quotes,
     required Quote quote,
-  }) = _AddQuoteInProgress;
+  }) = QuotesStateAddQuoteInProgress;
 
   const factory QuotesState.addQuoteCancel({required List<Quote> quotes}) =
-      _AddQuoteCancel;
+      QuotesStateAddQuoteCancel;
 
   const factory QuotesState.addQuoteConfirm({
     required List<Quote> quotes,
     required Quote quote,
-  }) = _AddQuoteConfirm;
+  }) = QuotesStateAddQuoteConfirm;
 }

@@ -18,13 +18,9 @@ class CancelAddingQuoteButton extends StatelessWidget {
         vertical: AppSizes.size8,
       ),
       child: BlocSelector<QuotesBloc, QuotesState, bool>(
-        selector: (state) {
-          return state.maybeWhen(
-            addQuoteInProgress: (_, __) {
-              return true;
-            },
-            orElse: () => false,
-          );
+        selector: (state) => switch (state) {
+          QuotesStateAddQuoteInProgress() => true,
+          _ => false,
         },
         builder: (context, enableCancelButton) {
           return AppBarButton(
