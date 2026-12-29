@@ -69,6 +69,14 @@ jobs:
           dart analyze --fatal-infos
           dart run bloc_tools:bloc lint .
 
+      # app_desktop_shell's tests build a native asset (cnativeapi), which
+      # needs the GTK, X11 and Xi development headers on Linux.
+      - name: Install Linux build dependencies for package tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config \
+            libgtk-3-dev libx11-dev libxi-dev
+
       - name: Package tests and coverage (app_core and every package, 100% each)
         run: dart run tool/check_packages.dart
 
