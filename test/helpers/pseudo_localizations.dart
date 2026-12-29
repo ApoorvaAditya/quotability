@@ -2,6 +2,7 @@
 // ignore_for_file: type=lint, always_use_package_imports
 
 import 'package:quotability/l10n/gen/app_localizations_en.dart';
+
 import 'pseudo.dart';
 
 /// English, pseudo-localized. Used by tests only.
@@ -10,39 +11,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get appTitle => pseudoLocalize(super.appTitle);
-
-  @override
-  String get counterAppBarTitle => pseudoLocalize(super.counterAppBarTitle);
-
-  @override
-  String get counterValueLabel => pseudoLocalize(super.counterValueLabel);
-
-  @override
-  String counterValue(int value) => pseudoLocalize(super.counterValue(value));
-
-  @override
-  String counterValueSemanticLabel(int value) => pseudoLocalize(super.counterValueSemanticLabel(value));
-
-  @override
-  String get counterIncrementTooltip => pseudoLocalize(super.counterIncrementTooltip);
-
-  @override
-  String get counterDecrementTooltip => pseudoLocalize(super.counterDecrementTooltip);
-
-  @override
-  String get counterKeyboardHint => pseudoLocalize(super.counterKeyboardHint);
-
-  @override
-  String get counterErrorStorage => pseudoLocalize(super.counterErrorStorage);
-
-  @override
-  String get counterErrorCorruptedData => pseudoLocalize(super.counterErrorCorruptedData);
-
-  @override
-  String counterErrorBelowMinimum(int min) => pseudoLocalize(super.counterErrorBelowMinimum(min));
-
-  @override
-  String counterErrorAboveMaximum(int max) => pseudoLocalize(super.counterErrorAboveMaximum(max));
 
   @override
   String get loadingSemanticLabel => pseudoLocalize(super.loadingSemanticLabel);
@@ -69,37 +37,45 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get errorScreenMessage => pseudoLocalize(super.errorScreenMessage);
 
   @override
-  String get networkErrorNoConnection => pseudoLocalize(super.networkErrorNoConnection);
+  String get networkErrorNoConnection =>
+      pseudoLocalize(super.networkErrorNoConnection);
 
   @override
   String get networkErrorTimeout => pseudoLocalize(super.networkErrorTimeout);
 
   @override
-  String get networkErrorUnauthorized => pseudoLocalize(super.networkErrorUnauthorized);
+  String get networkErrorUnauthorized =>
+      pseudoLocalize(super.networkErrorUnauthorized);
 
   @override
-  String get networkErrorForbidden => pseudoLocalize(super.networkErrorForbidden);
+  String get networkErrorForbidden =>
+      pseudoLocalize(super.networkErrorForbidden);
 
   @override
   String get networkErrorNotFound => pseudoLocalize(super.networkErrorNotFound);
 
   @override
-  String get networkErrorRequestRejected => pseudoLocalize(super.networkErrorRequestRejected);
+  String get networkErrorRequestRejected =>
+      pseudoLocalize(super.networkErrorRequestRejected);
 
   @override
   String get networkErrorServer => pseudoLocalize(super.networkErrorServer);
 
   @override
-  String get networkErrorBadResponse => pseudoLocalize(super.networkErrorBadResponse);
+  String get networkErrorBadResponse =>
+      pseudoLocalize(super.networkErrorBadResponse);
 
   @override
-  String get networkErrorCancelled => pseudoLocalize(super.networkErrorCancelled);
+  String get networkErrorCancelled =>
+      pseudoLocalize(super.networkErrorCancelled);
 
   @override
-  String get networkErrorBadCertificate => pseudoLocalize(super.networkErrorBadCertificate);
+  String get networkErrorBadCertificate =>
+      pseudoLocalize(super.networkErrorBadCertificate);
 
   @override
-  String get networkErrorUnexpected => pseudoLocalize(super.networkErrorUnexpected);
+  String get networkErrorUnexpected =>
+      pseudoLocalize(super.networkErrorUnexpected);
 
   @override
   String get languageName => pseudoLocalize(super.languageName);
@@ -123,41 +99,222 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get settingsThemeDark => pseudoLocalize(super.settingsThemeDark);
 
   @override
-  String get settingsLanguageSection => pseudoLocalize(super.settingsLanguageSection);
+  String get settingsLanguageSection =>
+      pseudoLocalize(super.settingsLanguageSection);
 
   @override
-  String get settingsLanguageSystem => pseudoLocalize(super.settingsLanguageSystem);
+  String get settingsLanguageSystem =>
+      pseudoLocalize(super.settingsLanguageSystem);
 
   @override
   String get settingsErrorStorage => pseudoLocalize(super.settingsErrorStorage);
 
   @override
-  String get settingsErrorCorruptedData => pseudoLocalize(super.settingsErrorCorruptedData);
-
-  @override
-  String get postsTitle => pseudoLocalize(super.postsTitle);
-
-  @override
-  String get postsEmpty => pseudoLocalize(super.postsEmpty);
-
-  @override
-  String get postsOpenTooltip => pseudoLocalize(super.postsOpenTooltip);
-
-  @override
-  String postsOfflineNotice(DateTime date) => pseudoLocalize(super.postsOfflineNotice(date));
+  String get settingsErrorCorruptedData =>
+      pseudoLocalize(super.settingsErrorCorruptedData);
 
   @override
   String get offlineDataSection => pseudoLocalize(super.offlineDataSection);
 
   @override
-  String get offlineDataDescription => pseudoLocalize(super.offlineDataDescription);
+  String get offlineDataDescription =>
+      pseudoLocalize(super.offlineDataDescription);
 
   @override
-  String get offlineDataClearButton => pseudoLocalize(super.offlineDataClearButton);
+  String get offlineDataClearButton =>
+      pseudoLocalize(super.offlineDataClearButton);
 
   @override
   String get offlineDataCleared => pseudoLocalize(super.offlineDataCleared);
 
   @override
-  String get offlineDataClearFailed => pseudoLocalize(super.offlineDataClearFailed);
+  String get offlineDataClearFailed =>
+      pseudoLocalize(super.offlineDataClearFailed);
+
+  @override
+  String get quotesAddButton => pseudoLocalize(super.quotesAddButton);
+
+  @override
+  String get quotesEmpty => pseudoLocalize(super.quotesEmpty);
+
+  @override
+  String get quotesNoMatches => pseudoLocalize(super.quotesNoMatches);
+
+  @override
+  String get quotesSearchLabel => pseudoLocalize(super.quotesSearchLabel);
+
+  @override
+  String get quotesErrorStorage => pseudoLocalize(super.quotesErrorStorage);
+
+  @override
+  String quoteWords(String words) => pseudoLocalize(super.quoteWords(words));
+
+  @override
+  String quoteAttribution(String attribution) =>
+      pseudoLocalize(super.quoteAttribution(attribution));
+
+  @override
+  String quoteBySpeaker(String speaker) =>
+      pseudoLocalize(super.quoteBySpeaker(speaker));
+
+  @override
+  String quoteBySpeakerVerb(String speaker, String verb) =>
+      pseudoLocalize(super.quoteBySpeakerVerb(speaker, verb));
+
+  @override
+  String quoteBySpeakerTo(String speaker, String saidTo) =>
+      pseudoLocalize(super.quoteBySpeakerTo(speaker, saidTo));
+
+  @override
+  String quoteBySpeakerVerbTo(String speaker, String verb, String saidTo) =>
+      pseudoLocalize(super.quoteBySpeakerVerbTo(speaker, verb, saidTo));
+
+  @override
+  String quoteTo(String saidTo) => pseudoLocalize(super.quoteTo(saidTo));
+
+  @override
+  String quoteVerbTo(String verb, String saidTo) =>
+      pseudoLocalize(super.quoteVerbTo(verb, saidTo));
+
+  @override
+  String quoteSaidOn(DateTime date) => pseudoLocalize(super.quoteSaidOn(date));
+
+  @override
+  String quoteDetails(String details) =>
+      pseudoLocalize(super.quoteDetails(details));
+
+  @override
+  String get quoteDetailsSeparator =>
+      pseudoLocalize(super.quoteDetailsSeparator);
+
+  @override
+  String get quotePrivateLabel => pseudoLocalize(super.quotePrivateLabel);
+
+  @override
+  String get quoteFavoriteButton => pseudoLocalize(super.quoteFavoriteButton);
+
+  @override
+  String get quoteUnfavoriteButton =>
+      pseudoLocalize(super.quoteUnfavoriteButton);
+
+  @override
+  String get quoteDeleteButton => pseudoLocalize(super.quoteDeleteButton);
+
+  @override
+  String get quoteDeleteTitle => pseudoLocalize(super.quoteDeleteTitle);
+
+  @override
+  String get quoteDeleteMessage => pseudoLocalize(super.quoteDeleteMessage);
+
+  @override
+  String get quoteDeleteConfirm => pseudoLocalize(super.quoteDeleteConfirm);
+
+  @override
+  String get quoteDeleteCancel => pseudoLocalize(super.quoteDeleteCancel);
+
+  @override
+  String get addQuoteTitle => pseudoLocalize(super.addQuoteTitle);
+
+  @override
+  String get addQuoteSaveButton => pseudoLocalize(super.addQuoteSaveButton);
+
+  @override
+  String get addQuoteWordsLabel => pseudoLocalize(super.addQuoteWordsLabel);
+
+  @override
+  String get addQuoteRemoveLineButton =>
+      pseudoLocalize(super.addQuoteRemoveLineButton);
+
+  @override
+  String get addQuoteSpeakerLabel => pseudoLocalize(super.addQuoteSpeakerLabel);
+
+  @override
+  String get addQuoteVerbLabel => pseudoLocalize(super.addQuoteVerbLabel);
+
+  @override
+  String get addQuoteSaidToLabel => pseudoLocalize(super.addQuoteSaidToLabel);
+
+  @override
+  String get addQuoteAddLineButton =>
+      pseudoLocalize(super.addQuoteAddLineButton);
+
+  @override
+  String get addQuoteSaidOnPickerTitle =>
+      pseudoLocalize(super.addQuoteSaidOnPickerTitle);
+
+  @override
+  String get addQuotePlaceLabel => pseudoLocalize(super.addQuotePlaceLabel);
+
+  @override
+  String get addQuoteSituationLabel =>
+      pseudoLocalize(super.addQuoteSituationLabel);
+
+  @override
+  String get addQuoteSituationHint =>
+      pseudoLocalize(super.addQuoteSituationHint);
+
+  @override
+  String get addQuotePrivateLabel => pseudoLocalize(super.addQuotePrivateLabel);
+
+  @override
+  String quotePrivateBy(String speaker) =>
+      pseudoLocalize(super.quotePrivateBy(speaker));
+
+  @override
+  String get quoteShowPrivateButton =>
+      pseudoLocalize(super.quoteShowPrivateButton);
+
+  @override
+  String get addQuoteCancelButton => pseudoLocalize(super.addQuoteCancelButton);
+
+  @override
+  String get addQuoteDiscardTitle => pseudoLocalize(super.addQuoteDiscardTitle);
+
+  @override
+  String get addQuoteDiscardMessage =>
+      pseudoLocalize(super.addQuoteDiscardMessage);
+
+  @override
+  String get addQuoteDiscardConfirm =>
+      pseudoLocalize(super.addQuoteDiscardConfirm);
+
+  @override
+  String get addQuoteKeepEditing => pseudoLocalize(super.addQuoteKeepEditing);
+
+  @override
+  String get addQuoteNewNameChip => pseudoLocalize(super.addQuoteNewNameChip);
+
+  @override
+  String get addQuoteSaidToChip => pseudoLocalize(super.addQuoteSaidToChip);
+
+  @override
+  String get addQuoteWhereChip => pseudoLocalize(super.addQuoteWhereChip);
+
+  @override
+  String get addQuoteWhenChip => pseudoLocalize(super.addQuoteWhenChip);
+
+  @override
+  String get addQuoteToday => pseudoLocalize(super.addQuoteToday);
+
+  @override
+  String addQuoteDay(DateTime date) => pseudoLocalize(super.addQuoteDay(date));
+
+  @override
+  String get addQuoteSwipeHint => pseudoLocalize(super.addQuoteSwipeHint);
+
+  @override
+  String get addQuoteVerbSaid => pseudoLocalize(super.addQuoteVerbSaid);
+
+  @override
+  String get addQuoteVerbYelled => pseudoLocalize(super.addQuoteVerbYelled);
+
+  @override
+  String get addQuoteVerbWhispered =>
+      pseudoLocalize(super.addQuoteVerbWhispered);
+
+  @override
+  String get addQuoteVerbSang => pseudoLocalize(super.addQuoteVerbSang);
+
+  @override
+  String get addQuoteVerbAsked => pseudoLocalize(super.addQuoteVerbAsked);
 }

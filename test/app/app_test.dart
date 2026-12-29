@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:quotability/app/app.dart';
 import 'package:quotability/di/injection.dart';
-import 'package:quotability/features/counter/presentation/bloc/counter_bloc.dart';
+import 'package:quotability/features/quotes/presentation/bloc/quotes_bloc.dart';
 import 'package:quotability/features/settings/domain/entities/app_settings.dart';
 import 'package:quotability/features/settings/domain/value_objects/theme_preference.dart';
 import 'package:quotability/features/settings/presentation/bloc/settings_bloc.dart';
@@ -15,8 +15,8 @@ import 'package:quotability/infrastructure/session/no_session_status.dart';
 
 import '../features/settings/helpers.dart';
 
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
+class _MockQuotesBloc extends MockBloc<QuotesEvent, QuotesState>
+    implements QuotesBloc;
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
@@ -45,11 +45,11 @@ void main() {
   setUp(() {
     session = _Session();
     addTearDown(session.controller.close);
-    final counterBloc = _MockCounterBloc();
-    when(() => counterBloc.state).thenReturn(const CounterState.loading());
+    final quotesBloc = _MockQuotesBloc();
+    when(() => quotesBloc.state).thenReturn(const QuotesState.loading());
     settingsBloc = _MockSettingsBloc();
     getIt
-      ..registerFactory<CounterBloc>(() => counterBloc)
+      ..registerFactory<QuotesBloc>(() => quotesBloc)
       ..registerFactory<SettingsBloc>(() => settingsBloc)
       ..registerSingleton<SessionStatus>(const NoSessionStatus())
       ..registerSingleton<AuthRoutePolicy>(AuthRoutePolicy.open);
@@ -68,13 +68,13 @@ void main() {
     tester,
   ) async {
     var created = 0;
-    await getIt.unregister<CounterBloc>();
+    await getIt.unregister<QuotesBloc>();
     await getIt.unregister<SessionStatus>();
     getIt
-      ..registerFactory<CounterBloc>(() {
+      ..registerFactory<QuotesBloc>(() {
         created++;
-        final bloc = _MockCounterBloc();
-        when(() => bloc.state).thenReturn(const CounterState.loading());
+        final bloc = _MockQuotesBloc();
+        when(() => bloc.state).thenReturn(const QuotesState.loading());
         return bloc;
       })
       ..registerSingleton<SessionStatus>(session);
@@ -106,6 +106,6 @@ void main() {
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.themeMode, ThemeMode.dark);
     expect(app.locale, const Locale('es'));
-    expect(find.text('Contador'), findsOneWidget);
+    expect(find.text('Añadir cita'), findsOneWidget);
   });
 }

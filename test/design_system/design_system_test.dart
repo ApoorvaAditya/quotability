@@ -1,5 +1,6 @@
 import 'package:cupertino_native_better/cupertino_native_better.dart'
     show CNButton, CNButtonStyle, CNSegmentedControl;
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quotability/design_system/adaptive_buttons.dart';
@@ -304,6 +305,29 @@ void main() {
       native.onValueChanged(2);
       expect(picked, _Choice.c);
     });
+  });
+
+  testWidgets('on an Apple device, the height follows the host', (
+    tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    await pumpOn(
+      tester,
+      TargetPlatform.iOS,
+      AdaptiveSegmentedControl<_Choice>(
+        values: _Choice.values,
+        selected: _Choice.a,
+        labelOf: (c) => c.name,
+        semanticLabel: 'Choice',
+        onChanged: (_) {},
+      ),
+    );
+    final native = tester.widget<CNSegmentedControl>(
+      find.byType(CNSegmentedControl),
+    );
+    expect(native.height, anyOf(32, 48));
+    debugDefaultTargetPlatformOverride = null;
   });
 
   test('the segmented control height depends on native vs fallback', () {

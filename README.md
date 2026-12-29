@@ -1,4 +1,17 @@
-# Flutter template
+# Quotability
+
+A personal app for saving the things people around you say: one line or a
+back-and-forth, who said it, how, to whom, when and where. Offline first, on
+iPhone, Android and the web.
+
+This repository was started from the `flutter_app_template` repository, so
+everything below about the template applies. The template's `counter` and
+`posts` reference features were removed; the app's feature is
+`lib/features/quotes`. Decisions specific to Quotability are ADRs 18 and 19 in
+`docs/adr/`.
+
+## The template
+
 
 A Flutter app template built on Domain-Driven Design and Clean Architecture,
 with one goal: **invalid states are unrepresentable**. If a state makes no

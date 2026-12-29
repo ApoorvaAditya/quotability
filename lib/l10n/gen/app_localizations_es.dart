@@ -13,68 +13,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appTitle => 'Quotability';
 
   @override
-  String get counterAppBarTitle => 'Contador';
-
-  @override
-  String get counterValueLabel => 'Valor actual';
-
-  @override
-  String counterValue(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return '$valueString';
-  }
-
-  @override
-  String counterValueSemanticLabel(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return 'Valor actual: $valueString';
-  }
-
-  @override
-  String get counterIncrementTooltip => 'Aumentar contador';
-
-  @override
-  String get counterDecrementTooltip => 'Disminuir contador';
-
-  @override
-  String get counterKeyboardHint =>
-      'Usa las flechas o + y − para cambiar el valor';
-
-  @override
-  String get counterErrorStorage =>
-      'No se pudo acceder a los datos guardados. Inténtalo de nuevo.';
-
-  @override
-  String get counterErrorCorruptedData =>
-      'No se pudieron leer los datos guardados del contador.';
-
-  @override
-  String counterErrorBelowMinimum(int min) {
-    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String minString = minNumberFormat.format(min);
-
-    return 'El contador no puede bajar de $minString.';
-  }
-
-  @override
-  String counterErrorAboveMaximum(int max) {
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String maxString = maxNumberFormat.format(max);
-
-    return 'El contador no puede superar $maxString.';
-  }
-
-  @override
   String get loadingSemanticLabel => 'Cargando';
 
   @override
@@ -176,23 +114,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron leer tus ajustes guardados; se usan los predeterminados.';
 
   @override
-  String get postsTitle => 'Publicaciones';
-
-  @override
-  String get postsEmpty => 'Aún no hay publicaciones.';
-
-  @override
-  String get postsOpenTooltip => 'Abrir publicaciones';
-
-  @override
-  String postsOfflineNotice(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'Sin conexión. Se muestran las publicaciones guardadas el $dateString.';
-  }
-
-  @override
   String get offlineDataSection => 'Datos sin conexión';
 
   @override
@@ -208,4 +129,206 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get offlineDataClearFailed =>
       'No se pudieron borrar todos los datos sin conexión. Inténtalo de nuevo.';
+
+  @override
+  String get quotesAddButton => 'Añadir cita';
+
+  @override
+  String get quotesEmpty =>
+      'Todavía no hay nada. Cuando alguien diga algo que valga la pena guardar, toca Añadir cita.';
+
+  @override
+  String get quotesNoMatches => 'Ninguna cita coincide con tu búsqueda.';
+
+  @override
+  String get quotesSearchLabel => 'Busca citas, personas y lugares';
+
+  @override
+  String get quotesErrorStorage =>
+      'No se pudieron leer tus citas guardadas. Inténtalo de nuevo.';
+
+  @override
+  String quoteWords(String words) {
+    return '«$words»';
+  }
+
+  @override
+  String quoteAttribution(String attribution) {
+    return '— $attribution';
+  }
+
+  @override
+  String quoteBySpeaker(String speaker) {
+    return 'dijo $speaker';
+  }
+
+  @override
+  String quoteBySpeakerVerb(String speaker, String verb) {
+    return '$speaker $verb';
+  }
+
+  @override
+  String quoteBySpeakerTo(String speaker, String saidTo) {
+    return '$speaker le dijo a $saidTo';
+  }
+
+  @override
+  String quoteBySpeakerVerbTo(String speaker, String verb, String saidTo) {
+    return '$speaker $verb a $saidTo';
+  }
+
+  @override
+  String quoteTo(String saidTo) {
+    return 'Dicho a $saidTo';
+  }
+
+  @override
+  String quoteVerbTo(String verb, String saidTo) {
+    return '$verb a $saidTo';
+  }
+
+  @override
+  String quoteSaidOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String quoteDetails(String details) {
+    return '$details';
+  }
+
+  @override
+  String get quoteDetailsSeparator => ' · ';
+
+  @override
+  String get quotePrivateLabel => 'Privada';
+
+  @override
+  String get quoteFavoriteButton => 'Añadir a favoritas';
+
+  @override
+  String get quoteUnfavoriteButton => 'Quitar de favoritas';
+
+  @override
+  String get quoteDeleteButton => 'Eliminar cita';
+
+  @override
+  String get quoteDeleteTitle => '¿Eliminar esta cita?';
+
+  @override
+  String get quoteDeleteMessage =>
+      'Se elimina para siempre. No hay forma de recuperarla.';
+
+  @override
+  String get quoteDeleteConfirm => 'Eliminar';
+
+  @override
+  String get quoteDeleteCancel => 'Conservarla';
+
+  @override
+  String get addQuoteTitle => 'Nueva cita';
+
+  @override
+  String get addQuoteSaveButton => 'Guardar';
+
+  @override
+  String get addQuoteWordsLabel => 'Lo que se dijo';
+
+  @override
+  String get addQuoteRemoveLineButton => 'Quitar esta línea';
+
+  @override
+  String get addQuoteSpeakerLabel => 'Quién lo dijo';
+
+  @override
+  String get addQuoteVerbLabel => 'Cómo se dijo';
+
+  @override
+  String get addQuoteSaidToLabel => 'A quién';
+
+  @override
+  String get addQuoteAddLineButton => 'Su respuesta';
+
+  @override
+  String get addQuoteSaidOnPickerTitle => 'Día en que se dijo';
+
+  @override
+  String get addQuotePlaceLabel => 'Dónde';
+
+  @override
+  String get addQuoteSituationLabel => 'Cuándo';
+
+  @override
+  String get addQuoteSituationHint => 'cuando se prendió fuego el horno';
+
+  @override
+  String get addQuotePrivateLabel => 'Privada';
+
+  @override
+  String quotePrivateBy(String speaker) {
+    return 'Privada · $speaker';
+  }
+
+  @override
+  String get quoteShowPrivateButton => 'Mostrar';
+
+  @override
+  String get addQuoteCancelButton => 'Cancelar';
+
+  @override
+  String get addQuoteDiscardTitle => '¿Descartar esta cita?';
+
+  @override
+  String get addQuoteDiscardMessage => 'Lo que escribiste no se guardará.';
+
+  @override
+  String get addQuoteDiscardConfirm => 'Descartar';
+
+  @override
+  String get addQuoteKeepEditing => 'Seguir editando';
+
+  @override
+  String get addQuoteNewNameChip => 'Nombre';
+
+  @override
+  String get addQuoteSaidToChip => 'A quién';
+
+  @override
+  String get addQuoteWhereChip => 'Dónde';
+
+  @override
+  String get addQuoteWhenChip => 'Cuándo';
+
+  @override
+  String get addQuoteToday => 'Hoy';
+
+  @override
+  String addQuoteDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get addQuoteSwipeHint =>
+      'Desliza hacia arriba para guardar · Intro para una respuesta';
+
+  @override
+  String get addQuoteVerbSaid => 'dijo';
+
+  @override
+  String get addQuoteVerbYelled => 'gritó';
+
+  @override
+  String get addQuoteVerbWhispered => 'susurró';
+
+  @override
+  String get addQuoteVerbSang => 'cantó';
+
+  @override
+  String get addQuoteVerbAsked => 'preguntó';
 }

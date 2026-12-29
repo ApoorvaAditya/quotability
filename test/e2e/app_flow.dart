@@ -5,9 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quotability/app/app.dart';
 import 'package:quotability/bootstrap.dart';
+import 'package:quotability/features/quotes/presentation/widgets/quote_row.dart';
 
 /// Registers the end-to-end flow: start the real app (real DI, real storage),
-/// change theme and language in settings, change the counter, restore.
+/// change theme and language in settings, save, find and delete a quote,
+/// restore.
 ///
 /// Shared by the device run (`integration_test/app_test.dart`) and the
 /// headless run (`test/e2e/app_flow_headless_test.dart`). The binding must
@@ -18,75 +20,99 @@ import 'package:quotability/bootstrap.dart';
 /// The flow is independent of the device language and of values left over
 /// from earlier runs.
 void defineAppFlowTest({VoidCallback? beforeStart}) {
-  testWidgets('settings apply app-wide and the counter persists changes', (
-    tester,
-  ) async {
-    final semantics = tester.ensureSemantics();
-    beforeStart?.call();
+  testWidgets(
+    'settings apply app-wide, and a quote is saved, found and deleted',
+    (tester) async {
+      final semantics = tester.ensureSemantics();
+      beforeStart?.call();
 
-    // bootstrap installs app-wide error handlers; restore the test
-    // framework's so failures are still reported to the test.
-    final flutterOnError = FlutterError.onError;
-    final platformOnError = PlatformDispatcher.instance.onError;
-    final errorWidgetBuilder = ErrorWidget.builder;
-    await bootstrap(() => const App());
-    FlutterError.onError = flutterOnError;
-    PlatformDispatcher.instance.onError = platformOnError;
-    ErrorWidget.builder = errorWidgetBuilder;
-    // Settings and the counter load through real disk I/O, which
-    // pumpAndSettle does not wait for.
-    await tester.pumpUntilFound(buttonLabelled('Open settings'));
+      // bootstrap installs app-wide error handlers; restore the test
+      // framework's so failures are still reported to the test.
+      final flutterOnError = FlutterError.onError;
+      final platformOnError = PlatformDispatcher.instance.onError;
+      final errorWidgetBuilder = ErrorWidget.builder;
+      await bootstrap(() => const App());
+      FlutterError.onError = flutterOnError;
+      PlatformDispatcher.instance.onError = platformOnError;
+      ErrorWidget.builder = errorWidgetBuilder;
+      // Settings and the quotes load through real disk I/O, which
+      // pumpAndSettle does not wait for.
+      await tester.pumpUntilFound(buttonLabelled('Open settings'));
 
-    // Switch to English via its native name (works in any device language),
-    // and to dark mode.
-    await tester.pressButton('Open settings');
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('English'));
-    await tester.pumpAndSettle();
-    await tester.selectSegment('Dark');
-    await tester.pumpAndSettle();
-    expect(
-      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
-      ThemeMode.dark,
-    );
-    await tester.pageBack();
-    // Waits for the route transition to finish.
-    await tester.pumpAndSettle();
+      // Switch to English via its native name (works in any device language),
+      // and to dark mode.
+      await tester.pressButton('Open settings');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('English'));
+      await tester.pumpAndSettle();
+      await tester.selectSegment('Dark');
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+        ThemeMode.dark,
+      );
+      await tester.pageBack();
+      // Waits for the route transition to finish.
+      await tester.pumpAndSettle();
 
-    // Increment whatever value an earlier run left behind.
-    int currentValue() {
-      final label = tester
-          .getSemantics(find.bySemanticsLabel(RegExp('^Current value: ')))
-          .label;
-      return int.parse(label.replaceAll(RegExp('[^0-9]'), ''));
-    }
+      // Save a quote no earlier run can have left behind.
+      final words = 'End to end ${DateTime.now().microsecondsSinceEpoch}';
+      final card = find.descendant(
+        of: find.byType(QuoteRow),
+        matching: find.textContaining(words),
+      );
+      await tester.tap(find.text('Add quote'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextField, 'What was said'),
+        words,
+      );
+      await tester.tap(find.text('Name'));
+      await tester.pump();
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Who said it'),
+        'Sam',
+      );
+      await tester.pump();
+      await tester.pressButton('Save');
+      await tester.pumpUntilFound(card);
+      await tester.pumpAndSettle();
 
-    final before = currentValue();
-    await tester.pressButton('Increase counter');
-    await tester.pumpUntil(() => currentValue() == before + 1);
-    expect(currentValue(), before + 1);
+      // Search finds it; then delete it again, for good.
+      await tester.enterText(find.byType(TextField), words);
+      await tester.pump();
+      expect(card, findsOneWidget);
+      await tester.pressButton('Delete quote');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete'));
+      await tester.pumpUntil(() => card.evaluate().isEmpty);
+      expect(card, findsNothing);
 
-    // Leave the device as we found it: follow the system again.
-    await tester.pressButton('Open settings');
-    await tester.pumpAndSettle();
-    await tester.selectSegment('System default');
-    await tester.pumpAndSettle();
-    // The language option (the last "System default" on screen).
-    await tester.tap(find.text('System default').last);
-    await tester.pumpAndSettle();
+      // Leave the device as we found it: follow the system again.
+      await tester.pressButton('Open settings');
+      await tester.pumpAndSettle();
+      await tester.selectSegment('System default');
+      await tester.pumpAndSettle();
+      // The language option (the last "System default" on screen).
+      await tester.tap(find.text('System default').last);
+      await tester.pumpAndSettle();
 
-    semantics.dispose();
-  });
+      semantics.dispose();
+    },
+  );
 }
 
 /// The adaptive button labelled [label]: a native `CNButton` on Apple
-/// platforms, a Material button (found by its tooltip) elsewhere. Native
-/// button semantics live in the platform view, so the semantics finder
-/// cannot be used.
+/// platforms, a Material button (found by its tooltip, or by its text when it
+/// has one) elsewhere. Native button semantics live in the platform view, so
+/// the semantics finder cannot be used.
 Finder buttonLabelled(String label) => find.byWidgetPredicate(
-  (widget) =>
-      (widget is CNButton && widget.semanticLabel == label) ||
-      (widget is Tooltip && widget.message == label),
+  (widget) => switch (widget) {
+    CNButton(:final semanticLabel) => semanticLabel == label,
+    Tooltip(:final message) => message == label,
+    ButtonStyleButton(child: Text(:final data)) => data == label,
+    _ => false,
+  },
   description: 'button "$label"',
 );
 

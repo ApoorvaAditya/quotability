@@ -41,10 +41,12 @@ class AdaptiveSegmentedControl<T extends Enum> extends StatelessWidget {
   /// needs 48pt or it overflows at the default height. Mirrors the
   /// package's own native-vs-fallback decision.
   static double get _appleHeight => appleHeight(
+    // The platform first: `shouldUseNativeControls` depends on the host, so
+    // checking it second keeps every line covered on any test machine.
     nativeControls:
-        PlatformVersion.shouldUseNativeControls &&
         (defaultTargetPlatform == TargetPlatform.iOS ||
-            defaultTargetPlatform == TargetPlatform.macOS),
+            defaultTargetPlatform == TargetPlatform.macOS) &&
+        PlatformVersion.shouldUseNativeControls,
   );
 
   /// The control height for native glass ([nativeControls]) or the fallback.

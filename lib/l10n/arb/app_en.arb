@@ -4,74 +4,6 @@
   "@appTitle": {
     "description": "Application name shown in the OS task switcher and browser tab."
   },
-  "counterAppBarTitle": "Counter",
-  "@counterAppBarTitle": {
-    "description": "Title of the counter screen app bar."
-  },
-  "counterValueLabel": "Current value",
-  "@counterValueLabel": {
-    "description": "Caption shown above the counter number."
-  },
-  "counterValue": "{value}",
-  "@counterValue": {
-    "description": "The counter number, formatted for the current locale.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterValueSemanticLabel": "Current value: {value}",
-  "@counterValueSemanticLabel": {
-    "description": "Screen reader text for the counter number.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterIncrementTooltip": "Increase counter",
-  "@counterIncrementTooltip": {
-    "description": "Tooltip and screen reader label for the increase button."
-  },
-  "counterDecrementTooltip": "Decrease counter",
-  "@counterDecrementTooltip": {
-    "description": "Tooltip and screen reader label for the decrease button."
-  },
-  "counterKeyboardHint": "Use the arrow keys or + and − to change the value",
-  "@counterKeyboardHint": {
-    "description": "Screen reader hint describing keyboard shortcuts on the counter screen."
-  },
-  "counterErrorStorage": "Couldn't access saved data. Please try again.",
-  "@counterErrorStorage": {
-    "description": "Error shown when local storage fails."
-  },
-  "counterErrorCorruptedData": "Saved counter data couldn't be read.",
-  "@counterErrorCorruptedData": {
-    "description": "Error shown when stored counter data is invalid."
-  },
-  "counterErrorBelowMinimum": "The counter can't go below {min}.",
-  "@counterErrorBelowMinimum": {
-    "description": "Error shown when a change would go under the minimum.",
-    "placeholders": {
-      "min": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterErrorAboveMaximum": "The counter can't go above {max}.",
-  "@counterErrorAboveMaximum": {
-    "description": "Error shown when a change would go over the maximum.",
-    "placeholders": {
-      "max": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "loadingSemanticLabel": "Loading",
   "@loadingSemanticLabel": {
     "description": "Screen reader label for loading indicators."
@@ -192,28 +124,6 @@
   "@settingsErrorCorruptedData": {
     "description": "Shown when stored settings are invalid."
   },
-  "postsTitle": "Posts",
-  "@postsTitle": {
-    "description": "Title of the posts screen."
-  },
-  "postsEmpty": "There are no posts yet.",
-  "@postsEmpty": {
-    "description": "Shown when the posts list is empty."
-  },
-  "postsOpenTooltip": "Open posts",
-  "@postsOpenTooltip": {
-    "description": "Tooltip and screen reader label for the posts button."
-  },
-  "postsOfflineNotice": "You're offline. Showing posts saved on {date}.",
-  "@postsOfflineNotice": {
-    "description": "Banner above the posts list when it is a saved copy because the server could not be reached.",
-    "placeholders": {
-      "date": {
-        "type": "DateTime",
-        "format": "yMMMd"
-      }
-    }
-  },
   "offlineDataSection": "Offline data",
   "@offlineDataSection": {
     "description": "Section title on the settings screen for saved copies of data."
@@ -233,5 +143,306 @@
   "offlineDataClearFailed": "Couldn't clear all offline data. Please try again.",
   "@offlineDataClearFailed": {
     "description": "Shown when some saved copies could not be deleted."
+  },
+  "quotesAddButton": "Add quote",
+  "@quotesAddButton": {
+    "description": "Button on the list that opens quick capture."
+  },
+  "quotesEmpty": "Nothing saved yet. When someone says something worth keeping, tap Add quote.",
+  "@quotesEmpty": {
+    "description": "Shown when no quote has been saved."
+  },
+  "quotesNoMatches": "No quotes match your search.",
+  "@quotesNoMatches": {
+    "description": "Shown when the search finds nothing."
+  },
+  "quotesSearchLabel": "Search quotes, people and places",
+  "@quotesSearchLabel": {
+    "description": "Label of the search box on the list."
+  },
+  "quotesErrorStorage": "Couldn't reach your saved quotes. Please try again.",
+  "@quotesErrorStorage": {
+    "description": "Shown when quotes can't be read or written."
+  },
+  "quoteWords": "“{words}”",
+  "@quoteWords": {
+    "description": "The words of a line, in quotation marks.",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteAttribution": "— {attribution}",
+  "@quoteAttribution": {
+    "description": "Who said a line, after a dash.",
+    "placeholders": {
+      "attribution": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteBySpeaker": "{speaker} said",
+  "@quoteBySpeaker": {
+    "description": "A line with only who said it.",
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteBySpeakerVerb": "{speaker} {verb}",
+  "@quoteBySpeakerVerb": {
+    "description": "A line with who said it and how (verb typed by the user).",
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      },
+      "verb": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteBySpeakerTo": "{speaker} said to {saidTo}",
+  "@quoteBySpeakerTo": {
+    "description": "A line with who said it and to whom.",
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      },
+      "saidTo": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteBySpeakerVerbTo": "{speaker} {verb} to {saidTo}",
+  "@quoteBySpeakerVerbTo": {
+    "description": "A line with who said it, how and to whom.",
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      },
+      "verb": {
+        "type": "String"
+      },
+      "saidTo": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteTo": "Said to {saidTo}",
+  "@quoteTo": {
+    "description": "A line with only who it was said to.",
+    "placeholders": {
+      "saidTo": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteVerbTo": "{verb} to {saidTo}",
+  "@quoteVerbTo": {
+    "description": "A line with how and to whom, but not who.",
+    "placeholders": {
+      "verb": {
+        "type": "String"
+      },
+      "saidTo": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteSaidOn": "{date}",
+  "@quoteSaidOn": {
+    "description": "The day a quote was said on.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "quoteDetails": "{details}",
+  "@quoteDetails": {
+    "description": "The day, place and situation of a quote, joined.",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDetailsSeparator": " · ",
+  "@quoteDetailsSeparator": {
+    "description": "Between the day, place and situation of a quote."
+  },
+  "quotePrivateLabel": "Private",
+  "@quotePrivateLabel": {
+    "description": "Read out for the lock on a private quote."
+  },
+  "quoteFavoriteButton": "Add to favorites",
+  "@quoteFavoriteButton": {
+    "description": "Button that marks a quote as a favorite."
+  },
+  "quoteUnfavoriteButton": "Remove from favorites",
+  "@quoteUnfavoriteButton": {
+    "description": "Button that unmarks a favorite quote."
+  },
+  "quoteDeleteButton": "Delete quote",
+  "@quoteDeleteButton": {
+    "description": "Button that asks to delete a quote."
+  },
+  "quoteDeleteTitle": "Delete this quote?",
+  "@quoteDeleteTitle": {
+    "description": "Title of the question before deleting."
+  },
+  "quoteDeleteMessage": "It's deleted for good. There's no way to get it back.",
+  "@quoteDeleteMessage": {
+    "description": "Body of the question before deleting."
+  },
+  "quoteDeleteConfirm": "Delete",
+  "@quoteDeleteConfirm": {
+    "description": "Confirms deleting a quote."
+  },
+  "quoteDeleteCancel": "Keep it",
+  "@quoteDeleteCancel": {
+    "description": "Cancels deleting a quote."
+  },
+  "addQuoteTitle": "New quote",
+  "@addQuoteTitle": {
+    "description": "Title of the quick capture screen."
+  },
+  "addQuoteSaveButton": "Save",
+  "@addQuoteSaveButton": {
+    "description": "Saves the new quote."
+  },
+  "addQuoteWordsLabel": "What was said",
+  "@addQuoteWordsLabel": {
+    "description": "Label of the first line's words."
+  },
+  "addQuoteRemoveLineButton": "Remove this line",
+  "@addQuoteRemoveLineButton": {
+    "description": "Button that removes a line."
+  },
+  "addQuoteSpeakerLabel": "Who said it",
+  "@addQuoteSpeakerLabel": {
+    "description": "Label of the speaker of a line."
+  },
+  "addQuoteVerbLabel": "How it was said",
+  "@addQuoteVerbLabel": {
+    "description": "Label of the verb of a line."
+  },
+  "addQuoteSaidToLabel": "Said to",
+  "@addQuoteSaidToLabel": {
+    "description": "Label of who a line was said to."
+  },
+  "addQuoteAddLineButton": "Their reply",
+  "@addQuoteAddLineButton": {
+    "description": "Adds another line for a back-and-forth."
+  },
+  "addQuoteSaidOnPickerTitle": "Day it was said",
+  "@addQuoteSaidOnPickerTitle": {
+    "description": "Title of the day picker."
+  },
+  "addQuotePlaceLabel": "Where",
+  "@addQuotePlaceLabel": {
+    "description": "Label of the place of a quote."
+  },
+  "addQuoteSituationLabel": "When",
+  "@addQuoteSituationLabel": {
+    "description": "Label of the free-text situation."
+  },
+  "addQuoteSituationHint": "when the oven caught fire",
+  "@addQuoteSituationHint": {
+    "description": "Example in the situation field."
+  },
+  "addQuotePrivateLabel": "Private",
+  "@addQuotePrivateLabel": {
+    "description": "Label of the private switch."
+  },
+  "quotePrivateBy": "Private · {speaker}",
+  "@quotePrivateBy": {
+    "description": "Shown under a private quote's bars.",
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteShowPrivateButton": "Show",
+  "@quoteShowPrivateButton": {
+    "description": "Shows a private quote's words."
+  },
+  "addQuoteCancelButton": "Cancel",
+  "@addQuoteCancelButton": {
+    "description": "Closes quick capture."
+  },
+  "addQuoteDiscardTitle": "Discard this quote?",
+  "@addQuoteDiscardTitle": {
+    "description": "Asked when closing capture with text typed."
+  },
+  "addQuoteDiscardMessage": "What you typed won't be saved.",
+  "@addQuoteDiscardMessage": {
+    "description": "Body of the discard question."
+  },
+  "addQuoteDiscardConfirm": "Discard",
+  "@addQuoteDiscardConfirm": {
+    "description": "Confirms discarding."
+  },
+  "addQuoteKeepEditing": "Keep editing",
+  "@addQuoteKeepEditing": {
+    "description": "Cancels discarding."
+  },
+  "addQuoteNewNameChip": "Name",
+  "@addQuoteNewNameChip": {
+    "description": "Chip that lets you type a new speaker's name."
+  },
+  "addQuoteSaidToChip": "To whom",
+  "@addQuoteSaidToChip": {
+    "description": "Chip that lets you type who a line was said to."
+  },
+  "addQuoteWhereChip": "Where",
+  "@addQuoteWhereChip": {
+    "description": "Chip that lets you type the place."
+  },
+  "addQuoteWhenChip": "When",
+  "@addQuoteWhenChip": {
+    "description": "Chip that lets you type the situation."
+  },
+  "addQuoteToday": "Today",
+  "@addQuoteToday": {
+    "description": "Chip for the day, when it is today."
+  },
+  "addQuoteDay": "{date}",
+  "@addQuoteDay": {
+    "description": "Chip for the day, when it is not today.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "addQuoteSwipeHint": "Swipe up to save · Return for a reply",
+  "@addQuoteSwipeHint": {
+    "description": "Hint under the capture fields."
+  },
+  "addQuoteVerbSaid": "said",
+  "@addQuoteVerbSaid": {
+    "description": "The plain verb chip."
+  },
+  "addQuoteVerbYelled": "yelled",
+  "@addQuoteVerbYelled": {
+    "description": "Verb chip."
+  },
+  "addQuoteVerbWhispered": "whispered",
+  "@addQuoteVerbWhispered": {
+    "description": "Verb chip."
+  },
+  "addQuoteVerbSang": "sang",
+  "@addQuoteVerbSang": {
+    "description": "Verb chip."
+  },
+  "addQuoteVerbAsked": "asked",
+  "@addQuoteVerbAsked": {
+    "description": "Verb chip."
   }
 }

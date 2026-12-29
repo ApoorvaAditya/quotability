@@ -24,6 +24,14 @@ final class HiveKeyValueStorage implements KeyValueStorage {
       _guard(() async => Option.fromNullable(_box.get(key)));
 
   @override
+  Future<Either<StorageFailure, Map<String, String>>> readAll() => _guard(
+    () async => {
+      for (final MapEntry(:key, :value) in _box.toMap().entries)
+        if (key case final String name when !name.startsWith('__')) name: value,
+    },
+  );
+
+  @override
   Future<Either<StorageFailure, Unit>> write(String key, String value) =>
       _guard(() async {
         await _box.put(key, value);

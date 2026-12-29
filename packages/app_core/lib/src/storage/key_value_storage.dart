@@ -17,6 +17,13 @@ abstract interface class KeyValueStorage {
   @useResult
   Future<Either<StorageFailure, Option<String>>> read(String key);
 
+  /// Every key and value of this store, without the reserved keys of the
+  /// storage layer (those starting with `__`, such as the schema version).
+  ///
+  /// For stores that hold one record per key, such as a list of entries.
+  @useResult
+  Future<Either<StorageFailure, Map<String, String>>> readAll();
+
   /// Stores [value] under [key], replacing any previous value.
   @useResult
   Future<Either<StorageFailure, Unit>> write(String key, String value);

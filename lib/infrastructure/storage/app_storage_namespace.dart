@@ -11,29 +11,31 @@ import 'package:app_core/app_core.dart';
 /// renaming an enum value must never orphan users' data. They are pinned by
 /// `app_storage_namespace_test.dart`.
 enum AppStorageNamespace implements StorageNamespace {
-  /// The counter feature.
-  counter,
-
   /// App-wide settings.
   settings,
 
   /// Saved copies of fetched data, shown when the network is not available.
-  offlineCache;
+  offlineCache,
+
+  /// Saved quotes, one entry per quote.
+  quotes;
 
   @override
   String get storageName => switch (this) {
-    counter => 'counter',
     settings => 'settings',
     offlineCache => 'offline_cache',
+    quotes => 'quotes',
   };
 
   /// Whose data each store holds. Signing out erases the `user` stores and
   /// keeps the `device` ones (theme and language survive a sign-out).
   @override
   StorageScope get scope => switch (this) {
-    counter => StorageScope.user,
     settings => StorageScope.device,
     offlineCache => StorageScope.user,
+    // Quotes are saved before anyone signs in, and signing in is optional,
+    // so a sign-out must never erase the only copy. Revisit with sync.
+    quotes => StorageScope.device,
   };
 
   /// Still at schema version 1 everywhere. When a feature's stored data
@@ -41,8 +43,8 @@ enum AppStorageNamespace implements StorageNamespace {
   /// see `AGENTS.md`.
   @override
   List<StorageMigration> get migrations => switch (this) {
-    counter => const [],
     settings => const [],
     offlineCache => const [],
+    quotes => const [],
   };
 }

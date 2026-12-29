@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:app_core/testing.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,12 +9,12 @@ import 'package:mocktail/mocktail.dart';
 import 'package:quotability/app/app_router.dart';
 import 'package:quotability/app/not_found_page.dart';
 import 'package:quotability/di/injection.dart';
-import 'package:quotability/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:quotability/features/counter/presentation/pages/counter_view.dart';
-import 'package:quotability/features/counter/presentation/routes/counter_route.dart';
 import 'package:quotability/features/offline_data/presentation/bloc/offline_data_bloc.dart';
-import 'package:quotability/features/posts/presentation/bloc/posts_bloc.dart';
-import 'package:quotability/features/posts/presentation/pages/posts_page.dart';
+import 'package:quotability/features/quotes/presentation/bloc/add_quote_bloc.dart';
+import 'package:quotability/features/quotes/presentation/bloc/quotes_bloc.dart';
+import 'package:quotability/features/quotes/presentation/pages/add_quote_view.dart';
+import 'package:quotability/features/quotes/presentation/pages/quotes_view.dart';
+import 'package:quotability/features/quotes/presentation/routes/quotes_route.dart';
 import 'package:quotability/features/settings/domain/entities/app_settings.dart';
 import 'package:quotability/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:quotability/features/settings/presentation/pages/settings_page.dart';
@@ -21,11 +22,11 @@ import 'package:quotability/infrastructure/session/no_session_status.dart';
 import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/theme/app_theme.dart';
 
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
+class _MockQuotesBloc extends MockBloc<QuotesEvent, QuotesState>
+    implements QuotesBloc;
 
-class _MockPostsBloc extends MockBloc<PostsEvent, PostsState>
-    implements PostsBloc;
+class _MockAddQuoteBloc extends MockBloc<AddQuoteEvent, AddQuoteState>
+    implements AddQuoteBloc;
 
 class _MockOfflineBloc extends MockBloc<OfflineDataEvent, OfflineDataState>
     implements OfflineDataBloc;
@@ -40,10 +41,10 @@ void main() {
     settingsBloc = _MockSettingsBloc();
     when(() => settingsBloc.state)
         .thenReturn(const SettingsState.ready(AppSettings.defaults));
-    final bloc = _MockCounterBloc();
-    when(() => bloc.state).thenReturn(const CounterState.loading());
+    final bloc = _MockQuotesBloc();
+    when(() => bloc.state).thenReturn(const QuotesState.loading());
     getIt
-      ..registerFactory<CounterBloc>(() => bloc)
+      ..registerFactory<QuotesBloc>(() => bloc)
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
         when(() => offline.state).thenReturn(const OfflineDataState.idle());
@@ -74,13 +75,14 @@ void main() {
     );
   }
 
-  test('CounterRoute resolves to the root path', () {
-    expect(const CounterRoute().location, '/');
+  test('QuotesRoute is the root and AddQuoteRoute is below it', () {
+    expect(const QuotesRoute().location, '/');
+    expect(const AddQuoteRoute().location, '/new');
   });
 
-  testWidgets('starts on the counter screen', (tester) async {
+  testWidgets('starts on the quotes screen', (tester) async {
     await pumpRouter(tester);
-    expect(find.byType(CounterView), findsOneWidget);
+    expect(find.byType(QuotesView), findsOneWidget);
   });
 
   testWidgets('unknown locations show NotFoundPage and can go home', (
@@ -93,19 +95,19 @@ void main() {
     // Not pumpAndSettle: the loading spinner animates forever.
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(CounterView), findsOneWidget);
+    expect(find.byType(QuotesView), findsOneWidget);
   });
 
-  testWidgets('the posts button opens PostsPage', (tester) async {
-    final postsBloc = _MockPostsBloc();
-    when(() => postsBloc.state).thenReturn(const PostsState.empty());
-    getIt.registerFactory<PostsBloc>(() => postsBloc);
+  testWidgets('/new opens quick capture above the list', (tester) async {
+    final addBloc = _MockAddQuoteBloc();
+    when(() => addBloc.state).thenReturn(const AddQuoteState());
+    getIt
+      ..registerFactory<AddQuoteBloc>(() => addBloc)
+      ..registerSingleton<Clock>(FakeClock(DateTime(2026, 12, 29)));
 
-    await pumpRouter(tester);
-    await tester.tap(find.byTooltip('Open posts'));
-    await tester.pump();
+    await pumpRouter(tester, initialLocation: '/new');
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(PostsPage), findsOneWidget);
+    expect(find.byType(AddQuoteView), findsOneWidget);
   });
 
   testWidgets('the settings button opens SettingsPage', (tester) async {
@@ -118,7 +120,7 @@ void main() {
 
   group('auth gate', () {
     final policy = AuthRoutePolicy.gated(
-      signInLocation: '/posts',
+      signInLocation: '/settings',
       homeLocation: '/',
     ).getOrElse(() => fail('valid policy'));
 
@@ -127,11 +129,6 @@ void main() {
     ) async {
       when(() => settingsBloc.state)
           .thenReturn(const SettingsState.ready(AppSettings.defaults));
-      getIt.registerFactory<PostsBloc>(() {
-        final posts = _MockPostsBloc();
-        when(() => posts.state).thenReturn(const PostsState.loading());
-        return posts;
-      });
       final router = createAppRouter(
         session: const NoSessionStatus(),
         policy: policy,
@@ -149,8 +146,8 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.byType(CounterView), findsNothing);
-      expect(find.byType(PostsPage), findsOneWidget);
+      expect(find.byType(QuotesView), findsNothing);
+      expect(find.byType(SettingsPage), findsOneWidget);
     });
   });
 }

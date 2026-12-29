@@ -101,72 +101,6 @@ abstract class AppLocalizations {
   /// **'Quotability'**
   String get appTitle;
 
-  /// Title of the counter screen app bar.
-  ///
-  /// In en, this message translates to:
-  /// **'Counter'**
-  String get counterAppBarTitle;
-
-  /// Caption shown above the counter number.
-  ///
-  /// In en, this message translates to:
-  /// **'Current value'**
-  String get counterValueLabel;
-
-  /// The counter number, formatted for the current locale.
-  ///
-  /// In en, this message translates to:
-  /// **'{value}'**
-  String counterValue(int value);
-
-  /// Screen reader text for the counter number.
-  ///
-  /// In en, this message translates to:
-  /// **'Current value: {value}'**
-  String counterValueSemanticLabel(int value);
-
-  /// Tooltip and screen reader label for the increase button.
-  ///
-  /// In en, this message translates to:
-  /// **'Increase counter'**
-  String get counterIncrementTooltip;
-
-  /// Tooltip and screen reader label for the decrease button.
-  ///
-  /// In en, this message translates to:
-  /// **'Decrease counter'**
-  String get counterDecrementTooltip;
-
-  /// Screen reader hint describing keyboard shortcuts on the counter screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Use the arrow keys or + and − to change the value'**
-  String get counterKeyboardHint;
-
-  /// Error shown when local storage fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t access saved data. Please try again.'**
-  String get counterErrorStorage;
-
-  /// Error shown when stored counter data is invalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved counter data couldn\'t be read.'**
-  String get counterErrorCorruptedData;
-
-  /// Error shown when a change would go under the minimum.
-  ///
-  /// In en, this message translates to:
-  /// **'The counter can\'t go below {min}.'**
-  String counterErrorBelowMinimum(int min);
-
-  /// Error shown when a change would go over the maximum.
-  ///
-  /// In en, this message translates to:
-  /// **'The counter can\'t go above {max}.'**
-  String counterErrorAboveMaximum(int max);
-
   /// Screen reader label for loading indicators.
   ///
   /// In en, this message translates to:
@@ -347,30 +281,6 @@ abstract class AppLocalizations {
   /// **'Your saved settings couldn\'t be read, so defaults are in use.'**
   String get settingsErrorCorruptedData;
 
-  /// Title of the posts screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Posts'**
-  String get postsTitle;
-
-  /// Shown when the posts list is empty.
-  ///
-  /// In en, this message translates to:
-  /// **'There are no posts yet.'**
-  String get postsEmpty;
-
-  /// Tooltip and screen reader label for the posts button.
-  ///
-  /// In en, this message translates to:
-  /// **'Open posts'**
-  String get postsOpenTooltip;
-
-  /// Banner above the posts list when it is a saved copy because the server could not be reached.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re offline. Showing posts saved on {date}.'**
-  String postsOfflineNotice(DateTime date);
-
   /// Section title on the settings screen for saved copies of data.
   ///
   /// In en, this message translates to:
@@ -400,6 +310,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t clear all offline data. Please try again.'**
   String get offlineDataClearFailed;
+
+  /// Button on the list that opens quick capture.
+  ///
+  /// In en, this message translates to:
+  /// **'Add quote'**
+  String get quotesAddButton;
+
+  /// Shown when no quote has been saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet. When someone says something worth keeping, tap Add quote.'**
+  String get quotesEmpty;
+
+  /// Shown when the search finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No quotes match your search.'**
+  String get quotesNoMatches;
+
+  /// Label of the search box on the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Search quotes, people and places'**
+  String get quotesSearchLabel;
+
+  /// Shown when quotes can't be read or written.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your saved quotes. Please try again.'**
+  String get quotesErrorStorage;
+
+  /// The words of a line, in quotation marks.
+  ///
+  /// In en, this message translates to:
+  /// **'“{words}”'**
+  String quoteWords(String words);
+
+  /// Who said a line, after a dash.
+  ///
+  /// In en, this message translates to:
+  /// **'— {attribution}'**
+  String quoteAttribution(String attribution);
+
+  /// A line with only who said it.
+  ///
+  /// In en, this message translates to:
+  /// **'{speaker} said'**
+  String quoteBySpeaker(String speaker);
+
+  /// A line with who said it and how (verb typed by the user).
+  ///
+  /// In en, this message translates to:
+  /// **'{speaker} {verb}'**
+  String quoteBySpeakerVerb(String speaker, String verb);
+
+  /// A line with who said it and to whom.
+  ///
+  /// In en, this message translates to:
+  /// **'{speaker} said to {saidTo}'**
+  String quoteBySpeakerTo(String speaker, String saidTo);
+
+  /// A line with who said it, how and to whom.
+  ///
+  /// In en, this message translates to:
+  /// **'{speaker} {verb} to {saidTo}'**
+  String quoteBySpeakerVerbTo(String speaker, String verb, String saidTo);
+
+  /// A line with only who it was said to.
+  ///
+  /// In en, this message translates to:
+  /// **'Said to {saidTo}'**
+  String quoteTo(String saidTo);
+
+  /// A line with how and to whom, but not who.
+  ///
+  /// In en, this message translates to:
+  /// **'{verb} to {saidTo}'**
+  String quoteVerbTo(String verb, String saidTo);
+
+  /// The day a quote was said on.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String quoteSaidOn(DateTime date);
+
+  /// The day, place and situation of a quote, joined.
+  ///
+  /// In en, this message translates to:
+  /// **'{details}'**
+  String quoteDetails(String details);
+
+  /// Between the day, place and situation of a quote.
+  ///
+  /// In en, this message translates to:
+  /// **' · '**
+  String get quoteDetailsSeparator;
+
+  /// Read out for the lock on a private quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get quotePrivateLabel;
+
+  /// Button that marks a quote as a favorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get quoteFavoriteButton;
+
+  /// Button that unmarks a favorite quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get quoteUnfavoriteButton;
+
+  /// Button that asks to delete a quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete quote'**
+  String get quoteDeleteButton;
+
+  /// Title of the question before deleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this quote?'**
+  String get quoteDeleteTitle;
+
+  /// Body of the question before deleting.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s deleted for good. There\'s no way to get it back.'**
+  String get quoteDeleteMessage;
+
+  /// Confirms deleting a quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get quoteDeleteConfirm;
+
+  /// Cancels deleting a quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get quoteDeleteCancel;
+
+  /// Title of the quick capture screen.
+  ///
+  /// In en, this message translates to:
+  /// **'New quote'**
+  String get addQuoteTitle;
+
+  /// Saves the new quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get addQuoteSaveButton;
+
+  /// Label of the first line's words.
+  ///
+  /// In en, this message translates to:
+  /// **'What was said'**
+  String get addQuoteWordsLabel;
+
+  /// Button that removes a line.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this line'**
+  String get addQuoteRemoveLineButton;
+
+  /// Label of the speaker of a line.
+  ///
+  /// In en, this message translates to:
+  /// **'Who said it'**
+  String get addQuoteSpeakerLabel;
+
+  /// Label of the verb of a line.
+  ///
+  /// In en, this message translates to:
+  /// **'How it was said'**
+  String get addQuoteVerbLabel;
+
+  /// Label of who a line was said to.
+  ///
+  /// In en, this message translates to:
+  /// **'Said to'**
+  String get addQuoteSaidToLabel;
+
+  /// Adds another line for a back-and-forth.
+  ///
+  /// In en, this message translates to:
+  /// **'Their reply'**
+  String get addQuoteAddLineButton;
+
+  /// Title of the day picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Day it was said'**
+  String get addQuoteSaidOnPickerTitle;
+
+  /// Label of the place of a quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get addQuotePlaceLabel;
+
+  /// Label of the free-text situation.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get addQuoteSituationLabel;
+
+  /// Example in the situation field.
+  ///
+  /// In en, this message translates to:
+  /// **'when the oven caught fire'**
+  String get addQuoteSituationHint;
+
+  /// Label of the private switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get addQuotePrivateLabel;
+
+  /// Shown under a private quote's bars.
+  ///
+  /// In en, this message translates to:
+  /// **'Private · {speaker}'**
+  String quotePrivateBy(String speaker);
+
+  /// Shows a private quote's words.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get quoteShowPrivateButton;
+
+  /// Closes quick capture.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get addQuoteCancelButton;
+
+  /// Asked when closing capture with text typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this quote?'**
+  String get addQuoteDiscardTitle;
+
+  /// Body of the discard question.
+  ///
+  /// In en, this message translates to:
+  /// **'What you typed won\'t be saved.'**
+  String get addQuoteDiscardMessage;
+
+  /// Confirms discarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get addQuoteDiscardConfirm;
+
+  /// Cancels discarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get addQuoteKeepEditing;
+
+  /// Chip that lets you type a new speaker's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get addQuoteNewNameChip;
+
+  /// Chip that lets you type who a line was said to.
+  ///
+  /// In en, this message translates to:
+  /// **'To whom'**
+  String get addQuoteSaidToChip;
+
+  /// Chip that lets you type the place.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get addQuoteWhereChip;
+
+  /// Chip that lets you type the situation.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get addQuoteWhenChip;
+
+  /// Chip for the day, when it is today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get addQuoteToday;
+
+  /// Chip for the day, when it is not today.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String addQuoteDay(DateTime date);
+
+  /// Hint under the capture fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up to save · Return for a reply'**
+  String get addQuoteSwipeHint;
+
+  /// The plain verb chip.
+  ///
+  /// In en, this message translates to:
+  /// **'said'**
+  String get addQuoteVerbSaid;
+
+  /// Verb chip.
+  ///
+  /// In en, this message translates to:
+  /// **'yelled'**
+  String get addQuoteVerbYelled;
+
+  /// Verb chip.
+  ///
+  /// In en, this message translates to:
+  /// **'whispered'**
+  String get addQuoteVerbWhispered;
+
+  /// Verb chip.
+  ///
+  /// In en, this message translates to:
+  /// **'sang'**
+  String get addQuoteVerbSang;
+
+  /// Verb chip.
+  ///
+  /// In en, this message translates to:
+  /// **'asked'**
+  String get addQuoteVerbAsked;
 }
 
 class _AppLocalizationsDelegate

@@ -1,14 +1,17 @@
 import 'dart:io';
 
+import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quotability/app/not_found_page.dart';
-import 'package:quotability/features/counter/domain/failures/counter_failure.dart';
-import 'package:quotability/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:quotability/features/counter/presentation/pages/counter_view.dart';
 import 'package:quotability/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:quotability/features/quotes/domain/failures/quotes_failure.dart';
+import 'package:quotability/features/quotes/presentation/bloc/add_quote_bloc.dart';
+import 'package:quotability/features/quotes/presentation/bloc/quotes_bloc.dart';
+import 'package:quotability/features/quotes/presentation/pages/add_quote_view.dart';
+import 'package:quotability/features/quotes/presentation/pages/quotes_view.dart';
 import 'package:quotability/features/settings/domain/entities/app_settings.dart';
 import 'package:quotability/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:quotability/features/settings/presentation/pages/settings_page.dart';
@@ -20,8 +23,11 @@ import '../../tool/pseudo_localizations.dart';
 import '../helpers/fixtures.dart';
 import '../helpers/pseudo.dart';
 
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
+class _MockQuotesBloc extends MockBloc<QuotesEvent, QuotesState>
+    implements QuotesBloc;
+
+class _MockAddQuoteBloc extends MockBloc<AddQuoteEvent, AddQuoteState>
+    implements AddQuoteBloc;
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
@@ -114,21 +120,46 @@ void main() {
         });
 
         for (final entry in {
-          'loaded': CounterState.loaded(counterOf(123456)),
-          'error': const CounterState.error(CounterFailure.storage()),
+          'loaded': QuotesState.loaded(
+            quotes: NonEmptyList.of(
+              quoteOf(
+                1,
+                turns: [
+                  turnOf(
+                    'Words',
+                    speaker: 'Sam',
+                    verb: 'shouted',
+                    saidTo: 'Kim',
+                  ),
+                  turnOf('Reply', speaker: 'Kim'),
+                ],
+                place: 'Kitchen',
+                situation: 'At dinner',
+                isFavorite: true,
+                isPrivate: true,
+              ),
+            ),
+            query: SearchText.of(''),
+          ),
+          'no matches': QuotesState.loaded(
+            quotes: NonEmptyList.of(quoteOf(1)),
+            query: SearchText.of('zzz'),
+          ),
+          'empty': const QuotesState.empty(),
+          'error': const QuotesState.error(QuotesFailure.storage()),
         }.entries) {
-          testWidgets('CounterView (${entry.key})', (tester) async {
-            final bloc = _MockCounterBloc();
+          testWidgets('QuotesView (${entry.key})', (tester) async {
+            final bloc = _MockQuotesBloc();
             whenListen(
               bloc,
-              const Stream<CounterState>.empty(),
+              const Stream<QuotesState>.empty(),
               initialState: entry.value,
             );
             await _pump(
               tester,
-              BlocProvider<CounterBloc>.value(
+              BlocProvider<QuotesBloc>.value(
                 value: bloc,
-                child: const CounterView(),
+                child: const QuotesView(),
               ),
               scale: 2,
               direction: direction,
@@ -137,6 +168,26 @@ void main() {
             expect(_unlocalized(tester), isEmpty);
           });
         }
+
+        testWidgets('AddQuoteView', (tester) async {
+          final bloc = _MockAddQuoteBloc();
+          whenListen(
+            bloc,
+            const Stream<AddQuoteState>.empty(),
+            initialState: const AddQuoteState(),
+          );
+          await _pump(
+            tester,
+            BlocProvider<AddQuoteBloc>.value(
+              value: bloc,
+              child: AddQuoteView(today: dayOf('2026-12-29')),
+            ),
+            scale: 2,
+            direction: direction,
+          );
+          expect(tester.takeException(), isNull, reason: 'no overflow');
+          expect(_unlocalized(tester), isEmpty);
+        });
 
         testWidgets('SettingsPage', (tester) async {
           final settings = _MockSettingsBloc();

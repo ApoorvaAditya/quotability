@@ -1,5 +1,11 @@
 # Template AI Agent Guidelines
 
+> **Quotability:** this app was started from the template. Its feature is
+> `lib/features/quotes` (local data, one store entry per quote). The
+> template's `counter` and `posts` reference features were removed; where
+> this page points to them as examples, see the `flutter_app_template`
+> repository. Quotability-specific decisions: `docs/adr/0018`, `0019`.
+
 Flutter template following Domain-Driven Design (Resocoder style) with Clean
 Architecture layers. Goal: **invalid states are unrepresentable** (the Rust
 ethos): if a state is invalid, neither the user nor the code can construct

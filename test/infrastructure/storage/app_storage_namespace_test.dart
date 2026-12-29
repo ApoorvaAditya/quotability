@@ -9,9 +9,9 @@ void main() {
     expect(
       {for (final n in AppStorageNamespace.values) n: n.storageName},
       {
-        AppStorageNamespace.counter: 'counter',
         AppStorageNamespace.settings: 'settings',
         AppStorageNamespace.offlineCache: 'offline_cache',
+        AppStorageNamespace.quotes: 'quotes',
       },
     );
   });
@@ -32,9 +32,10 @@ void main() {
     expect(
       {for (final n in AppStorageNamespace.values) n: n.scope},
       {
-        AppStorageNamespace.counter: StorageScope.user,
         AppStorageNamespace.settings: StorageScope.device,
         AppStorageNamespace.offlineCache: StorageScope.user,
+        // Saved before any sign-in; a sign-out must not erase them.
+        AppStorageNamespace.quotes: StorageScope.device,
       },
     );
   });

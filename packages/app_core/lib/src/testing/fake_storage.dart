@@ -19,6 +19,9 @@ final class FakeStorage implements KeyValueStorage, SecureStorage {
   /// When set, `read` fails with it.
   Option<StorageFailure> readFailure = const None();
 
+  /// When set, `readAll` fails with it.
+  Option<StorageFailure> readAllFailure = const None();
+
   /// When set, `write` fails with it (nothing is stored).
   Option<StorageFailure> writeFailure = const None();
 
@@ -31,6 +34,7 @@ final class FakeStorage implements KeyValueStorage, SecureStorage {
   /// Makes every operation fail with [failure] (or work again for `None`).
   void failAll(Option<StorageFailure> failure) {
     readFailure = failure;
+    readAllFailure = failure;
     writeFailure = failure;
     deleteFailure = failure;
     clearFailure = failure;
@@ -41,6 +45,17 @@ final class FakeStorage implements KeyValueStorage, SecureStorage {
       Future.value(
         readFailure.match(() => right(Option.fromNullable(data[key])), left),
       );
+
+  @override
+  Future<Either<StorageFailure, Map<String, String>>> readAll() => Future.value(
+    readAllFailure.match(
+      () => right({
+        for (final MapEntry(:key, :value) in data.entries)
+          if (!key.startsWith('__')) key: value,
+      }),
+      left,
+    ),
+  );
 
   @override
   Future<Either<StorageFailure, Unit>> write(String key, String value) =>

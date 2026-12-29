@@ -1,0 +1,46 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:quotability/l10n/l10n.dart';
+import 'package:quotability/theme/app_theme.dart';
+
+/// Pumps [home] at `/`, [newScreen] (or a stand-in) at `/new` and a
+/// stand-in at `/settings`, so typed navigation can be followed and popped.
+Future<GoRouter> pumpWithRouter(
+  WidgetTester tester,
+  Widget home, {
+  Widget? newScreen,
+  String initialLocation = '/',
+  ThemeData? theme,
+}) async {
+  final router = GoRouter(
+    initialLocation: initialLocation,
+    routes: [
+      GoRoute(
+        path: '/',
+        builder: (_, _) => home,
+        routes: [
+          GoRoute(
+            path: 'new',
+            builder: (_, _) => newScreen ?? const Scaffold(key: Key('new')),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/settings',
+        builder: (_, _) => const Scaffold(key: Key('settings')),
+      ),
+    ],
+  );
+  addTearDown(router.dispose);
+  await tester.pumpWidget(
+    MaterialApp.router(
+      theme: theme ?? AppTheme.light(),
+      locale: const Locale('en'),
+      localizationsDelegates: appLocalizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      routerConfig: router,
+    ),
+  );
+  return router;
+}

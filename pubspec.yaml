@@ -98,6 +98,17 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  # Bundled so quotes look the same offline and on every platform. Both are
+  # under the SIL Open Font License (assets/fonts/*-OFL.txt).
+  fonts:
+    - family: InstrumentSerif
+      fonts:
+        - asset: assets/fonts/InstrumentSerif-Regular.ttf
+        - asset: assets/fonts/InstrumentSerif-Italic.ttf
+          style: italic
+    - family: InterTight
+      fonts:
+        - asset: assets/fonts/InterTight-Variable.ttf
 
 # Debug-symbol upload for obfuscated release builds (tool/build_release.dart).
 # Credentials come from the environment, never from this file:

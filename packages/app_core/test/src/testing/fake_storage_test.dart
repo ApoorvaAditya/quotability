@@ -16,6 +16,11 @@ void main() {
     );
     expect(await storage.write('b', '2'), right<StorageFailure, Unit>(unit));
     expect(storage.data, {'a': '1', 'b': '2'});
+    await storage.write('__schema_version', '1');
+    expect((await storage.readAll()).getOrElse((f) => fail('$f')), {
+      'a': '1',
+      'b': '2',
+    }, reason: 'reserved keys are left out');
     expect(await storage.delete('a'), right<StorageFailure, Unit>(unit));
     expect(await storage.clear(), right<StorageFailure, Unit>(unit));
     expect(storage.data, isEmpty);
@@ -32,6 +37,13 @@ void main() {
     );
     storage
       ..readFailure = const None()
+      ..readAllFailure = const Some(failure);
+    expect(
+      await storage.readAll(),
+      left<StorageFailure, Map<String, String>>(failure),
+    );
+    storage
+      ..readAllFailure = const None()
       ..writeFailure = const Some(failure);
     expect(await storage.write('b', '2'), left<StorageFailure, Unit>(failure));
     storage
@@ -51,6 +63,7 @@ void main() {
     final storage = FakeStorage()
       ..failAll(const Some(StorageFailure.corrupted()));
     expect((await storage.read('a')).isLeft(), isTrue);
+    expect((await storage.readAll()).isLeft(), isTrue);
     expect((await storage.write('a', 'b')).isLeft(), isTrue);
     expect((await storage.delete('a')).isLeft(), isTrue);
     expect((await storage.clear()).isLeft(), isTrue);

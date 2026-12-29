@@ -48,13 +48,6 @@ abstract final class AppIcons {
     sfSymbol: 'minus',
   );
 
-  /// A list of posts.
-  static const AppIcon posts = AppIcon._(
-    material: Icons.article_outlined,
-    cupertino: CupertinoIcons.list_bullet,
-    sfSymbol: 'list.bullet',
-  );
-
   /// Settings.
   static const AppIcon settings = AppIcon._(
     material: Icons.settings_outlined,
@@ -74,5 +67,54 @@ abstract final class AppIcons {
     material: Icons.unfold_more,
     cupertino: CupertinoIcons.chevron_up_chevron_down,
     sfSymbol: 'chevron.up.chevron.down',
+  );
+
+  /// Marked as a favourite.
+  static const AppIcon favorite = AppIcon._(
+    material: Icons.star,
+    cupertino: CupertinoIcons.star_fill,
+    sfSymbol: 'star.fill',
+  );
+
+  /// Not marked as a favourite.
+  static const AppIcon notFavorite = AppIcon._(
+    material: Icons.star_border,
+    cupertino: CupertinoIcons.star,
+    sfSymbol: 'star',
+  );
+
+  /// Delete for good.
+  static const AppIcon delete = AppIcon._(
+    material: Icons.delete_outline,
+    cupertino: CupertinoIcons.delete,
+    sfSymbol: 'trash',
+  );
+
+  /// Kept private.
+  static const AppIcon private = AppIcon._(
+    material: Icons.lock_outline,
+    cupertino: CupertinoIcons.lock,
+    sfSymbol: 'lock',
+  );
+
+  /// Search.
+  static const AppIcon search = AppIcon._(
+    material: Icons.search,
+    cupertino: CupertinoIcons.search,
+    sfSymbol: 'magnifyingglass',
+  );
+
+  /// A day on the calendar.
+  static const AppIcon calendar = AppIcon._(
+    material: Icons.calendar_today_outlined,
+    cupertino: CupertinoIcons.calendar,
+    sfSymbol: 'calendar',
+  );
+
+  /// Close without saving.
+  static const AppIcon close = AppIcon._(
+    material: Icons.close,
+    cupertino: CupertinoIcons.xmark,
+    sfSymbol: 'xmark',
   );
 }

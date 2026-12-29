@@ -21,6 +21,8 @@ Short records of the decisions this template is built on: what the situation was
 | 15 | [Desktop updates from a static HTTPS feed](0015-desktop-updates-from-a-static-https-feed.md) |
 | 16 | [Menus, alerts and wheels are Flutter's own](0016-menus-alerts-and-wheels-are-flutters-own.md) |
 | 17 | [Pages on sheets are an opt-in package](0017-pages-on-sheets-are-an-opt-in-package.md) |
+| 18 | [Quotes are stored one per entry, on the device](0018-quotes-are-stored-one-per-entry-on-the-device.md) |
+| 19 | [Paper and ink, with the colour from people](0019-paper-and-ink-with-colour-from-people.md) |
 
 ## Adding one
 

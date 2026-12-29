@@ -1,0 +1,82 @@
+import 'package:app_core/app_core.dart';
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:quotability/features/quotes/application/add_quote.dart';
+import 'package:quotability/features/quotes/application/get_recent_speakers.dart';
+import 'package:quotability/features/quotes/domain/failures/quotes_failure.dart';
+import 'package:quotability/features/quotes/presentation/bloc/add_quote_bloc.dart';
+
+import '../../../../helpers/fixtures.dart';
+
+class _MockAdd extends Mock implements AddQuote;
+
+class _MockSpeakers extends Mock implements GetRecentSpeakers;
+
+void main() {
+  late _MockAdd add;
+  late _MockSpeakers speakers;
+  const failure = QuotesFailure.storage();
+  final input = NewQuote(
+    turns: NonEmptyList.of(turnOf('Hi')),
+    saidOn: dayOf('2026-12-29'),
+  );
+  final saved = quoteOf(1);
+
+  setUpAll(() {
+    registerFallbackValue(const NoParams());
+    registerFallbackValue(input);
+  });
+
+  setUp(() {
+    add = _MockAdd();
+    speakers = _MockSpeakers();
+  });
+
+  AddQuoteBloc build() => AddQuoteBloc(add, speakers);
+
+  blocTest<AddQuoteBloc, AddQuoteState>(
+    'offers the recent speakers',
+    setUp: () =>
+        when(() => speakers(any()))
+            .thenAnswer((_) async => right([nameOf('Sam')])),
+    build: build,
+    act: (bloc) => bloc.add(const AddQuoteEvent.started()),
+    expect: () => [
+      AddQuoteState(recentSpeakers: [nameOf('Sam')]),
+    ],
+  );
+
+  blocTest<AddQuoteBloc, AddQuoteState>(
+    'without names when they cannot be read',
+    setUp: () =>
+        when(() => speakers(any())).thenAnswer((_) async => left(failure)),
+    build: build,
+    act: (bloc) => bloc.add(const AddQuoteEvent.started()),
+    expect: () => <AddQuoteState>[],
+  );
+
+  blocTest<AddQuoteBloc, AddQuoteState>(
+    'saves, then says it is saved',
+    setUp: () => when(() => add(any())).thenAnswer((_) async => right(saved)),
+    build: build,
+    act: (bloc) => bloc.add(AddQuoteEvent.saved(input)),
+    expect: () => [
+      const AddQuoteState(status: AddQuoteStatus.saving()),
+      AddQuoteState(status: AddQuoteStatus.saved(saved)),
+    ],
+    verify: (_) => verify(() => add(input)).called(1),
+  );
+
+  blocTest<AddQuoteBloc, AddQuoteState>(
+    'reports a failed save',
+    setUp: () => when(() => add(any())).thenAnswer((_) async => left(failure)),
+    build: build,
+    act: (bloc) => bloc.add(AddQuoteEvent.saved(input)),
+    expect: () => [
+      const AddQuoteState(status: AddQuoteStatus.saving()),
+      const AddQuoteState(status: AddQuoteStatus.failed(failure)),
+    ],
+  );
+}

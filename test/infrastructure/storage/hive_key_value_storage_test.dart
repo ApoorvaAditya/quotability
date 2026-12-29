@@ -32,6 +32,19 @@ void main() {
     );
   });
 
+  test('readAll returns every entry but the reserved ones', () async {
+    when(() => box.toMap()).thenReturn({
+      'a': '1',
+      'b': '2',
+      '__schema_version': '1',
+      3: 'not a string key',
+    });
+    expect((await storage.readAll()).getOrElse((f) => fail('$f')), {
+      'a': '1',
+      'b': '2',
+    });
+  });
+
   test('write puts the value', () async {
     when(() => box.put(any<dynamic>(), any())).thenAnswer((_) async {});
     expect(await storage.write('k', 'v'), right<StorageFailure, Unit>(unit));
@@ -56,6 +69,7 @@ void main() {
     when(() => box.put(any<dynamic>(), any())).thenThrow(StateError('full'));
     when(() => box.delete(any<dynamic>())).thenThrow(StateError('io'));
     when(() => box.clear()).thenThrow(StateError('io'));
+    when(() => box.toMap()).thenThrow(StateError('closed'));
 
     expect(
       await storage.read('k'),
@@ -67,5 +81,9 @@ void main() {
     );
     expect(await storage.delete('k'), left<StorageFailure, Unit>(unavailable));
     expect(await storage.clear(), left<StorageFailure, Unit>(unavailable));
+    expect(
+      await storage.readAll(),
+      left<StorageFailure, Map<String, String>>(unavailable),
+    );
   });
 }
