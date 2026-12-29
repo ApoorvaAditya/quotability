@@ -8,31 +8,31 @@
 flavors:
   development:
     app:
-      name: "Template Dev"
+      name: "Quotability Dev"
     android:
-      applicationId: "com.template.template.development"
+      applicationId: "com.apoorva.aditya.quotability.development"
     ios:
-      bundleId: "com.template.template.development"
+      bundleId: "com.apoorva.aditya.quotability.development"
     macos:
-      bundleId: "com.template.template.development"
+      bundleId: "com.apoorva.aditya.quotability.development"
   staging:
     app:
-      name: "Template Staging"
+      name: "Quotability Staging"
     android:
-      applicationId: "com.template.template.staging"
+      applicationId: "com.apoorva.aditya.quotability.staging"
     ios:
-      bundleId: "com.template.template.staging"
+      bundleId: "com.apoorva.aditya.quotability.staging"
     macos:
-      bundleId: "com.template.template.staging"
+      bundleId: "com.apoorva.aditya.quotability.staging"
   production:
     app:
-      name: "Template"
+      name: "Quotability"
     android:
-      applicationId: "com.template.template"
+      applicationId: "com.apoorva.aditya.quotability"
     ios:
-      bundleId: "com.template.template"
+      bundleId: "com.apoorva.aditya.quotability"
     macos:
-      bundleId: "com.template.template"
+      bundleId: "com.apoorva.aditya.quotability"
 
 instructions:
   - android:flavorizrGradle

@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "appTitle": "Plantilla DDD",
+  "appTitle": "Quotability",
   "counterAppBarTitle": "Contador",
   "counterValueLabel": "Valor actual",
   "counterValue": "{value}",

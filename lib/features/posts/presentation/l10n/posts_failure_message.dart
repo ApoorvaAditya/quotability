@@ -1,6 +1,6 @@
-import 'package:template/features/posts/domain/failures/posts_failure.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/l10n/network_failure_message.dart';
+import 'package:quotability/features/posts/domain/failures/posts_failure.dart';
+import 'package:quotability/l10n/l10n.dart';
+import 'package:quotability/l10n/network_failure_message.dart';
 
 /// Localized, user-facing text for [PostsFailure].
 extension PostsFailureMessage on PostsFailure {

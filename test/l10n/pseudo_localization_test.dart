@@ -4,16 +4,16 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/app/not_found_page.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/counter/presentation/pages/counter_view.dart';
-import 'package:template/features/offline_data/presentation/bloc/offline_data_bloc.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/features/settings/presentation/pages/settings_page.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/app_theme.dart';
+import 'package:quotability/app/not_found_page.dart';
+import 'package:quotability/features/counter/domain/failures/counter_failure.dart';
+import 'package:quotability/features/counter/presentation/bloc/counter_bloc.dart';
+import 'package:quotability/features/counter/presentation/pages/counter_view.dart';
+import 'package:quotability/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:quotability/features/settings/domain/entities/app_settings.dart';
+import 'package:quotability/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:quotability/features/settings/presentation/pages/settings_page.dart';
+import 'package:quotability/l10n/l10n.dart';
+import 'package:quotability/theme/app_theme.dart';
 
 // The generator lives in tool/, outside this package's lib.
 import '../../tool/pseudo_localizations.dart';

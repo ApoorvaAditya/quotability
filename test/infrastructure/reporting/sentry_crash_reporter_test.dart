@@ -2,8 +2,8 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:quotability/infrastructure/reporting/sentry_crash_reporter.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:template/infrastructure/reporting/sentry_crash_reporter.dart';
 
 class _MockHub extends Mock implements Hub;
 

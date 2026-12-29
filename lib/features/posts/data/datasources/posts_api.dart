@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:quotability/features/posts/data/models/post_dto.dart';
 import 'package:retrofit/retrofit.dart';
-import 'package:template/features/posts/data/models/post_dto.dart';
 
 part 'posts_api.g.dart';
 
