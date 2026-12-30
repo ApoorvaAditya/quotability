@@ -15,8 +15,9 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:quotability/config/app_config.dart' as _i507;
-import 'package:quotability/features/deck/application/deck_use_cases.dart'
-    as _i922;
+import 'package:quotability/features/deck/application/get_deck.dart' as _i675;
+import 'package:quotability/features/deck/application/mark_quote_seen.dart'
+    as _i914;
 import 'package:quotability/features/deck/data/datasources/deck_history_local_data_source.dart'
     as _i964;
 import 'package:quotability/features/deck/data/datasources/deck_history_local_data_source_impl.dart'
@@ -32,8 +33,16 @@ import 'package:quotability/features/offline_data/application/clear_offline_data
     as _i974;
 import 'package:quotability/features/offline_data/presentation/bloc/offline_data_bloc.dart'
     as _i883;
-import 'package:quotability/features/people/application/people_use_cases.dart'
-    as _i865;
+import 'package:quotability/features/people/application/delete_person.dart'
+    as _i983;
+import 'package:quotability/features/people/application/get_people.dart'
+    as _i535;
+import 'package:quotability/features/people/application/merge_people.dart'
+    as _i952;
+import 'package:quotability/features/people/application/save_name_as_person.dart'
+    as _i502;
+import 'package:quotability/features/people/application/update_person.dart'
+    as _i6;
 import 'package:quotability/features/people/data/datasources/people_local_data_source.dart'
     as _i906;
 import 'package:quotability/features/people/data/datasources/people_local_data_source_impl.dart'
@@ -352,64 +361,45 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.AppLogger>(),
       ),
     );
-    gh.factory<_i922.MarkQuoteSeen>(
-      () => _i922.MarkQuoteSeen(
+    gh.factory<_i914.MarkQuoteSeen>(
+      () => _i914.MarkQuoteSeen(
         gh<_i136.IDeckHistoryRepository>(),
         gh<_i130.Clock>(),
       ),
     );
-    gh.factory<_i865.SaveNameAsPerson>(
-      () => _i865.SaveNameAsPerson(
+    gh.factory<_i502.SaveNameAsPerson>(
+      () => _i502.SaveNameAsPerson(
         gh<_i395.IPeopleRepository>(),
         gh<_i130.IdGenerator>(),
         gh<_i130.Clock>(),
       ),
     );
-    gh.factory<_i865.UpdatePerson>(
-      () =>
-          _i865.UpdatePerson(gh<_i395.IPeopleRepository>(), gh<_i130.Clock>()),
+    gh.factory<_i952.MergePeople>(
+      () => _i952.MergePeople(gh<_i395.IPeopleRepository>(), gh<_i130.Clock>()),
     );
-    gh.factory<_i865.MergePeople>(
-      () => _i865.MergePeople(gh<_i395.IPeopleRepository>(), gh<_i130.Clock>()),
+    gh.factory<_i6.UpdatePerson>(
+      () => _i6.UpdatePerson(gh<_i395.IPeopleRepository>(), gh<_i130.Clock>()),
     );
-    gh.factory<_i922.GetDeck>(
-      () => _i922.GetDeck(
+    gh.factory<_i675.GetDeck>(
+      () => _i675.GetDeck(
         gh<_i830.IQuotesRepository>(),
         gh<_i136.IDeckHistoryRepository>(),
         gh<_i130.Clock>(),
         gh<_i130.RandomSource>(),
       ),
     );
-    gh.factory<_i865.GetPeople>(
-      () => _i865.GetPeople(gh<_i395.IPeopleRepository>()),
+    gh.factory<_i983.DeletePerson>(
+      () => _i983.DeletePerson(gh<_i395.IPeopleRepository>()),
     );
-    gh.factory<_i865.DeletePerson>(
-      () => _i865.DeletePerson(gh<_i395.IPeopleRepository>()),
-    );
-    gh.factory<_i859.PeopleBloc>(
-      () => _i859.PeopleBloc(
-        gh<_i865.GetPeople>(),
-        gh<_i199.GetQuotes>(),
-        gh<_i865.SaveNameAsPerson>(),
-        gh<_i865.UpdatePerson>(),
-        gh<_i865.MergePeople>(),
-        gh<_i865.DeletePerson>(),
-      ),
-    );
-    gh.factory<_i324.DeckBloc>(
-      () => _i324.DeckBloc(
-        gh<_i922.GetDeck>(),
-        gh<_i922.MarkQuoteSeen>(),
-        gh<_i485.UpdateQuote>(),
-        gh<_i865.GetPeople>(),
-      ),
+    gh.factory<_i535.GetPeople>(
+      () => _i535.GetPeople(gh<_i395.IPeopleRepository>()),
     );
     gh.factory<_i1057.QuotePageBloc>(
       () => _i1057.QuotePageBloc(
         gh<_i199.GetQuotes>(),
         gh<_i485.UpdateQuote>(),
         gh<_i1070.DeleteQuote>(),
-        gh<_i865.GetPeople>(),
+        gh<_i535.GetPeople>(),
       ),
     );
     gh.factory<_i994.QuotesBloc>(
@@ -417,7 +407,25 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i199.GetQuotes>(),
         gh<_i485.UpdateQuote>(),
         gh<_i1070.DeleteQuote>(),
-        gh<_i865.GetPeople>(),
+        gh<_i535.GetPeople>(),
+      ),
+    );
+    gh.factory<_i324.DeckBloc>(
+      () => _i324.DeckBloc(
+        gh<_i675.GetDeck>(),
+        gh<_i914.MarkQuoteSeen>(),
+        gh<_i485.UpdateQuote>(),
+        gh<_i535.GetPeople>(),
+      ),
+    );
+    gh.factory<_i859.PeopleBloc>(
+      () => _i859.PeopleBloc(
+        gh<_i535.GetPeople>(),
+        gh<_i199.GetQuotes>(),
+        gh<_i502.SaveNameAsPerson>(),
+        gh<_i6.UpdatePerson>(),
+        gh<_i952.MergePeople>(),
+        gh<_i983.DeletePerson>(),
       ),
     );
     gh.factory<_i827.AddQuoteBloc>(
@@ -427,7 +435,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i199.GetQuotes>(),
         gh<_i280.GetRecentSpeakers>(),
         gh<_i1045.GetKnownTags>(),
-        gh<_i865.GetPeople>(),
+        gh<_i535.GetPeople>(),
       ),
     );
     return this;
