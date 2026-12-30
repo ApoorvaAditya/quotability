@@ -10,6 +10,7 @@ import 'package:fpdart/fpdart.dart' show Some;
 import 'package:material_ui/material_ui.dart';
 import 'package:quotability/design_system/adaptive_buttons.dart';
 import 'package:quotability/design_system/app_icon.dart';
+import 'package:quotability/design_system/status_views.dart';
 import 'package:quotability/features/deck/presentation/bloc/deck_bloc.dart';
 import 'package:quotability/features/deck/presentation/l10n/deck_messages.dart';
 import 'package:quotability/features/deck/presentation/widgets/deck_card.dart';
@@ -52,11 +53,7 @@ class DeckView extends StatelessWidget {
             },
             listener: (context, state) {
               if (state case DeckReady(problem: Some(value: final failure))) {
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                    SnackBar(content: Text(failure.message(l10n))),
-                  );
+                showFailureSnackBar(context, failure.message(l10n));
               }
             },
             builder: (context, state) => Column(
@@ -96,13 +93,9 @@ class DeckView extends StatelessWidget {
                 ),
                 Expanded(
                   child: switch (state) {
-                    DeckLoading() => Center(
-                      child: CircularProgressIndicator.adaptive(
-                        semanticsLabel: l10n.loadingSemanticLabel,
-                      ),
-                    ),
-                    DeckError(:final failure) => _Problem(
-                      message: failure.message(l10n),
+                    DeckLoading() => const LoadingView(),
+                    DeckError(:final failure) => StatusMessage(
+                      text: failure.message(l10n),
                       onRetry: () => context.read<DeckBloc>().add(
                         const DeckEvent.started(),
                       ),
@@ -450,34 +443,6 @@ class _Empty extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    ),
-  );
-}
-
-class _Problem extends StatelessWidget {
-  const new({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: SingleChildScrollView(
-      padding: EdgeInsets.all(context.spacing.lg),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Semantics(
-            liveRegion: true,
-            child: Text(message, textAlign: TextAlign.center),
-          ),
-          SizedBox(height: context.spacing.sm),
-          AdaptiveButton(
-            label: context.l10n.retryButtonLabel,
-            onPressed: onRetry,
-          ),
-        ],
       ),
     ),
   );

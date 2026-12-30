@@ -13,7 +13,7 @@ import 'package:quotability/features/people/presentation/pages/person_view.dart'
 import 'package:quotability/features/quotes/presentation/widgets/quote_row.dart';
 
 import '../../../../helpers/fixtures.dart';
-import 'people_router_harness.dart';
+import '../../../../helpers/pump_router.dart';
 
 class _MockBloc extends MockBloc<PeopleEvent, PeopleState>
     implements PeopleBloc;

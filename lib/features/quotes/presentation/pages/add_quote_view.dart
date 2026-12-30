@@ -9,6 +9,7 @@ import 'package:quotability/design_system/adaptive_buttons.dart';
 import 'package:quotability/design_system/adaptive_confirmation.dart';
 import 'package:quotability/design_system/adaptive_date_picker.dart';
 import 'package:quotability/design_system/app_icon.dart';
+import 'package:quotability/design_system/status_views.dart';
 import 'package:quotability/features/people/domain/entities/people_directory.dart';
 import 'package:quotability/features/quotes/domain/value_objects/person_name.dart';
 import 'package:quotability/features/quotes/domain/value_objects/place_label.dart';
@@ -171,12 +172,10 @@ class _Form extends HookWidget {
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) => switch (state.status) {
         AddQuoteDone() => context.pop(),
-        AddQuoteFailed(:final failure) =>
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(content: Text(failure.message(context.l10n))),
-            ),
+        AddQuoteFailed(:final failure) => showFailureSnackBar(
+          context,
+          failure.message(context.l10n),
+        ),
         AddQuoteEditing() || AddQuoteSaving() => null,
       },
       child: Scaffold(

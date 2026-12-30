@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quotability/design_system/adaptive_buttons.dart';
 import 'package:quotability/design_system/adaptive_confirmation.dart';
 import 'package:quotability/design_system/app_icon.dart';
+import 'package:quotability/design_system/status_views.dart';
 import 'package:quotability/features/deck/presentation/routes/deck_route.dart';
 import 'package:quotability/features/people/domain/entities/people_directory.dart';
 import 'package:quotability/features/people/presentation/routes/people_route.dart';
@@ -40,11 +41,7 @@ class QuotePageView extends StatelessWidget {
         },
         listener: (context, state) {
           if (state case QuotePageReady(problem: Some(value: final failure))) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(content: Text(failure.message(context.l10n))),
-              );
+            showFailureSnackBar(context, failure.message(context.l10n));
           } else {
             final router = GoRouter.of(context);
             router.canPop() ? router.pop() : const DeckRoute().go(context);
@@ -53,15 +50,11 @@ class QuotePageView extends StatelessWidget {
         builder: (context, state) => switch (state) {
           QuotePageLoading() || QuotePageDeletedState() => Scaffold(
             appBar: AppBar(),
-            body: Center(
-              child: CircularProgressIndicator.adaptive(
-                semanticsLabel: context.l10n.loadingSemanticLabel,
-              ),
-            ),
+            body: const LoadingView(),
           ),
           QuotePageError(:final failure) => Scaffold(
             appBar: AppBar(),
-            body: _Message(
+            body: StatusMessage(
               text: failure.message(context.l10n),
               onRetry: () => context.read<QuotePageBloc>().add(
                 const QuotePageEvent.started(),
@@ -78,7 +71,7 @@ class QuotePageView extends StatelessWidget {
             ),
             None() => Scaffold(
               appBar: AppBar(),
-              body: _Message(text: context.l10n.quoteGone),
+              body: StatusMessage(text: context.l10n.quoteGone),
             ),
           },
         },
@@ -170,34 +163,4 @@ class _Pages extends HookWidget {
       ),
     );
   }
-}
-
-class _Message extends StatelessWidget {
-  const new({required this.text, this.onRetry});
-
-  final String text;
-  final VoidCallback? onRetry;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: SingleChildScrollView(
-      padding: EdgeInsets.all(context.spacing.lg),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Semantics(
-            liveRegion: true,
-            child: Text(text, textAlign: TextAlign.center),
-          ),
-          if (onRetry case final VoidCallback retry) ...[
-            SizedBox(height: context.spacing.sm),
-            AdaptiveButton(
-              label: context.l10n.retryButtonLabel,
-              onPressed: retry,
-            ),
-          ],
-        ],
-      ),
-    ),
-  );
 }

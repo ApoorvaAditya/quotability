@@ -15,7 +15,7 @@ import 'package:quotability/features/people/domain/entities/people_directory.dar
 import 'package:quotability/theme/app_theme.dart';
 
 import '../../../../helpers/fixtures.dart';
-import '../../../quotes/presentation/pages/router_harness.dart';
+import '../../../../helpers/pump_router.dart';
 
 class _MockBloc extends MockBloc<DeckEvent, DeckState> implements DeckBloc;
 
