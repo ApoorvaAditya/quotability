@@ -148,6 +148,11 @@ class _List extends StatelessWidget {
                   onFavoriteToggled: () =>
                       bloc.add(QuotesEvent.favoriteToggled(quote)),
                   onDeletePressed: () => _confirmDelete(context, quote),
+                  onPressed: () => QuotesView._reloadAfter(
+                    context,
+                    (context) =>
+                        QuoteRoute(id: quote.id.value).push<void>(context),
+                  ),
                 );
               },
             ),

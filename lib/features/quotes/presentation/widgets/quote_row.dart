@@ -28,6 +28,7 @@ class QuoteRow extends HookWidget {
     this.onFavoriteToggled,
     this.onDeletePressed,
     this.onSpeakerPressed,
+    this.onPressed,
     super.key,
   });
 
@@ -45,6 +46,9 @@ class QuoteRow extends HookWidget {
 
   /// Opens the saved person who said a line, when the name is tapped.
   final ValueChanged<Person>? onSpeakerPressed;
+
+  /// Opens the quote on its own page, when the words are tapped.
+  final VoidCallback? onPressed;
 
   /// The size lines are set at in the list.
   static const double lineSize = 22;
@@ -64,6 +68,9 @@ class QuoteRow extends HookWidget {
       l10n.quoteSaidOn(quote.saidOn.local),
       if (quote.place case Some(:final value)) value.value,
       if (quote.situation case Some(:final value)) value.value,
+      // Tags only once shown: they can say what a private quote is about.
+      if (!hidden)
+        for (final tag in quote.tags) l10n.quoteTag(tag.value),
     ];
     return Padding(
       padding: EdgeInsets.symmetric(vertical: spacing.sm),
@@ -84,26 +91,29 @@ class QuoteRow extends HookWidget {
             ),
           ),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (hidden)
-                  _Hidden(quote: quote, onShow: () => revealed.value = true)
-                else
-                  for (final turn in quote.turns.items)
-                    _Line(
-                      turn: turn,
-                      people: people,
-                      onSpeakerPressed: onSpeakerPressed,
+            child: _Tappable(
+              onPressed: onPressed,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (hidden)
+                    _Hidden(quote: quote, onShow: () => revealed.value = true)
+                  else
+                    for (final turn in quote.turns.items)
+                      _Line(
+                        turn: turn,
+                        people: people,
+                        onSpeakerPressed: onSpeakerPressed,
+                      ),
+                  SizedBox(height: spacing.xs),
+                  Text(
+                    l10n.quoteDetails(details.join(l10n.quoteDetailsSeparator)),
+                    style: context.textTheme.labelMedium?.copyWith(
+                      color: context.colorScheme.onSurfaceVariant,
                     ),
-                SizedBox(height: spacing.xs),
-                Text(
-                  l10n.quoteDetails(details.join(l10n.quoteDetailsSeparator)),
-                  style: context.textTheme.labelMedium?.copyWith(
-                    color: context.colorScheme.onSurfaceVariant,
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           Column(
@@ -135,6 +145,24 @@ class QuoteRow extends HookWidget {
       ),
     );
   }
+}
+
+/// [child], opening the quote when tapped if [onPressed] is given.
+class _Tappable extends StatelessWidget {
+  const new({required this.onPressed, required this.child});
+
+  final VoidCallback? onPressed;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => switch (onPressed) {
+    final VoidCallback open => InkWell(
+      onTap: open,
+      borderRadius: BorderRadius.circular(AppRadii.input),
+      child: child,
+    ),
+    null => child,
+  };
 }
 
 class _Line extends StatelessWidget {

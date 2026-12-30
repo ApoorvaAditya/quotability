@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:quotability/features/quotes/domain/entities/turn.dart';
 import 'package:quotability/features/quotes/domain/value_objects/place_label.dart';
 import 'package:quotability/features/quotes/domain/value_objects/quote_situation.dart';
+import 'package:quotability/features/quotes/domain/value_objects/tag_name.dart';
 
 part 'quote.freezed.dart';
 
@@ -23,17 +24,20 @@ abstract class Quote with _$Quote {
     @Default(None()) Option<PlaceLabel> place,
     @Default(false) bool isFavorite,
     @Default(false) bool isPrivate,
+    @Default([]) List<TagName> tags,
   }) = _Quote;
 
   const new _();
 
-  /// Whether a word of the quote (its turns, who was in it, the situation or
-  /// the place) starts with [query]. An empty query finds every quote.
+  /// Whether a word of the quote (its turns, who was in it, the situation,
+  /// the place or a tag) starts with [query]. An empty query finds every
+  /// quote.
   bool matches(SearchText query) =>
       turns.items.any((turn) => turn.matches(query)) ||
       [
         if (situation case Some(:final value)) value.value,
         if (place case Some(:final value)) value.value,
+        for (final tag in tags) tag.value,
       ].any((text) => query.finds(SearchText.of(text)));
 
   /// This quote, marked as a favourite if it was not one, and unmarked if it

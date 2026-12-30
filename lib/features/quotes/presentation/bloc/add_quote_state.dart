@@ -1,15 +1,37 @@
 part of 'add_quote_bloc.dart';
 
-/// The add screen: the names it offers, the saved people (for their colours
-/// and for suggestions), and where saving stands.
+/// The capture screen: what it captures ([target]), the names and tags it
+/// offers, the saved people (for their colours and for suggestions), and
+/// where saving stands.
 @freezed
 abstract class AddQuoteState with _$AddQuoteState {
   /// Creates the state.
   const factory({
+    @Default(AddQuoteTarget.newQuote()) AddQuoteTarget target,
     @Default([]) List<PersonName> recentSpeakers,
+    @Default([]) List<TagName> knownTags,
     @Default(PeopleDirectory.empty) PeopleDirectory people,
     @Default(AddQuoteStatus.editing()) AddQuoteStatus status,
   }) = _AddQuoteState;
+}
+
+/// What the screen captures.
+@freezed
+sealed class AddQuoteTarget with _$AddQuoteTarget {
+  /// A new quote.
+  const factory newQuote() = AddQuoteNew;
+
+  /// A saved quote, still being loaded.
+  const factory loading() = AddQuoteLoading;
+
+  /// The saved [quote], to change.
+  const factory editing(Quote quote) = AddQuoteEditingQuote;
+
+  /// The quote to edit is not saved (any more).
+  const factory missing() = AddQuoteMissing;
+
+  /// The quote to edit could not be read.
+  const factory unavailable(QuotesFailure failure) = AddQuoteUnavailable;
 }
 
 /// Where saving stands.
