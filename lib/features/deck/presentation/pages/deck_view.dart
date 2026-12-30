@@ -23,8 +23,8 @@ import 'package:quotability/theme/app_tokens.dart';
 import 'package:quotability/theme/theme_context.dart';
 
 /// The home screen: a stack of quote cards, one in front. Swipe for the
-/// next, pull down to shuffle, double tap for a favourite. Search opens the
-/// list of every quote. Expects a [DeckBloc] above it.
+/// next, pull down to shuffle, double tap for a favourite, tap to open it.
+/// Search opens the list of every quote. Expects a [DeckBloc] above it.
 class DeckView extends StatelessWidget {
   /// Creates the view.
   const new({super.key});
@@ -118,6 +118,11 @@ class DeckView extends StatelessWidget {
                       onFavorite: (quote) => context.read<DeckBloc>().add(
                         DeckEvent.favoriteToggled(quote),
                       ),
+                      onOpen: (quote) => _reloadAfter(
+                        context,
+                        (context) =>
+                            QuoteRoute(id: quote.id.value).push<void>(context),
+                      ),
                       onSpeakerPressed: (person) => _reloadAfter(
                         context,
                         (context) =>
@@ -204,6 +209,7 @@ class _Stack extends HookWidget {
     required this.onNext,
     required this.onShuffle,
     required this.onFavorite,
+    required this.onOpen,
     required this.onSpeakerPressed,
   });
 
@@ -211,6 +217,7 @@ class _Stack extends HookWidget {
   final VoidCallback onNext;
   final VoidCallback onShuffle;
   final ValueChanged<Quote> onFavorite;
+  final ValueChanged<Quote> onOpen;
   final ValueChanged<Person> onSpeakerPressed;
 
   /// How far, as a share of the width, a card is dragged before it goes.
@@ -353,6 +360,7 @@ class _Stack extends HookWidget {
                           },
                           child: GestureDetector(
                             key: const Key('deck-top-card'),
+                            onTap: () => onOpen(top),
                             onDoubleTap: favorite,
                             onHorizontalDragUpdate: (details) => drag.value +=
                                 details.primaryDelta.orZero / width,

@@ -33,6 +33,7 @@ GoRouter createAppRouter({
     $deckRoute,
     $quotesRoute,
     $addQuoteRoute,
+    $quoteRoute,
     $peopleRoute,
     $settingsRoute,
   ],

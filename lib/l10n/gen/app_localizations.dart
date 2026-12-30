@@ -922,6 +922,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t reach your quotes. Please try again.'**
   String get deckErrorStorage;
+
+  /// A quote page opened for a quote that was deleted, or an address that is no quote.
+  ///
+  /// In en, this message translates to:
+  /// **'This quote isn\'t saved any more.'**
+  String get quoteGone;
 }
 
 class _AppLocalizationsDelegate

@@ -671,5 +671,9 @@
   "deckErrorStorage": "Couldn't reach your quotes. Please try again.",
   "@deckErrorStorage": {
     "description": "The deck could not be loaded or a change could not be saved."
+  },
+  "quoteGone": "This quote isn't saved any more.",
+  "@quoteGone": {
+    "description": "A quote page opened for a quote that was deleted, or an address that is no quote."
   }
 }

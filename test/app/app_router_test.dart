@@ -87,6 +87,7 @@ void main() {
     expect(const DeckRoute().location, '/');
     expect(const QuotesRoute().location, '/quotes');
     expect(const AddQuoteRoute().location, '/new');
+    expect(const QuoteRoute(id: 'abc').location, '/quote/abc');
   });
 
   testWidgets('starts on the deck', (tester) async {

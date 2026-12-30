@@ -68,6 +68,8 @@ import 'package:quotability/features/quotes/domain/repositories/i_quotes_reposit
     as _i830;
 import 'package:quotability/features/quotes/presentation/bloc/add_quote_bloc.dart'
     as _i827;
+import 'package:quotability/features/quotes/presentation/bloc/quote_page_bloc.dart'
+    as _i1057;
 import 'package:quotability/features/quotes/presentation/bloc/quotes_bloc.dart'
     as _i994;
 import 'package:quotability/features/settings/application/get_settings.dart'
@@ -401,6 +403,14 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i827.AddQuoteBloc(
         gh<_i285.AddQuote>(),
         gh<_i280.GetRecentSpeakers>(),
+        gh<_i865.GetPeople>(),
+      ),
+    );
+    gh.factory<_i1057.QuotePageBloc>(
+      () => _i1057.QuotePageBloc(
+        gh<_i199.GetQuotes>(),
+        gh<_i485.UpdateQuote>(),
+        gh<_i1070.DeleteQuote>(),
         gh<_i865.GetPeople>(),
       ),
     );

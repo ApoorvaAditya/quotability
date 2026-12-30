@@ -5,7 +5,8 @@ import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/theme/app_theme.dart';
 
 /// Pumps [people] at `/people` and [person] (or a stand-in) at
-/// `/people/:id`, starting at [initialLocation], so typed navigation can be
+/// `/people/:id` and a stand-in at `/quote/:id`, starting at
+/// [initialLocation], so typed navigation can be
 /// followed and popped.
 Future<GoRouter> pumpPeopleRouter(
   WidgetTester tester, {
@@ -27,6 +28,11 @@ Future<GoRouter> pumpPeopleRouter(
                 Scaffold(key: Key('person ${state.pathParameters['id']}')),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/quote/:id',
+        builder: (_, state) =>
+            Scaffold(key: Key('quote ${state.pathParameters['id']}')),
       ),
     ],
   );
