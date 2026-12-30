@@ -5,7 +5,7 @@ import 'package:quotability/features/people/data/models/person_model.dart';
 
 /// What is stored: the people that could be read, and how many entries could
 /// not be understood (kept on disk, but not shown).
-typedef StoredPeople = ({List<PersonModel> models, int unreadable});
+typedef StoredPeople = StoredModels<PersonModel>;
 
 /// Local storage contract for [PersonModel]s, one entry per person. Never
 /// throws: every problem is a [StorageFailure].

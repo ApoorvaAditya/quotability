@@ -3,11 +3,9 @@ import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:quotability/features/quotes/application/add_quote.dart';
 import 'package:quotability/features/quotes/domain/entities/turn.dart';
-import 'package:quotability/features/quotes/domain/value_objects/person_name.dart';
+import 'package:quotability/features/quotes/domain/value_objects/bounded_text.dart';
 import 'package:quotability/features/quotes/domain/value_objects/place_label.dart';
 import 'package:quotability/features/quotes/domain/value_objects/quote_situation.dart';
-import 'package:quotability/features/quotes/domain/value_objects/quote_words.dart';
-import 'package:quotability/features/quotes/domain/value_objects/speech_verb.dart';
 
 part 'quote_draft.freezed.dart';
 
@@ -28,15 +26,11 @@ abstract class TurnDraft with _$TurnDraft {
 
   /// The valid turn, or `None` while the words are missing or a part is too
   /// long. Parts left empty are left out.
-  Option<Turn> get turn => QuoteWords.create(words).toOption().flatMap(
-    (words) => optionalText(speaker, PersonName.create).flatMap(
-      (speaker) => optionalText(verb, SpeechVerb.create).flatMap(
-        (verb) => optionalText(saidTo, PersonName.create).map(
-          (saidTo) =>
-              Turn(words: words, speaker: speaker, verb: verb, saidTo: saidTo),
-        ),
-      ),
-    ),
+  Option<Turn> get turn => parseTurn(
+    words: words,
+    speaker: _typed(speaker),
+    verb: _typed(verb),
+    saidTo: _typed(saidTo),
   );
 }
 
@@ -119,11 +113,12 @@ abstract class QuoteDraft with _$QuoteDraft {
   bool get canRemoveTurn => turns.length > 1;
 }
 
-/// `Some(None())` for text left empty, `Some(Some(value))` for valid text,
-/// and `None` for text that is there but not valid.
+/// [optionalPart] for typed text, where text left empty was left out.
 Option<Option<T>> optionalText<T>(
   String text,
   Either<ValueFailure<String>, T> Function(String) create,
-) => text.trim().isEmpty
-    ? const Some(None())
-    : create(text).toOption().map(Some.new);
+) => optionalPart(_typed(text), create);
+
+/// The typed [text], or `None` when it was left empty.
+Option<String> _typed(String text) =>
+    text.trim().isEmpty ? const None() : Some(text);

@@ -3,11 +3,9 @@ import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:quotability/features/quotes/domain/entities/quote.dart';
 import 'package:quotability/features/quotes/domain/entities/turn.dart';
-import 'package:quotability/features/quotes/domain/value_objects/person_name.dart';
+import 'package:quotability/features/quotes/domain/value_objects/bounded_text.dart';
 import 'package:quotability/features/quotes/domain/value_objects/place_label.dart';
 import 'package:quotability/features/quotes/domain/value_objects/quote_situation.dart';
-import 'package:quotability/features/quotes/domain/value_objects/quote_words.dart';
-import 'package:quotability/features/quotes/domain/value_objects/speech_verb.dart';
 
 part 'quote_model.freezed.dart';
 part 'quote_model.g.dart';
@@ -38,15 +36,11 @@ abstract class TurnModel with _$TurnModel {
   factory fromJson(Map<String, dynamic> json) => _$TurnModelFromJson(json);
 
   /// Validates the raw data. `None` when any part is invalid.
-  Option<Turn> toDomain() => QuoteWords.create(words).toOption().flatMap(
-    (words) => _optional(speaker, PersonName.create).flatMap(
-      (speaker) => _optional(verb, SpeechVerb.create).flatMap(
-        (verb) => _optional(saidTo, PersonName.create).map(
-          (saidTo) =>
-              Turn(words: words, speaker: speaker, verb: verb, saidTo: saidTo),
-        ),
-      ),
-    ),
+  Option<Turn> toDomain() => parseTurn(
+    words: words,
+    speaker: Option.fromNullable(speaker),
+    verb: Option.fromNullable(verb),
+    saidTo: Option.fromNullable(saidTo),
   );
 }
 
@@ -124,12 +118,8 @@ abstract class QuoteModel with _$QuoteModel {
       Option.fromNullable(DateTime.tryParse(raw));
 }
 
-/// `Some(None())` for a part that was left out (`null`), `Some(Some(value))`
-/// for a valid one, and `None` for one that is there but invalid.
+/// [optionalPart] for a stored part, where `null` means it was left out.
 Option<Option<T>> _optional<T>(
   String? raw,
   Either<ValueFailure<String>, T> Function(String) create,
-) => switch (raw) {
-  null => const Some(None()),
-  final String text => create(text).toOption().map(Some.new),
-};
+) => optionalPart(Option.fromNullable(raw), create);

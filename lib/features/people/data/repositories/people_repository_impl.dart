@@ -22,25 +22,20 @@ final class PeopleRepositoryImpl implements IPeopleRepository {
   Future<Either<PeopleFailure, List<Person>>> getPeople() async =>
       (await _localDataSource.getPeople())
           .mapLeft((failure) => _failed('read', failure))
-          .map((stored) {
-            final people = [
-              for (final model in stored.models)
-                if (model.toDomain() case Some(:final value)) value,
-            ];
-            final invalid =
-                stored.unreadable + stored.models.length - people.length;
-            if (invalid > 0) {
-              _logger.warning(
-                'Skipped stored people that are not valid',
-                fields: {'count': invalid},
-              );
-            }
-            return people..sort(
-              (a, b) =>
-                  SearchText.of(a.name.value)
-                      .compareTo(SearchText.of(b.name.value)),
-            );
-          });
+          .map(
+            (stored) =>
+                stored.valid(
+                  (model) => model.toDomain(),
+                  onSkipped: (count) => _logger.warning(
+                    'Skipped stored people that are not valid',
+                    fields: {'count': count},
+                  ),
+                )..sort(
+                  (a, b) =>
+                      SearchText.of(a.name.value)
+                          .compareTo(SearchText.of(b.name.value)),
+                ),
+          );
 
   @override
   Future<Either<PeopleFailure, Unit>> savePerson(Person person) async =>

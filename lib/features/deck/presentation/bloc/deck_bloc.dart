@@ -79,9 +79,7 @@ class DeckBloc extends Bloc<DeckEvent, DeckState> {
 
   Future<void> _toggleFavorite(Quote quote, Emitter<DeckState> emit) async {
     if (state case final DeckReady ready) {
-      final result = await _updateQuote(
-        quote.copyWith(isFavorite: !quote.isFavorite),
-      );
+      final result = await _updateQuote(quote.toggledFavorite());
       emit(
         result.match(
           (_) => ready.copyWith(problem: const Some(DeckFailure.storage())),

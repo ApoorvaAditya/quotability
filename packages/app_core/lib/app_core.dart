@@ -40,6 +40,7 @@ export 'src/storage/storage_failure.dart';
 export 'src/storage/storage_migrator.dart';
 export 'src/storage/storage_namespace.dart';
 export 'src/storage/storage_scope.dart';
+export 'src/storage/stored_models.dart';
 export 'src/time/clock.dart';
 export 'src/usecase/usecase.dart';
 export 'src/values/calendar_date.dart';

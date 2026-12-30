@@ -25,21 +25,15 @@ final class QuotesRepositoryImpl implements IQuotesRepository {
   Future<Either<QuotesFailure, List<Quote>>> getQuotes() async =>
       (await _localDataSource.getQuotes())
           .mapLeft((failure) => _failed('read', failure))
-          .map((stored) {
-            final quotes = [
-              for (final model in stored.models)
-                if (model.toDomain() case Some(:final value)) value,
-            ];
-            final invalid =
-                stored.unreadable + stored.models.length - quotes.length;
-            if (invalid > 0) {
-              _logger.warning(
+          .map(
+            (stored) => stored.valid(
+              (model) => model.toDomain(),
+              onSkipped: (count) => _logger.warning(
                 'Skipped stored quotes that are not valid',
-                fields: {'count': invalid},
-              );
-            }
-            return quotes..sort(Quote.newestFirst);
-          });
+                fields: {'count': count},
+              ),
+            )..sort(Quote.newestFirst),
+          );
 
   @override
   Future<Either<QuotesFailure, Unit>> saveQuote(Quote quote) async =>
