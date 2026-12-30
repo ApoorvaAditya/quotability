@@ -17,8 +17,10 @@ import 'package:quotability/features/people/presentation/pages/people_view.dart'
 import 'package:quotability/features/people/presentation/pages/person_view.dart';
 import 'package:quotability/features/quotes/domain/failures/quotes_failure.dart';
 import 'package:quotability/features/quotes/presentation/bloc/add_quote_bloc.dart';
+import 'package:quotability/features/quotes/presentation/bloc/quote_page_bloc.dart';
 import 'package:quotability/features/quotes/presentation/bloc/quotes_bloc.dart';
 import 'package:quotability/features/quotes/presentation/pages/add_quote_view.dart';
+import 'package:quotability/features/quotes/presentation/pages/quote_page_view.dart';
 import 'package:quotability/features/quotes/presentation/pages/quotes_view.dart';
 import 'package:quotability/features/settings/domain/entities/app_settings.dart';
 import 'package:quotability/features/settings/presentation/bloc/settings_bloc.dart';
@@ -32,6 +34,9 @@ import '../helpers/fixtures.dart';
 import '../helpers/pseudo.dart';
 
 class _MockDeckBloc extends MockBloc<DeckEvent, DeckState> implements DeckBloc;
+
+class _MockQuotePageBloc extends MockBloc<QuotePageEvent, QuotePageState>
+    implements QuotePageBloc;
 
 class _MockPeopleBloc extends MockBloc<PeopleEvent, PeopleState>
     implements PeopleBloc;
@@ -280,6 +285,38 @@ void main() {
             expect(_unlocalized(tester), isEmpty);
           });
         }
+
+        testWidgets('QuotePageView', (tester) async {
+          final bloc = _MockQuotePageBloc();
+          final quote = quoteOf(
+            1,
+            place: 'Kitchen',
+            situation: 'At dinner',
+            turns: [
+              turnOf('Words', speaker: 'Priya', verb: 'yelled'),
+              turnOf('Reply', speaker: 'Kim', saidTo: 'Priya'),
+            ],
+          );
+          whenListen(
+            bloc,
+            const Stream<QuotePageState>.empty(),
+            initialState: QuotePageState.ready(
+              quotes: [quote],
+              people: PeopleDirectory([priya]),
+            ),
+          );
+          await _pump(
+            tester,
+            BlocProvider<QuotePageBloc>.value(
+              value: bloc,
+              child: QuotePageView(id: Some(quote.id)),
+            ),
+            scale: 2,
+            direction: direction,
+          );
+          expect(tester.takeException(), isNull, reason: 'no overflow');
+          expect(_unlocalized(tester), isEmpty);
+        });
 
         testWidgets('SettingsPage', (tester) async {
           final settings = _MockSettingsBloc();

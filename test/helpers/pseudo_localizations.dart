@@ -462,4 +462,7 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get deckErrorStorage => pseudoLocalize(super.deckErrorStorage);
+
+  @override
+  String get quoteGone => pseudoLocalize(super.quoteGone);
 }

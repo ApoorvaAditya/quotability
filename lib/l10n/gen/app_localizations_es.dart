@@ -511,4 +511,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get deckErrorStorage =>
       'No se pudo acceder a tus citas. Inténtalo de nuevo.';
+
+  @override
+  String get quoteGone => 'Esta cita ya no está guardada.';
 }

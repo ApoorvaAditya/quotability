@@ -36,7 +36,9 @@ jobs:
   # coverage gate. Runs on every push and pull request.
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # A normal run takes 12 to 20 minutes (the package tests alone can take
+    # 11); the limit leaves room for a slow runner.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 

@@ -137,5 +137,6 @@
   "deckHint": "Tira hacia abajo para barajar · desliza para la siguiente",
   "deckNextAction": "Siguiente cita",
   "deckShuffleAction": "Barajar",
-  "deckErrorStorage": "No se pudo acceder a tus citas. Inténtalo de nuevo."
+  "deckErrorStorage": "No se pudo acceder a tus citas. Inténtalo de nuevo.",
+  "quoteGone": "Esta cita ya no está guardada."
 }

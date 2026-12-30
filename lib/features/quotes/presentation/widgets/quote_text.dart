@@ -116,6 +116,7 @@ class QuoteText extends StatelessWidget {
     this.text, {
     required this.style,
     required this.verbStyle,
+    this.textAlign,
     super.key,
   });
 
@@ -128,11 +129,18 @@ class QuoteText extends StatelessWidget {
   /// How the line was said.
   final VerbStyle verbStyle;
 
+  /// Which side the line sits on; the text direction's start by default.
+  final TextAlign? textAlign;
+
   @override
-  Widget build(BuildContext context) => Text(switch (verbStyle) {
-    VerbStyle.loud => text.toUpperCase(),
-    VerbStyle.plain || VerbStyle.quiet || VerbStyle.sung => text,
-  }, style: style);
+  Widget build(BuildContext context) => Text(
+    switch (verbStyle) {
+      VerbStyle.loud => text.toUpperCase(),
+      VerbStyle.plain || VerbStyle.quiet || VerbStyle.sung => text,
+    },
+    style: style,
+    textAlign: textAlign,
+  );
 }
 
 /// The colour of [speaker]: the colour of the saved person of that name, or

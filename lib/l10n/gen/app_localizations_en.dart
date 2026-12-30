@@ -511,4 +511,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deckErrorStorage =>
       'Couldn\'t reach your quotes. Please try again.';
+
+  @override
+  String get quoteGone => 'This quote isn\'t saved any more.';
 }
