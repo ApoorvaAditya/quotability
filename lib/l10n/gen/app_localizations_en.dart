@@ -514,4 +514,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quoteGone => 'This quote isn\'t saved any more.';
+
+  @override
+  String get editQuoteTitle => 'Edit quote';
+
+  @override
+  String get addQuoteTagChip => 'Tag';
+
+  @override
+  String get addQuoteTagLabel => 'Add a tag';
+
+  @override
+  String addQuoteRemoveTagButton(String tag) {
+    return 'Remove #$tag';
+  }
+
+  @override
+  String quoteTag(String tag) {
+    return '#$tag';
+  }
+
+  @override
+  String get quoteEditButton => 'Edit quote';
 }

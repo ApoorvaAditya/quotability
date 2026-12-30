@@ -64,6 +64,11 @@ void main() {
         ),
         GoRoute(path: '/alone', builder: view),
         GoRoute(
+          path: '/edit/:id',
+          builder: (_, state) =>
+              Scaffold(key: Key('edit ${state.pathParameters['id']}')),
+        ),
+        GoRoute(
           path: '/people/:id',
           builder: (_, state) =>
               Scaffold(key: Key('person ${state.pathParameters['id']}')),
@@ -177,6 +182,18 @@ void main() {
     await tester.tap(find.text('Sam said'));
     await tester.pumpAndSettle();
     expect(find.byKey(Key('person ${sam.id.value}')), findsOneWidget);
+    tester.state<NavigatorState>(find.byType(Navigator).last).pop();
+    await tester.pumpAndSettle();
+    verify(() => bloc.add(const QuotePageEvent.started())).called(1);
+  });
+
+  testWidgets('edit opens the quote in the form, then the page reloads', (
+    tester,
+  ) async {
+    await pump(tester, ready());
+    await tester.tap(find.byTooltip('Edit quote'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(Key('edit ${one.id.value}')), findsOneWidget);
     tester.state<NavigatorState>(find.byType(Navigator).last).pop();
     await tester.pumpAndSettle();
     verify(() => bloc.add(const QuotePageEvent.started())).called(1);

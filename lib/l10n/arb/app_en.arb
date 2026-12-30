@@ -675,5 +675,39 @@
   "quoteGone": "This quote isn't saved any more.",
   "@quoteGone": {
     "description": "A quote page opened for a quote that was deleted, or an address that is no quote."
+  },
+  "editQuoteTitle": "Edit quote",
+  "@editQuoteTitle": {
+    "description": "Title of the capture screen when it edits a saved quote."
+  },
+  "addQuoteTagChip": "Tag",
+  "@addQuoteTagChip": {
+    "description": "Chip that opens the field to add a tag."
+  },
+  "addQuoteTagLabel": "Add a tag",
+  "@addQuoteTagLabel": {
+    "description": "Field to type a tag; Return adds it."
+  },
+  "addQuoteRemoveTagButton": "Remove #{tag}",
+  "@addQuoteRemoveTagButton": {
+    "description": "Removes a tag from the quote being written.",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteTag": "#{tag}",
+  "@quoteTag": {
+    "description": "A tag, as shown on a quote.",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteEditButton": "Edit quote",
+  "@quoteEditButton": {
+    "description": "Opens a saved quote in the capture form to change it."
   }
 }

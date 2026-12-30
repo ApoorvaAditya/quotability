@@ -33,6 +33,9 @@ _QuoteModel _$QuoteModelFromJson(Map<String, dynamic> json) => _QuoteModel(
   place: json['place'] as String?,
   isFavorite: json['isFavorite'] as bool? ?? false,
   isPrivate: json['isPrivate'] as bool? ?? false,
+  tags:
+      (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$QuoteModelToJson(_QuoteModel instance) =>
@@ -46,4 +49,5 @@ Map<String, dynamic> _$QuoteModelToJson(_QuoteModel instance) =>
       'place': instance.place,
       'isFavorite': instance.isFavorite,
       'isPrivate': instance.isPrivate,
+      'tags': instance.tags,
     };

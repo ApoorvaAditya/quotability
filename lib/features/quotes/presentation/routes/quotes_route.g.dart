@@ -6,7 +6,12 @@ part of 'quotes_route.dart';
 // GoRouterGenerator
 // **************************************************************************
 
-List<RouteBase> get $appRoutes => [$quotesRoute, $addQuoteRoute, $quoteRoute];
+List<RouteBase> get $appRoutes => [
+  $quotesRoute,
+  $addQuoteRoute,
+  $quoteRoute,
+  $editQuoteRoute,
+];
 
 RouteBase get $quotesRoute => GoRouteData.$route(
   path: '/quotes',
@@ -75,6 +80,36 @@ mixin $QuoteRoute on GoRouteData {
   @override
   String get location =>
       GoRouteData.$location('/quote/${Uri.encodeComponent(_self.id)}');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $editQuoteRoute => GoRouteData.$route(
+  path: '/edit/:id',
+  hasOverriddenOnExit: false,
+  factory: $EditQuoteRoute._fromState,
+);
+
+mixin $EditQuoteRoute on GoRouteData {
+  static EditQuoteRoute _fromState(GoRouterState state) =>
+      EditQuoteRoute(id: state.pathParameters['id']!);
+
+  EditQuoteRoute get _self => this as EditQuoteRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/edit/${Uri.encodeComponent(_self.id)}');
 
   @override
   void go(BuildContext context) => context.go(location);

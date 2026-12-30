@@ -61,6 +61,16 @@ void main() {
     await tester.tap(finder);
   }
 
+  /// Scrolls the form until [finder] is built and on screen.
+  Future<void> reveal(WidgetTester tester, Finder finder) async {
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      finder,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
+
   ButtonStyleButton saveButton(WidgetTester tester) =>
       tester.widget<ButtonStyleButton>(
         find.ancestor(
@@ -201,6 +211,149 @@ void main() {
     expect(find.widgetWithText(ChoiceChip, 'Pat'), findsOneWidget);
     await tap(tester, find.text('Save'));
     expect(savedQuote().turns.items, [turnOf('Hi', speaker: 'Pat')]);
+  });
+
+  group('tags', () {
+    testWidgets('typed tags are added once, and can be removed', (
+      tester,
+    ) async {
+      await pump(tester);
+      await tester.enterTextVisible(words(), 'Hi');
+      await reveal(tester, find.text('Tag'));
+      await tap(tester, find.text('Tag'));
+      await tester.pump();
+      final field = find.widgetWithText(TextField, 'Add a tag');
+      await tester.enterTextVisible(field, '#family');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump();
+      await tester.enterTextVisible(field, 'Family');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump();
+      expect(find.widgetWithText(InputChip, '#family'), findsOneWidget);
+      await tap(tester, find.text('Save'));
+      expect(savedQuote().tags, [tagOf('family')]);
+
+      await tap(tester, find.byTooltip('Remove #family'));
+      await tester.pump();
+      expect(find.widgetWithText(InputChip, '#family'), findsNothing);
+    });
+
+    testWidgets('tags in use are offered, and Return on nothing closes', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        state: AddQuoteState(knownTags: [tagOf('family'), tagOf('work')]),
+      );
+      await tester.enterTextVisible(words(), 'Hi');
+      await reveal(tester, find.text('Tag'));
+      await tap(tester, find.text('Tag'));
+      await tester.pump();
+      expect(find.widgetWithText(ActionChip, '#family'), findsOneWidget);
+      expect(find.widgetWithText(ActionChip, '#work'), findsOneWidget);
+      final field = find.widgetWithText(TextField, 'Add a tag');
+      await tester.enterTextVisible(field, 'wo');
+      await tester.pump();
+      expect(find.widgetWithText(ActionChip, '#family'), findsNothing);
+      await tap(tester, find.widgetWithText(ActionChip, '#work'));
+      await tester.pump();
+      expect(find.widgetWithText(InputChip, '#work'), findsOneWidget);
+      // Once added, it is no longer offered.
+      expect(find.widgetWithText(ActionChip, '#work'), findsNothing);
+
+      await tester.enterTextVisible(field, ' ');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump();
+      expect(find.widgetWithText(TextField, 'Add a tag'), findsNothing);
+      expect(find.text('Tag'), findsOneWidget);
+    });
+  });
+
+  group('editing a saved quote', () {
+    final original = quoteOf(
+      5,
+      place: 'Park',
+      situation: 'Lunch',
+      tags: ['family'],
+      turns: [turnOf('Old words', speaker: 'Sam')],
+    );
+    final editing = AddQuoteState(target: AddQuoteTarget.editing(original));
+
+    testWidgets('opens filled in, under its own title', (tester) async {
+      await pump(tester, state: editing);
+      expect(find.text('Edit quote'), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'Old words'), findsOneWidget);
+      expect(find.widgetWithText(ChoiceChip, 'Sam'), findsOneWidget);
+      await reveal(tester, find.widgetWithText(InputChip, '#family'));
+      expect(find.widgetWithText(TextField, 'Park'), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'Lunch'), findsOneWidget);
+    });
+
+    testWidgets('saves the change', (tester) async {
+      await pump(tester, state: editing);
+      await tester.enterTextVisible(words(), 'New words');
+      await tap(tester, find.text('Save'));
+      final quote = savedQuote();
+      expect(quote.turns.items, [turnOf('New words', speaker: 'Sam')]);
+      expect(quote.tags, [tagOf('family')]);
+    });
+
+    testWidgets('closes at once when nothing changed', (tester) async {
+      await pump(tester, state: editing);
+      await tester.tap(find.byTooltip('Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(home), findsOneWidget);
+    });
+
+    testWidgets('asks before throwing away a change', (tester) async {
+      await pump(tester, state: editing);
+      await tester.enterTextVisible(words(), 'Changed');
+      await tester.tap(find.byTooltip('Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.text('Discard'), findsOneWidget);
+    });
+
+    for (final (name, target, text) in [
+      ('loading', const AddQuoteTarget.loading(), null),
+      (
+        'missing',
+        const AddQuoteTarget.missing(),
+        "This quote isn't saved any more.",
+      ),
+      (
+        'unreadable',
+        const AddQuoteTarget.unavailable(QuotesFailure.storage()),
+        "Couldn't reach your saved quotes. Please try again.",
+      ),
+    ]) {
+      testWidgets('while $name, there is a way out', (tester) async {
+        whenListen(
+          bloc,
+          const Stream<AddQuoteState>.empty(),
+          initialState: AddQuoteState(target: target),
+        );
+        await pumpWithRouter(
+          tester,
+          const Scaffold(key: home),
+          newScreen: BlocProvider<AddQuoteBloc>.value(
+            value: bloc,
+            child: AddQuoteView(today: today),
+          ),
+          initialLocation: '/new',
+        );
+        await tester.pump();
+        switch (text) {
+          case final String message:
+            expect(find.text(message), findsOneWidget);
+          case null:
+            expect(find.bySemanticsLabel('Loading'), findsOneWidget);
+        }
+        await tester.tap(find.byTooltip('Cancel'));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.byKey(home), findsOneWidget);
+      });
+    }
   });
 
   testWidgets('Return adds a reply line, which can be removed', (tester) async {

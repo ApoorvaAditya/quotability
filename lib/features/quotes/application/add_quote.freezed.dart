@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NewQuote {
 
- NonEmptyList<Turn> get turns; CalendarDate get saidOn; Option<QuoteSituation> get situation; Option<PlaceLabel> get place; bool get isPrivate;
+ NonEmptyList<Turn> get turns; CalendarDate get saidOn; Option<QuoteSituation> get situation; Option<PlaceLabel> get place; bool get isPrivate; List<TagName> get tags;
 /// Create a copy of NewQuote
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $NewQuoteCopyWith<NewQuote> get copyWith => _$NewQuoteCopyWithImpl<NewQuote>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as NewQuote;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NewQuote&&(identical(other.turns, _this.turns) || other.turns == _this.turns)&&(identical(other.saidOn, _this.saidOn) || other.saidOn == _this.saidOn)&&(identical(other.situation, _this.situation) || other.situation == _this.situation)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.isPrivate, _this.isPrivate) || other.isPrivate == _this.isPrivate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NewQuote&&(identical(other.turns, _this.turns) || other.turns == _this.turns)&&(identical(other.saidOn, _this.saidOn) || other.saidOn == _this.saidOn)&&(identical(other.situation, _this.situation) || other.situation == _this.situation)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.isPrivate, _this.isPrivate) || other.isPrivate == _this.isPrivate)&&const DeepCollectionEquality().equals(other.tags, _this.tags));
 }
 
 
 @override
 int get hashCode {
   final _this = this as NewQuote;
-  return Object.hash(runtimeType,_this.turns,_this.saidOn,_this.situation,_this.place,_this.isPrivate);
+  return Object.hash(runtimeType,_this.turns,_this.saidOn,_this.situation,_this.place,_this.isPrivate,const DeepCollectionEquality().hash(_this.tags));
 }
 
 @override
 String toString() {
   final _this = this as NewQuote;
-  return 'NewQuote(turns: ${_this.turns}, saidOn: ${_this.saidOn}, situation: ${_this.situation}, place: ${_this.place}, isPrivate: ${_this.isPrivate})';
+  return 'NewQuote(turns: ${_this.turns}, saidOn: ${_this.saidOn}, situation: ${_this.situation}, place: ${_this.place}, isPrivate: ${_this.isPrivate}, tags: ${_this.tags})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $NewQuoteCopyWith<$Res>  {
   factory $NewQuoteCopyWith(NewQuote value, $Res Function(NewQuote) _then) = _$NewQuoteCopyWithImpl;
 @useResult
 $Res call({
- NonEmptyList<Turn> turns, CalendarDate saidOn, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isPrivate
+ NonEmptyList<Turn> turns, CalendarDate saidOn, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isPrivate, List<TagName> tags
 });
 
 
@@ -68,14 +68,15 @@ class _$NewQuoteCopyWithImpl<$Res>
 
 /// Create a copy of NewQuote
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? turns = null,Object? saidOn = null,Object? situation = null,Object? place = null,Object? isPrivate = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? turns = null,Object? saidOn = null,Object? situation = null,Object? place = null,Object? isPrivate = null,Object? tags = null,}) {
   return _then(NewQuote(
 turns: null == turns ? _self.turns : turns // ignore: cast_nullable_to_non_nullable
 as NonEmptyList<Turn>,saidOn: null == saidOn ? _self.saidOn : saidOn // ignore: cast_nullable_to_non_nullable
 as CalendarDate,situation: null == situation ? _self.situation : situation // ignore: cast_nullable_to_non_nullable
 as Option<QuoteSituation>,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as Option<PlaceLabel>,isPrivate: null == isPrivate ? _self.isPrivate : isPrivate // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as List<TagName>,
   ));
 }
 
@@ -160,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate,  List<TagName> tags)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NewQuote() when $default != null:
-return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPrivate);case _:
+return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPrivate,_that.tags);case _:
   return orElse();
 
 }
@@ -181,10 +182,10 @@ return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPri
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate,  List<TagName> tags)  $default,) {final _that = this;
 switch (_that) {
 case _NewQuote():
-return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPrivate);case _:
+return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPrivate,_that.tags);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +202,10 @@ return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPri
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate,  List<TagName> tags)?  $default,) {final _that = this;
 switch (_that) {
 case _NewQuote() when $default != null:
-return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPrivate);case _:
+return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPrivate,_that.tags);case _:
   return null;
 
 }
@@ -215,8 +216,8 @@ return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPri
 /// @nodoc
 
 
-class _NewQuote implements NewQuote {
-  const _NewQuote({required this.turns, required this.saidOn, this.situation = const None(), this.place = const None(), this.isPrivate = false});
+class _NewQuote extends NewQuote {
+  const _NewQuote({required this.turns, required this.saidOn, this.situation = const None(), this.place = const None(), this.isPrivate = false,  List<TagName> tags = const []}): _tags = tags,super._();
   
 
 @override final  NonEmptyList<Turn> turns;
@@ -224,6 +225,13 @@ class _NewQuote implements NewQuote {
 @override@JsonKey() final  Option<QuoteSituation> situation;
 @override@JsonKey() final  Option<PlaceLabel> place;
 @override@JsonKey() final  bool isPrivate;
+ final  List<TagName> _tags;
+@override@JsonKey() List<TagName> get tags {
+  if (_tags is EqualUnmodifiableListView) return _tags;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_tags);
+}
+
 
 /// Create a copy of NewQuote
 /// with the given fields replaced by the non-null parameter values.
@@ -235,18 +243,18 @@ _$NewQuoteCopyWith<_NewQuote> get copyWith => __$NewQuoteCopyWithImpl<_NewQuote>
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NewQuote&&(identical(other.turns, turns) || other.turns == turns)&&(identical(other.saidOn, saidOn) || other.saidOn == saidOn)&&(identical(other.situation, situation) || other.situation == situation)&&(identical(other.place, place) || other.place == place)&&(identical(other.isPrivate, isPrivate) || other.isPrivate == isPrivate));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NewQuote&&(identical(other.turns, turns) || other.turns == turns)&&(identical(other.saidOn, saidOn) || other.saidOn == saidOn)&&(identical(other.situation, situation) || other.situation == situation)&&(identical(other.place, place) || other.place == place)&&(identical(other.isPrivate, isPrivate) || other.isPrivate == isPrivate)&&const DeepCollectionEquality().equals(other.tags, _tags));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,turns,saidOn,situation,place,isPrivate);
+    return Object.hash(runtimeType,turns,saidOn,situation,place,isPrivate,const DeepCollectionEquality().hash(_tags));
 }
 
 @override
 String toString() {
-    return 'NewQuote(turns: $turns, saidOn: $saidOn, situation: $situation, place: $place, isPrivate: $isPrivate)';
+    return 'NewQuote(turns: $turns, saidOn: $saidOn, situation: $situation, place: $place, isPrivate: $isPrivate, tags: $tags)';
 }
 
 
@@ -257,7 +265,7 @@ abstract mixin class _$NewQuoteCopyWith<$Res> implements $NewQuoteCopyWith<$Res>
   factory _$NewQuoteCopyWith(_NewQuote value, $Res Function(_NewQuote) _then) = __$NewQuoteCopyWithImpl;
 @override @useResult
 $Res call({
- NonEmptyList<Turn> turns, CalendarDate saidOn, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isPrivate
+ NonEmptyList<Turn> turns, CalendarDate saidOn, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isPrivate, List<TagName> tags
 });
 
 
@@ -274,14 +282,15 @@ class __$NewQuoteCopyWithImpl<$Res>
 
 /// Create a copy of NewQuote
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? turns = null,Object? saidOn = null,Object? situation = null,Object? place = null,Object? isPrivate = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? turns = null,Object? saidOn = null,Object? situation = null,Object? place = null,Object? isPrivate = null,Object? tags = null,}) {
   return _then(_NewQuote(
 turns: null == turns ? _self.turns : turns // ignore: cast_nullable_to_non_nullable
 as NonEmptyList<Turn>,saidOn: null == saidOn ? _self.saidOn : saidOn // ignore: cast_nullable_to_non_nullable
 as CalendarDate,situation: null == situation ? _self.situation : situation // ignore: cast_nullable_to_non_nullable
 as Option<QuoteSituation>,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as Option<PlaceLabel>,isPrivate: null == isPrivate ? _self.isPrivate : isPrivate // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
+as List<TagName>,
   ));
 }
 

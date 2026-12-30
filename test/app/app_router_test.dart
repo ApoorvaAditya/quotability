@@ -88,6 +88,7 @@ void main() {
     expect(const QuotesRoute().location, '/quotes');
     expect(const AddQuoteRoute().location, '/new');
     expect(const QuoteRoute(id: 'abc').location, '/quote/abc');
+    expect(const EditQuoteRoute(id: 'abc').location, '/edit/abc');
   });
 
   testWidgets('starts on the deck', (tester) async {

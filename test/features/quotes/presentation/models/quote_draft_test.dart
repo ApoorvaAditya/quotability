@@ -103,4 +103,60 @@ void main() {
     );
     expect(draft.copyWith(place: '  ').hasText, isFalse);
   });
+
+  group('tags', () {
+    test('a valid tag is added once, case aside', () {
+      final draft = QuoteDraft(saidOn: day)
+          .withTag('#Family')
+          .withTag('family')
+          .withTag(' ')
+          .withTag('work');
+      expect(draft.tags, [tagOf('Family'), tagOf('work')]);
+      expect(draft.hasText, isTrue);
+      expect(draft.withoutTag(tagOf('work')).tags, [tagOf('Family')]);
+    });
+
+    test('go into the quote to save', () {
+      final draft = QuoteDraft(
+        saidOn: day,
+        turns: const [TurnDraft(key: 0, words: 'Hi')],
+      ).withTag('family');
+      expect(draft.newQuote.map((quote) => quote.tags).getOrElse(() => []), [
+        tagOf('family'),
+      ]);
+    });
+  });
+
+  test('a saved quote becomes a draft that saves the same', () {
+    final quote = quoteOf(
+      1,
+      saidOn: '2025-03-04',
+      place: 'Park',
+      situation: 'Lunch',
+      isPrivate: true,
+      tags: ['family'],
+      turns: [
+        turnOf('One', speaker: 'Sam', verb: 'yelled', saidTo: 'Kim'),
+        turnOf('Two'),
+      ],
+    );
+    final draft = QuoteDraft.fromQuote(quote);
+    expect(draft.turns.map((t) => t.key), [0, 1]);
+    expect(
+      draft.turns.first,
+      const TurnDraft(
+        key: 0,
+        words: 'One',
+        speaker: 'Sam',
+        verb: 'yelled',
+        saidTo: 'Kim',
+      ),
+    );
+    expect(draft.turns.last, const TurnDraft(key: 1, words: 'Two'));
+    final again = draft.newQuote.getOrElse(() => fail('not valid'));
+    expect(again.applyTo(quote), quote);
+    final plain = QuoteDraft.fromQuote(quoteOf(2));
+    expect(plain.place, '');
+    expect(plain.situation, '');
+  });
 }

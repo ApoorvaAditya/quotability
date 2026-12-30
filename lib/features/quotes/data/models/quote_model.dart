@@ -8,6 +8,7 @@ import 'package:quotability/features/quotes/domain/value_objects/place_label.dar
 import 'package:quotability/features/quotes/domain/value_objects/quote_situation.dart';
 import 'package:quotability/features/quotes/domain/value_objects/quote_words.dart';
 import 'package:quotability/features/quotes/domain/value_objects/speech_verb.dart';
+import 'package:quotability/features/quotes/domain/value_objects/tag_name.dart';
 
 part 'quote_model.freezed.dart';
 part 'quote_model.g.dart';
@@ -67,6 +68,7 @@ abstract class QuoteModel with _$QuoteModel {
     String? place,
     @Default(false) bool isFavorite,
     @Default(false) bool isPrivate,
+    @Default([]) List<String> tags,
   }) = _QuoteModel;
 
   const new _();
@@ -83,9 +85,10 @@ abstract class QuoteModel with _$QuoteModel {
     place: quote.place.map((value) => value.value).toNullable(),
     isFavorite: quote.isFavorite,
     isPrivate: quote.isPrivate,
+    tags: [for (final tag in quote.tags) tag.value],
   );
 
-  /// Decodes a model from JSON.
+  /// Decodes a model from JSON. Entries saved before tags existed have none.
   factory fromJson(Map<String, dynamic> json) => _$QuoteModelFromJson(json);
 
   /// Validates the raw data. `None` when any part is invalid, including a
@@ -96,17 +99,20 @@ abstract class QuoteModel with _$QuoteModel {
         (saidOn) => _momentOf(createdAt).flatMap(
           (createdAt) => _momentOf(updatedAt).flatMap(
             (updatedAt) => _optional(situation, QuoteSituation.create).flatMap(
-              (situation) => _optional(place, PlaceLabel.create).map(
-                (place) => Quote(
-                  id: id,
-                  turns: turns,
-                  saidOn: saidOn,
-                  createdAt: createdAt,
-                  updatedAt: updatedAt,
-                  situation: situation,
-                  place: place,
-                  isFavorite: isFavorite,
-                  isPrivate: isPrivate,
+              (situation) => _optional(place, PlaceLabel.create).flatMap(
+                (place) => _tagsOf(tags).map(
+                  (tags) => Quote(
+                    id: id,
+                    turns: turns,
+                    saidOn: saidOn,
+                    createdAt: createdAt,
+                    updatedAt: updatedAt,
+                    situation: situation,
+                    place: place,
+                    isFavorite: isFavorite,
+                    isPrivate: isPrivate,
+                    tags: tags,
+                  ),
                 ),
               ),
             ),
@@ -119,6 +125,10 @@ abstract class QuoteModel with _$QuoteModel {
   static Option<NonEmptyList<Turn>> _turnsOf(List<TurnModel> models) =>
       Option.sequenceList([for (final model in models) model.toDomain()])
           .flatMap(NonEmptyList.fromList);
+
+  static Option<List<TagName>> _tagsOf(List<String> raw) => Option.sequenceList(
+    [for (final tag in raw) TagName.create(tag).toOption()],
+  );
 
   static Option<DateTime> _momentOf(String raw) =>
       Option.fromNullable(DateTime.tryParse(raw));

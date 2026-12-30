@@ -138,5 +138,11 @@
   "deckNextAction": "Siguiente cita",
   "deckShuffleAction": "Barajar",
   "deckErrorStorage": "No se pudo acceder a tus citas. Inténtalo de nuevo.",
-  "quoteGone": "Esta cita ya no está guardada."
+  "quoteGone": "Esta cita ya no está guardada.",
+  "editQuoteTitle": "Editar cita",
+  "addQuoteTagChip": "Etiqueta",
+  "addQuoteTagLabel": "Añade una etiqueta",
+  "addQuoteRemoveTagButton": "Quitar #{tag}",
+  "quoteTag": "#{tag}",
+  "quoteEditButton": "Editar cita"
 }
