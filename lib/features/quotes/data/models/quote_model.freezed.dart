@@ -295,7 +295,7 @@ as String?,
 /// @nodoc
 mixin _$QuoteModel {
 
- String get id; List<TurnModel> get turns; String get saidOn; String get createdAt; String get updatedAt; String? get situation; String? get place; bool get isFavorite; bool get isPrivate;
+ String get id; List<TurnModel> get turns; String get saidOn; String get createdAt; String get updatedAt; String? get situation; String? get place; bool get isFavorite; bool get isPrivate; List<String> get tags;
 /// Create a copy of QuoteModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -309,20 +309,20 @@ $QuoteModelCopyWith<QuoteModel> get copyWith => _$QuoteModelCopyWithImpl<QuoteMo
 @override
 bool operator ==(Object other) {
   final _this = this as QuoteModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuoteModel&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.turns, _this.turns)&&(identical(other.saidOn, _this.saidOn) || other.saidOn == _this.saidOn)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.situation, _this.situation) || other.situation == _this.situation)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.isFavorite, _this.isFavorite) || other.isFavorite == _this.isFavorite)&&(identical(other.isPrivate, _this.isPrivate) || other.isPrivate == _this.isPrivate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuoteModel&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.turns, _this.turns)&&(identical(other.saidOn, _this.saidOn) || other.saidOn == _this.saidOn)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.situation, _this.situation) || other.situation == _this.situation)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.isFavorite, _this.isFavorite) || other.isFavorite == _this.isFavorite)&&(identical(other.isPrivate, _this.isPrivate) || other.isPrivate == _this.isPrivate)&&const DeepCollectionEquality().equals(other.tags, _this.tags));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as QuoteModel;
-  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.turns),_this.saidOn,_this.createdAt,_this.updatedAt,_this.situation,_this.place,_this.isFavorite,_this.isPrivate);
+  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.turns),_this.saidOn,_this.createdAt,_this.updatedAt,_this.situation,_this.place,_this.isFavorite,_this.isPrivate,const DeepCollectionEquality().hash(_this.tags));
 }
 
 @override
 String toString() {
   final _this = this as QuoteModel;
-  return 'QuoteModel(id: ${_this.id}, turns: ${_this.turns}, saidOn: ${_this.saidOn}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, situation: ${_this.situation}, place: ${_this.place}, isFavorite: ${_this.isFavorite}, isPrivate: ${_this.isPrivate})';
+  return 'QuoteModel(id: ${_this.id}, turns: ${_this.turns}, saidOn: ${_this.saidOn}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, situation: ${_this.situation}, place: ${_this.place}, isFavorite: ${_this.isFavorite}, isPrivate: ${_this.isPrivate}, tags: ${_this.tags})';
 }
 
 
@@ -333,7 +333,7 @@ abstract mixin class $QuoteModelCopyWith<$Res>  {
   factory $QuoteModelCopyWith(QuoteModel value, $Res Function(QuoteModel) _then) = _$QuoteModelCopyWithImpl;
 @useResult
 $Res call({
- String id, List<TurnModel> turns, String saidOn, String createdAt, String updatedAt, String? situation, String? place, bool isFavorite, bool isPrivate
+ String id, List<TurnModel> turns, String saidOn, String createdAt, String updatedAt, String? situation, String? place, bool isFavorite, bool isPrivate, List<String> tags
 });
 
 
@@ -350,7 +350,7 @@ class _$QuoteModelCopyWithImpl<$Res>
 
 /// Create a copy of QuoteModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? turns = null,Object? saidOn = null,Object? createdAt = null,Object? updatedAt = null,Object? situation = freezed,Object? place = freezed,Object? isFavorite = null,Object? isPrivate = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? turns = null,Object? saidOn = null,Object? createdAt = null,Object? updatedAt = null,Object? situation = freezed,Object? place = freezed,Object? isFavorite = null,Object? isPrivate = null,Object? tags = null,}) {
   return _then(QuoteModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,turns: null == turns ? _self.turns : turns // ignore: cast_nullable_to_non_nullable
@@ -361,7 +361,8 @@ as String,situation: freezed == situation ? _self.situation : situation // ignor
 as String?,place: freezed == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as String?,isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
 as bool,isPrivate: null == isPrivate ? _self.isPrivate : isPrivate // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -446,10 +447,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  List<TurnModel> turns,  String saidOn,  String createdAt,  String updatedAt,  String? situation,  String? place,  bool isFavorite,  bool isPrivate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  List<TurnModel> turns,  String saidOn,  String createdAt,  String updatedAt,  String? situation,  String? place,  bool isFavorite,  bool isPrivate,  List<String> tags)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _QuoteModel() when $default != null:
-return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedAt,_that.situation,_that.place,_that.isFavorite,_that.isPrivate);case _:
+return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedAt,_that.situation,_that.place,_that.isFavorite,_that.isPrivate,_that.tags);case _:
   return orElse();
 
 }
@@ -467,10 +468,10 @@ return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedA
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  List<TurnModel> turns,  String saidOn,  String createdAt,  String updatedAt,  String? situation,  String? place,  bool isFavorite,  bool isPrivate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  List<TurnModel> turns,  String saidOn,  String createdAt,  String updatedAt,  String? situation,  String? place,  bool isFavorite,  bool isPrivate,  List<String> tags)  $default,) {final _that = this;
 switch (_that) {
 case _QuoteModel():
-return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedAt,_that.situation,_that.place,_that.isFavorite,_that.isPrivate);case _:
+return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedAt,_that.situation,_that.place,_that.isFavorite,_that.isPrivate,_that.tags);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -487,10 +488,10 @@ return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedA
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  List<TurnModel> turns,  String saidOn,  String createdAt,  String updatedAt,  String? situation,  String? place,  bool isFavorite,  bool isPrivate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  List<TurnModel> turns,  String saidOn,  String createdAt,  String updatedAt,  String? situation,  String? place,  bool isFavorite,  bool isPrivate,  List<String> tags)?  $default,) {final _that = this;
 switch (_that) {
 case _QuoteModel() when $default != null:
-return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedAt,_that.situation,_that.place,_that.isFavorite,_that.isPrivate);case _:
+return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedAt,_that.situation,_that.place,_that.isFavorite,_that.isPrivate,_that.tags);case _:
   return null;
 
 }
@@ -502,7 +503,7 @@ return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedA
 @JsonSerializable()
 
 class _QuoteModel extends QuoteModel {
-  const _QuoteModel({required this.id, required  List<TurnModel> turns, required this.saidOn, required this.createdAt, required this.updatedAt, this.situation, this.place, this.isFavorite = false, this.isPrivate = false}): _turns = turns,super._();
+  const _QuoteModel({required this.id, required  List<TurnModel> turns, required this.saidOn, required this.createdAt, required this.updatedAt, this.situation, this.place, this.isFavorite = false, this.isPrivate = false,  List<String> tags = const []}): _turns = turns,_tags = tags,super._();
   factory _QuoteModel.fromJson(Map<String, dynamic> json) => _$QuoteModelFromJson(json);
 
 @override final  String id;
@@ -520,6 +521,13 @@ class _QuoteModel extends QuoteModel {
 @override final  String? place;
 @override@JsonKey() final  bool isFavorite;
 @override@JsonKey() final  bool isPrivate;
+ final  List<String> _tags;
+@override@JsonKey() List<String> get tags {
+  if (_tags is EqualUnmodifiableListView) return _tags;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_tags);
+}
+
 
 /// Create a copy of QuoteModel
 /// with the given fields replaced by the non-null parameter values.
@@ -534,18 +542,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuoteModel&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.turns, _turns)&&(identical(other.saidOn, saidOn) || other.saidOn == saidOn)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.situation, situation) || other.situation == situation)&&(identical(other.place, place) || other.place == place)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&(identical(other.isPrivate, isPrivate) || other.isPrivate == isPrivate));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuoteModel&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.turns, _turns)&&(identical(other.saidOn, saidOn) || other.saidOn == saidOn)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.situation, situation) || other.situation == situation)&&(identical(other.place, place) || other.place == place)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&(identical(other.isPrivate, isPrivate) || other.isPrivate == isPrivate)&&const DeepCollectionEquality().equals(other.tags, _tags));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_turns),saidOn,createdAt,updatedAt,situation,place,isFavorite,isPrivate);
+    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_turns),saidOn,createdAt,updatedAt,situation,place,isFavorite,isPrivate,const DeepCollectionEquality().hash(_tags));
 }
 
 @override
 String toString() {
-    return 'QuoteModel(id: $id, turns: $turns, saidOn: $saidOn, createdAt: $createdAt, updatedAt: $updatedAt, situation: $situation, place: $place, isFavorite: $isFavorite, isPrivate: $isPrivate)';
+    return 'QuoteModel(id: $id, turns: $turns, saidOn: $saidOn, createdAt: $createdAt, updatedAt: $updatedAt, situation: $situation, place: $place, isFavorite: $isFavorite, isPrivate: $isPrivate, tags: $tags)';
 }
 
 
@@ -556,7 +564,7 @@ abstract mixin class _$QuoteModelCopyWith<$Res> implements $QuoteModelCopyWith<$
   factory _$QuoteModelCopyWith(_QuoteModel value, $Res Function(_QuoteModel) _then) = __$QuoteModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, List<TurnModel> turns, String saidOn, String createdAt, String updatedAt, String? situation, String? place, bool isFavorite, bool isPrivate
+ String id, List<TurnModel> turns, String saidOn, String createdAt, String updatedAt, String? situation, String? place, bool isFavorite, bool isPrivate, List<String> tags
 });
 
 
@@ -573,7 +581,7 @@ class __$QuoteModelCopyWithImpl<$Res>
 
 /// Create a copy of QuoteModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? turns = null,Object? saidOn = null,Object? createdAt = null,Object? updatedAt = null,Object? situation = freezed,Object? place = freezed,Object? isFavorite = null,Object? isPrivate = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? turns = null,Object? saidOn = null,Object? createdAt = null,Object? updatedAt = null,Object? situation = freezed,Object? place = freezed,Object? isFavorite = null,Object? isPrivate = null,Object? tags = null,}) {
   return _then(_QuoteModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,turns: null == turns ? _self._turns : turns // ignore: cast_nullable_to_non_nullable
@@ -584,7 +592,8 @@ as String,situation: freezed == situation ? _self.situation : situation // ignor
 as String?,place: freezed == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as String?,isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
 as bool,isPrivate: null == isPrivate ? _self.isPrivate : isPrivate // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

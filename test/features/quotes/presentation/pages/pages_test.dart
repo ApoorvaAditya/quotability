@@ -88,4 +88,25 @@ void main() {
     );
     verify(() => page.add(const QuotePageEvent.started())).called(1);
   });
+
+  testWidgets('/edit/:id loads that quote into the form', (tester) async {
+    final router = GoRouter(
+      initialLocation: EditQuoteRoute(id: idOf(1).value).location,
+      routes: [$editQuoteRoute],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      MaterialApp.router(
+        theme: AppTheme.light(),
+        locale: const Locale('en'),
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router,
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(AddQuoteView), findsOneWidget);
+    verify(() => add.add(AddQuoteEvent.started(editing: Some(idOf(1).value))))
+        .called(1);
+  });
 }

@@ -50,6 +50,8 @@ import 'package:quotability/features/quotes/application/add_quote.dart'
     as _i285;
 import 'package:quotability/features/quotes/application/delete_quote.dart'
     as _i1070;
+import 'package:quotability/features/quotes/application/get_known_tags.dart'
+    as _i1045;
 import 'package:quotability/features/quotes/application/get_quotes.dart'
     as _i199;
 import 'package:quotability/features/quotes/application/get_recent_speakers.dart'
@@ -319,6 +321,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1070.DeleteQuote>(
       () => _i1070.DeleteQuote(gh<_i830.IQuotesRepository>()),
     );
+    gh.factory<_i1045.GetKnownTags>(
+      () => _i1045.GetKnownTags(gh<_i830.IQuotesRepository>()),
+    );
     gh.factory<_i199.GetQuotes>(
       () => _i199.GetQuotes(gh<_i830.IQuotesRepository>()),
     );
@@ -399,13 +404,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i865.GetPeople>(),
       ),
     );
-    gh.factory<_i827.AddQuoteBloc>(
-      () => _i827.AddQuoteBloc(
-        gh<_i285.AddQuote>(),
-        gh<_i280.GetRecentSpeakers>(),
-        gh<_i865.GetPeople>(),
-      ),
-    );
     gh.factory<_i1057.QuotePageBloc>(
       () => _i1057.QuotePageBloc(
         gh<_i199.GetQuotes>(),
@@ -419,6 +417,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i199.GetQuotes>(),
         gh<_i485.UpdateQuote>(),
         gh<_i1070.DeleteQuote>(),
+        gh<_i865.GetPeople>(),
+      ),
+    );
+    gh.factory<_i827.AddQuoteBloc>(
+      () => _i827.AddQuoteBloc(
+        gh<_i285.AddQuote>(),
+        gh<_i485.UpdateQuote>(),
+        gh<_i199.GetQuotes>(),
+        gh<_i280.GetRecentSpeakers>(),
+        gh<_i1045.GetKnownTags>(),
         gh<_i865.GetPeople>(),
       ),
     );

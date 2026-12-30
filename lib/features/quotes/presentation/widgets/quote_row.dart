@@ -68,6 +68,9 @@ class QuoteRow extends HookWidget {
       l10n.quoteSaidOn(quote.saidOn.local),
       if (quote.place case Some(:final value)) value.value,
       if (quote.situation case Some(:final value)) value.value,
+      // Tags only once shown: they can say what a private quote is about.
+      if (!hidden)
+        for (final tag in quote.tags) l10n.quoteTag(tag.value),
     ];
     return Padding(
       padding: EdgeInsets.symmetric(vertical: spacing.sm),

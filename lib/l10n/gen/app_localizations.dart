@@ -928,6 +928,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This quote isn\'t saved any more.'**
   String get quoteGone;
+
+  /// Title of the capture screen when it edits a saved quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit quote'**
+  String get editQuoteTitle;
+
+  /// Chip that opens the field to add a tag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get addQuoteTagChip;
+
+  /// Field to type a tag; Return adds it.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get addQuoteTagLabel;
+
+  /// Removes a tag from the quote being written.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove #{tag}'**
+  String addQuoteRemoveTagButton(String tag);
+
+  /// A tag, as shown on a quote.
+  ///
+  /// In en, this message translates to:
+  /// **'#{tag}'**
+  String quoteTag(String tag);
+
+  /// Opens a saved quote in the capture form to change it.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit quote'**
+  String get quoteEditButton;
 }
 
 class _AppLocalizationsDelegate

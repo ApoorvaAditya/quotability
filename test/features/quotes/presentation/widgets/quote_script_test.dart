@@ -93,6 +93,17 @@ void main() {
     expect(find.byType(InkWell), findsNothing);
   });
 
+  testWidgets('shows its tags', (tester) async {
+    await pump(tester, quoteOf(1, tags: ['family', 'trips']));
+    expect(find.widgetWithText(Chip, '#family'), findsOneWidget);
+    expect(find.widgetWithText(Chip, '#trips'), findsOneWidget);
+  });
+
+  testWidgets('a private quote keeps its tags hidden too', (tester) async {
+    await pump(tester, quoteOf(1, isPrivate: true, tags: ['secret']));
+    expect(find.text('#secret'), findsNothing);
+  });
+
   testWidgets('a private quote is bars until shown', (tester) async {
     await pump(
       tester,

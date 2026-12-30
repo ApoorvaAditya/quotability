@@ -22,6 +22,7 @@ void main() {
     situation: 'Thanksgiving dinner',
     isFavorite: true,
     isPrivate: true,
+    tags: ['family', 'holidays'],
   );
 
   test('a quote survives the trip to JSON and back', () {
@@ -66,10 +67,12 @@ void main() {
       'place': "Mom's kitchen",
       'isFavorite': true,
       'isPrivate': true,
+      'tags': ['family', 'holidays'],
     });
   });
 
-  test('favourite and private default to false when missing', () {
+  test('favourite and private default to false, and tags to none, when '
+      'missing (as in quotes saved before tags)', () {
     final model = QuoteModel.fromJson({
       'id': idOf(3).value,
       'turns': [
@@ -81,6 +84,7 @@ void main() {
     });
     expect(model.isFavorite, isFalse);
     expect(model.isPrivate, isFalse);
+    expect(model.tags, isEmpty);
     expect(model.toDomain().isSome(), isTrue);
   });
 
@@ -105,6 +109,7 @@ void main() {
       'updated': valid.copyWith(updatedAt: ''),
       'situation': valid.copyWith(situation: ''),
       'place': valid.copyWith(place: '  '),
+      'tag': valid.copyWith(tags: ['family', '#']),
     };
     for (final MapEntry(:key, :value) in cases.entries) {
       test(key, () => expect(value.toDomain(), const None()));

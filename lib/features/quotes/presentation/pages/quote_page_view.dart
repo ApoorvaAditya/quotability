@@ -14,6 +14,7 @@ import 'package:quotability/features/people/presentation/routes/people_route.dar
 import 'package:quotability/features/quotes/domain/entities/quote.dart';
 import 'package:quotability/features/quotes/presentation/bloc/quote_page_bloc.dart';
 import 'package:quotability/features/quotes/presentation/l10n/quotes_failure_message.dart';
+import 'package:quotability/features/quotes/presentation/routes/quotes_route.dart';
 import 'package:quotability/features/quotes/presentation/widgets/favorite_stamp.dart';
 import 'package:quotability/features/quotes/presentation/widgets/quote_script.dart';
 import 'package:quotability/l10n/l10n.dart';
@@ -119,6 +120,15 @@ class _Pages extends HookWidget {
               emphasis: ButtonEmphasis.subtle,
               onPressed: () => bloc.add(QuotePageEvent.favoriteToggled(quote)),
             ),
+          ),
+          AdaptiveIconButton(
+            icon: AppIcons.edit,
+            label: l10n.quoteEditButton,
+            emphasis: ButtonEmphasis.subtle,
+            onPressed: () async {
+              await EditQuoteRoute(id: quote.id.value).push<void>(context);
+              bloc.add(const QuotePageEvent.started());
+            },
           ),
           AdaptiveIconButton(
             icon: AppIcons.delete,

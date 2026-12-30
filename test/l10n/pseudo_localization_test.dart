@@ -187,25 +187,44 @@ void main() {
           });
         }
 
-        testWidgets('AddQuoteView', (tester) async {
-          final bloc = _MockAddQuoteBloc();
-          whenListen(
-            bloc,
-            const Stream<AddQuoteState>.empty(),
-            initialState: const AddQuoteState(),
-          );
-          await _pump(
-            tester,
-            BlocProvider<AddQuoteBloc>.value(
-              value: bloc,
-              child: AddQuoteView(today: dayOf('2026-12-29')),
+        for (final (name, state) in [
+          ('new', const AddQuoteState()),
+          (
+            'editing',
+            AddQuoteState(
+              target: AddQuoteTarget.editing(
+                quoteOf(
+                  1,
+                  place: 'Kitchen',
+                  situation: 'At dinner',
+                  tags: ['family', 'trips'],
+                  turns: [turnOf('Words', speaker: 'Priya', saidTo: 'Kim')],
+                ),
+              ),
+              knownTags: [tagOf('family'), tagOf('work')],
             ),
-            scale: 2,
-            direction: direction,
-          );
-          expect(tester.takeException(), isNull, reason: 'no overflow');
-          expect(_unlocalized(tester), isEmpty);
-        });
+          ),
+        ]) {
+          testWidgets('AddQuoteView ($name)', (tester) async {
+            final bloc = _MockAddQuoteBloc();
+            whenListen(
+              bloc,
+              const Stream<AddQuoteState>.empty(),
+              initialState: state,
+            );
+            await _pump(
+              tester,
+              BlocProvider<AddQuoteBloc>.value(
+                value: bloc,
+                child: AddQuoteView(today: dayOf('2026-12-29')),
+              ),
+              scale: 2,
+              direction: direction,
+            );
+            expect(tester.takeException(), isNull, reason: 'no overflow');
+            expect(_unlocalized(tester), isEmpty);
+          });
+        }
 
         final priya = personOf(1, 'Priya', aliases: ['Pri']);
         final peopleState = PeopleState.ready(
@@ -292,6 +311,7 @@ void main() {
             1,
             place: 'Kitchen',
             situation: 'At dinner',
+            tags: ['family'],
             turns: [
               turnOf('Words', speaker: 'Priya', verb: 'yelled'),
               turnOf('Reply', speaker: 'Kim', saidTo: 'Priya'),

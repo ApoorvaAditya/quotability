@@ -55,6 +55,13 @@ void main() {
     expect(counts, (1, 1));
   });
 
+  testWidgets('tags go with when and where, once shown', (tester) async {
+    await pump(tester, quoteOf(1, place: 'Kitchen', tags: ['family']));
+    expect(find.text('Dec 1, 2026 · Kitchen · #family'), findsOneWidget);
+    await pump(tester, quoteOf(2, isPrivate: true, tags: ['secret']));
+    expect(find.text('Dec 1, 2026'), findsOneWidget);
+  });
+
   testWidgets('a favourite offers to be removed from favourites', (
     tester,
   ) async {

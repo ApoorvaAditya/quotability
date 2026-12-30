@@ -17,7 +17,8 @@ import 'package:quotability/theme/app_tokens.dart';
 import 'package:quotability/theme/theme_context.dart';
 
 /// One quote in full, read like a script: when, the date and where on top,
-/// then each line under who said it, the speakers taking turns sides.
+/// then each line under who said it, the speakers taking turns sides, and
+/// its tags.
 ///
 /// A private quote shows as bars until it is shown (for now with a tap; it
 /// will ask for Face ID once that is built).
@@ -67,7 +68,7 @@ class QuoteScript extends HookWidget {
         SizedBox(height: spacing.md),
         if (hidden)
           _Hidden(quote: quote, onShow: () => revealed.value = true)
-        else
+        else ...[
           for (final (index, turn) in quote.turns.items.indexed)
             _Line(
               turn: turn,
@@ -81,6 +82,16 @@ class QuoteScript extends HookWidget {
                     ),
               onSpeakerPressed: onSpeakerPressed,
             ),
+          if (quote.tags.isNotEmpty)
+            Wrap(
+              spacing: spacing.sm,
+              runSpacing: spacing.xs,
+              children: [
+                for (final tag in quote.tags)
+                  Chip(label: Text(l10n.quoteTag(tag.value))),
+              ],
+            ),
+        ],
       ],
     );
   }

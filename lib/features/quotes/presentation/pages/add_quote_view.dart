@@ -15,6 +15,7 @@ import 'package:quotability/features/quotes/domain/value_objects/place_label.dar
 import 'package:quotability/features/quotes/domain/value_objects/quote_situation.dart';
 import 'package:quotability/features/quotes/domain/value_objects/quote_words.dart';
 import 'package:quotability/features/quotes/domain/value_objects/speech_verb.dart';
+import 'package:quotability/features/quotes/domain/value_objects/tag_name.dart';
 import 'package:quotability/features/quotes/presentation/bloc/add_quote_bloc.dart';
 import 'package:quotability/features/quotes/presentation/l10n/quotes_failure_message.dart';
 import 'package:quotability/features/quotes/presentation/models/quote_draft.dart';
@@ -24,10 +25,11 @@ import 'package:quotability/theme/app_tokens.dart';
 import 'package:quotability/theme/theme_context.dart';
 
 /// Quick capture: the words first, at full size, and everything else one tap
-/// away as chips. Return starts a reply; swiping up (or Save) saves.
+/// away as chips. Return starts a reply; swiping up (or Save) saves. The same
+/// form edits a saved quote.
 ///
 /// Expects an [AddQuoteBloc] above it; closes once the quote is saved.
-class AddQuoteView extends HookWidget {
+class AddQuoteView extends StatelessWidget {
   /// Creates the view. [today] is the day a new quote was said on unless it
   /// is changed.
   const new({required this.today, super.key});
@@ -44,8 +46,82 @@ class AddQuoteView extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final target = context.select<AddQuoteBloc, AddQuoteTarget>(
+      (bloc) => bloc.state.target,
+    );
+    return switch (target) {
+      AddQuoteNew() => _Form(
+        key: const ValueKey('new'),
+        today: today,
+        initial: QuoteDraft(saidOn: today),
+        isEditing: false,
+      ),
+      AddQuoteEditingQuote(:final quote) => _Form(
+        key: ValueKey(quote.id),
+        today: today,
+        initial: QuoteDraft.fromQuote(quote),
+        isEditing: true,
+      ),
+      AddQuoteLoading() => _Waiting(
+        child: CircularProgressIndicator.adaptive(
+          semanticsLabel: l10n.loadingSemanticLabel,
+        ),
+      ),
+      AddQuoteMissing() => _Waiting(
+        child: Text(l10n.quoteGone, textAlign: TextAlign.center),
+      ),
+      AddQuoteUnavailable(:final failure) => _Waiting(
+        child: Text(failure.message(l10n), textAlign: TextAlign.center),
+      ),
+    };
+  }
+}
+
+/// The screen while there is no form to show: a way out, and [child].
+class _Waiting extends StatelessWidget {
+  const new({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      automaticallyImplyLeading: false,
+      leading: AdaptiveIconButton(
+        icon: AppIcons.close,
+        label: context.l10n.addQuoteCancelButton,
+        emphasis: ButtonEmphasis.subtle,
+        onPressed: () => context.pop(),
+      ),
+    ),
+    body: Center(
+      child: Padding(
+        padding: EdgeInsets.all(context.spacing.lg),
+        child: Semantics(liveRegion: true, child: child),
+      ),
+    ),
+  );
+}
+
+/// The form, starting from [initial]: empty for a new quote, or the saved
+/// quote being edited ([isEditing]).
+class _Form extends HookWidget {
+  const new({
+    required this.today,
+    required this.initial,
+    required this.isEditing,
+    super.key,
+  });
+
+  final CalendarDate today;
+  final QuoteDraft initial;
+  final bool isEditing;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final spacing = context.spacing;
-    final draft = useState(QuoteDraft(saidOn: today));
+    final draft = useState(initial);
     final state = context.watch<AddQuoteBloc>().state;
     final saving = state.status is AddQuoteSaving;
     final newQuote = draft.value.newQuote;
@@ -63,8 +139,11 @@ class AddQuoteView extends HookWidget {
 
     Future<void> close() async {
       final router = GoRouter.of(context);
+      // A new quote asks only once something is typed; an edit, once
+      // anything changed.
+      final changed = isEditing ? draft.value != initial : draft.value.hasText;
       final discard =
-          !draft.value.hasText ||
+          !changed ||
           await confirmDestructiveAction(
             context,
             title: l10n.addQuoteDiscardTitle,
@@ -80,7 +159,7 @@ class AddQuoteView extends HookWidget {
         context,
         title: l10n.addQuoteSaidOnPickerTitle,
         initial: draft.value.saidOn,
-        first: earliest,
+        first: AddQuoteView.earliest,
         last: today,
       );
       if (picked != null && context.mounted) {
@@ -103,6 +182,7 @@ class AddQuoteView extends HookWidget {
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
+          title: isEditing ? Text(l10n.editQuoteTitle) : null,
           leading: AdaptiveIconButton(
             icon: AppIcons.close,
             label: l10n.addQuoteCancelButton,
@@ -171,6 +251,7 @@ class AddQuoteView extends HookWidget {
                       _OptionalChipField(
                         chipLabel: l10n.addQuoteWhereChip,
                         fieldLabel: l10n.addQuotePlaceLabel,
+                        initial: initial.place,
                         maxLength: PlaceLabel.maxLength,
                         onChanged: (text) =>
                             draft.value = draft.value.copyWith(place: text),
@@ -179,9 +260,18 @@ class AddQuoteView extends HookWidget {
                         chipLabel: l10n.addQuoteWhenChip,
                         fieldLabel: l10n.addQuoteSituationLabel,
                         hint: l10n.addQuoteSituationHint,
+                        initial: initial.situation,
                         maxLength: QuoteSituation.maxLength,
                         onChanged: (text) =>
                             draft.value = draft.value.copyWith(situation: text),
+                      ),
+                      _TagsField(
+                        tags: draft.value.tags,
+                        known: state.knownTags,
+                        onAdded: (text) =>
+                            draft.value = draft.value.withTag(text),
+                        onRemoved: (tag) =>
+                            draft.value = draft.value.withoutTag(tag),
                       ),
                     ],
                   ),
@@ -190,7 +280,8 @@ class AddQuoteView extends HookWidget {
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onVerticalDragEnd: (details) {
-                    if ((details.primaryVelocity ?? 0) < -saveSwipeVelocity) {
+                    if ((details.primaryVelocity ?? 0) <
+                        -AddQuoteView.saveSwipeVelocity) {
                       save?.call();
                     }
                   },
@@ -414,7 +505,7 @@ class _SpeakerChip extends StatelessWidget {
       Some(:final value) => CircleAvatar(backgroundColor: value.color),
       None() => null,
     },
-    label: Text(name.value),
+    label: Text(context.l10n.personName(name.value)),
     selected: selected,
     showCheckmark: false,
     onSelected: onSelected,
@@ -467,7 +558,7 @@ class _NameField extends HookWidget {
               children: [
                 for (final name in suggestions)
                   ActionChip(
-                    label: Text(name.value),
+                    label: Text(context.l10n.personName(name.value)),
                     onPressed: () {
                       onChanged(name.value);
                       onDone();
@@ -527,6 +618,108 @@ class _OptionalChipField extends HookWidget {
                 onPressed: () => open.value = true,
               ),
             ),
+    );
+  }
+}
+
+/// The quote's tags, each removable, and a chip that opens a field to add
+/// one. While typing, tags already in use that match are offered; with
+/// nothing typed, the most used ones are.
+class _TagsField extends HookWidget {
+  const new({
+    required this.tags,
+    required this.known,
+    required this.onAdded,
+    required this.onRemoved,
+  });
+
+  final List<TagName> tags;
+  final List<TagName> known;
+  final ValueChanged<String> onAdded;
+  final ValueChanged<TagName> onRemoved;
+
+  /// How many tags in use are offered at most.
+  static const int maxOffered = 8;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final spacing = context.spacing;
+    final open = useState(false);
+    final controller = useTextEditingController();
+    final text = useState('');
+    final query = SearchText.of(text.value);
+    final offered = [
+      for (final tag in known)
+        if (!tags.any(tag.isSameAs) && query.finds(SearchText.of(tag.value)))
+          tag,
+    ].take(maxOffered).toList();
+
+    void add(String value) {
+      onAdded(value);
+      controller.clear();
+      text.value = '';
+    }
+
+    return Padding(
+      padding: EdgeInsets.only(top: spacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: spacing.sm,
+            runSpacing: spacing.xs,
+            children: [
+              for (final tag in tags)
+                InputChip(
+                  label: Text(l10n.quoteTag(tag.value)),
+                  deleteButtonTooltipMessage: l10n.addQuoteRemoveTagButton(
+                    tag.value,
+                  ),
+                  onDeleted: () => onRemoved(tag),
+                ),
+              if (!open.value)
+                ActionChip(
+                  avatar: Icon(AppIcons.add.of(context)),
+                  label: Text(l10n.addQuoteTagChip),
+                  onPressed: () => open.value = true,
+                ),
+            ],
+          ),
+          if (open.value) ...[
+            SizedBox(height: spacing.xs),
+            TextField(
+              controller: controller,
+              autofocus: true,
+              maxLength: TagName.maxLength,
+              textInputAction: TextInputAction.done,
+              decoration: InputDecoration(
+                labelText: l10n.addQuoteTagLabel,
+                counterText: '',
+              ),
+              onChanged: (value) => text.value = value,
+              onSubmitted: (value) {
+                if (value.trim().isEmpty) {
+                  open.value = false;
+                } else {
+                  add(value);
+                }
+              },
+            ),
+            if (offered.isNotEmpty)
+              Wrap(
+                spacing: spacing.sm,
+                children: [
+                  for (final tag in offered)
+                    ActionChip(
+                      label: Text(l10n.quoteTag(tag.value)),
+                      onPressed: () => add(tag.value),
+                    ),
+                ],
+              ),
+          ],
+        ],
+      ),
     );
   }
 }
