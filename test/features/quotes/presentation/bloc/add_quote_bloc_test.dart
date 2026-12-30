@@ -3,7 +3,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:quotability/features/people/application/people_use_cases.dart';
+import 'package:quotability/features/people/application/get_people.dart';
 import 'package:quotability/features/people/domain/entities/people_directory.dart';
 import 'package:quotability/features/people/domain/failures/people_failure.dart';
 import 'package:quotability/features/quotes/application/add_quote.dart';

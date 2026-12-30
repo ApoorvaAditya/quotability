@@ -3,7 +3,7 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:quotability/features/people/application/people_use_cases.dart';
+import 'package:quotability/features/people/application/get_people.dart';
 import 'package:quotability/features/people/domain/entities/people_directory.dart';
 import 'package:quotability/features/quotes/application/add_quote.dart';
 import 'package:quotability/features/quotes/application/get_recent_speakers.dart';
