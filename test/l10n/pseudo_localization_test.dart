@@ -4,9 +4,13 @@ import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart' show Some;
 import 'package:material_ui/material_ui.dart';
 import 'package:quotability/app/not_found_page.dart';
 import 'package:quotability/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:quotability/features/people/presentation/bloc/people_bloc.dart';
+import 'package:quotability/features/people/presentation/pages/people_view.dart';
+import 'package:quotability/features/people/presentation/pages/person_view.dart';
 import 'package:quotability/features/quotes/domain/failures/quotes_failure.dart';
 import 'package:quotability/features/quotes/presentation/bloc/add_quote_bloc.dart';
 import 'package:quotability/features/quotes/presentation/bloc/quotes_bloc.dart';
@@ -22,6 +26,9 @@ import 'package:quotability/theme/app_theme.dart';
 import '../../tool/pseudo_localizations.dart';
 import '../helpers/fixtures.dart';
 import '../helpers/pseudo.dart';
+
+class _MockPeopleBloc extends MockBloc<PeopleEvent, PeopleState>
+    implements PeopleBloc;
 
 class _MockQuotesBloc extends MockBloc<QuotesEvent, QuotesState>
     implements QuotesBloc;
@@ -188,6 +195,37 @@ void main() {
           expect(tester.takeException(), isNull, reason: 'no overflow');
           expect(_unlocalized(tester), isEmpty);
         });
+
+        final priya = personOf(1, 'Priya', aliases: ['Pri']);
+        final peopleState = PeopleState.ready(
+          people: [priya, personOf(2, 'Pirya')],
+          quotes: [
+            quoteOf(1, turns: [turnOf('Words', speaker: 'Priya')]),
+            quoteOf(2, turns: [turnOf('More', speaker: 'Dad')]),
+          ],
+        );
+
+        for (final (name, view) in [
+          ('PeopleView', const PeopleView()),
+          ('PersonView', PersonView(id: Some(priya.id))),
+        ]) {
+          testWidgets(name, (tester) async {
+            final bloc = _MockPeopleBloc();
+            whenListen(
+              bloc,
+              const Stream<PeopleState>.empty(),
+              initialState: peopleState,
+            );
+            await _pump(
+              tester,
+              BlocProvider<PeopleBloc>.value(value: bloc, child: view),
+              scale: 2,
+              direction: direction,
+            );
+            expect(tester.takeException(), isNull, reason: 'no overflow');
+            expect(_unlocalized(tester), isEmpty);
+          });
+        }
 
         testWidgets('SettingsPage', (tester) async {
           final settings = _MockSettingsBloc();

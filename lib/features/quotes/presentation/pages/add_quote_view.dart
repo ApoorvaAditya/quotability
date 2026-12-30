@@ -2,13 +2,14 @@ import 'package:app_core/app_core.dart';
 import 'package:app_responsive/app_responsive.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:fpdart/fpdart.dart' show Some;
+import 'package:fpdart/fpdart.dart' show None, Option, Some;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quotability/design_system/adaptive_buttons.dart';
 import 'package:quotability/design_system/adaptive_confirmation.dart';
 import 'package:quotability/design_system/adaptive_date_picker.dart';
 import 'package:quotability/design_system/app_icon.dart';
+import 'package:quotability/features/people/domain/entities/people_directory.dart';
 import 'package:quotability/features/quotes/domain/value_objects/person_name.dart';
 import 'package:quotability/features/quotes/domain/value_objects/place_label.dart';
 import 'package:quotability/features/quotes/domain/value_objects/quote_situation.dart';
@@ -134,6 +135,7 @@ class AddQuoteView extends HookWidget {
                           autofocus: index == draft.value.turns.length - 1,
                           canRemove: draft.value.canRemoveTurn,
                           recentSpeakers: state.recentSpeakers,
+                          people: state.people,
                           onChanged: (change) => draft.value = draft.value
                               .updateTurn(turn.key, change),
                           onReply: () =>
@@ -220,6 +222,7 @@ class _LineEditor extends HookWidget {
     required this.autofocus,
     required this.canRemove,
     required this.recentSpeakers,
+    required this.people,
     required this.onChanged,
     required this.onReply,
     required this.onRemove,
@@ -231,7 +234,11 @@ class _LineEditor extends HookWidget {
   final bool autofocus;
   final bool canRemove;
   final List<PersonName> recentSpeakers;
+  final PeopleDirectory people;
   final ValueChanged<TurnDraft Function(TurnDraft)> onChanged;
+
+  /// How many names are offered as chips at most.
+  static const int maxOffered = 10;
   final VoidCallback onReply;
   final VoidCallback onRemove;
 
@@ -251,11 +258,18 @@ class _LineEditor extends HookWidget {
       (l10n.addQuoteVerbAsked, l10n.addQuoteVerbAsked),
     ];
     final typedName = PersonName.create(turn.speaker).toOption();
+    // Who spoke lately first, then the other saved people.
+    final seen = <String>{};
+    final offered = [
+      for (final name in [
+        ...recentSpeakers,
+        for (final person in people.people) person.name,
+      ])
+        if (seen.add(SearchText.of(name.value).folded)) name,
+    ].take(maxOffered).toList();
     final typedNameIsNew =
         speakerKey.isNotEmpty &&
-        !recentSpeakers.any(
-          (name) => SearchText.of(name.value).folded == speakerKey,
-        );
+        !offered.any((name) => SearchText.of(name.value).folded == speakerKey);
     return Padding(
       padding: EdgeInsets.only(bottom: spacing.lg),
       child: Column(
@@ -310,9 +324,10 @@ class _LineEditor extends HookWidget {
             spacing: spacing.sm,
             runSpacing: spacing.xs,
             children: [
-              for (final name in recentSpeakers)
+              for (final name in offered)
                 _SpeakerChip(
                   name: name,
+                  hue: hueOf(Some(name), people),
                   selected: SearchText.of(name.value).folded == speakerKey,
                   onSelected: (selected) => onChanged(
                     (line) =>
@@ -323,6 +338,7 @@ class _LineEditor extends HookWidget {
                   when typedNameIsNew && !typingName.value)
                 _SpeakerChip(
                   name: value,
+                  hue: hueOf(Some(value), people),
                   selected: true,
                   onSelected: (_) =>
                       onChanged((line) => line.copyWith(speaker: '')),
@@ -338,6 +354,13 @@ class _LineEditor extends HookWidget {
           if (typingName.value)
             _NameField(
               label: l10n.addQuoteSpeakerLabel,
+              suggestionsFor: (text) => [
+                for (final person in people.search(text)) person.name,
+                for (final name in recentSpeakers)
+                  if (SearchText.of(text).finds(SearchText.of(name.value)) &&
+                      people.personCalled(name.value).isNone())
+                    name,
+              ],
               onChanged: (text) =>
                   onChanged((line) => line.copyWith(speaker: text)),
               onDone: () => typingName.value = false,
@@ -370,24 +393,27 @@ class _LineEditor extends HookWidget {
   }
 }
 
-/// A name chip: a dot in the person's colour, filled in when chosen.
+/// A name chip, filled in when chosen. A saved person has a dot in their
+/// colour; a name that is not saved yet has none.
 class _SpeakerChip extends StatelessWidget {
   const new({
     required this.name,
+    required this.hue,
     required this.selected,
     required this.onSelected,
   });
 
   final PersonName name;
+  final Option<PersonHue> hue;
   final bool selected;
   final ValueChanged<bool> onSelected;
 
   @override
   Widget build(BuildContext context) => ChoiceChip(
-    avatar: CircleAvatar(
-      backgroundColor: PersonHue.forName(SearchText.of(name.value).folded)
-          .color,
-    ),
+    avatar: switch (hue) {
+      Some(:final value) => CircleAvatar(backgroundColor: value.color),
+      None() => null,
+    },
     label: Text(name.value),
     selected: selected,
     showCheckmark: false,
@@ -395,32 +421,61 @@ class _SpeakerChip extends StatelessWidget {
   );
 }
 
-/// A field for a new name, done on Return.
+/// A field for a new name, done on Return, with the matching names to pick
+/// from as it is typed.
 class _NameField extends HookWidget {
   const new({
     required this.label,
+    required this.suggestionsFor,
     required this.onChanged,
     required this.onDone,
   });
 
   final String label;
+  final List<PersonName> Function(String text) suggestionsFor;
   final ValueChanged<String> onChanged;
   final VoidCallback onDone;
 
   @override
   Widget build(BuildContext context) {
     final controller = useTextEditingController();
+    final text = useState('');
+    final suggestions = text.value.trim().isEmpty
+        ? const <PersonName>[]
+        : suggestionsFor(text.value);
     return Padding(
       padding: EdgeInsets.only(top: context.spacing.sm),
-      child: TextField(
-        controller: controller,
-        autofocus: true,
-        maxLength: PersonName.maxLength,
-        textCapitalization: TextCapitalization.words,
-        textInputAction: TextInputAction.done,
-        decoration: InputDecoration(labelText: label, counterText: ''),
-        onChanged: onChanged,
-        onSubmitted: (_) => onDone(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: controller,
+            autofocus: true,
+            maxLength: PersonName.maxLength,
+            textCapitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.done,
+            decoration: InputDecoration(labelText: label, counterText: ''),
+            onChanged: (value) {
+              text.value = value;
+              onChanged(value);
+            },
+            onSubmitted: (_) => onDone(),
+          ),
+          if (suggestions.isNotEmpty)
+            Wrap(
+              spacing: context.spacing.sm,
+              children: [
+                for (final name in suggestions)
+                  ActionChip(
+                    label: Text(name.value),
+                    onPressed: () {
+                      onChanged(name.value);
+                      onDone();
+                    },
+                  ),
+              ],
+            ),
+        ],
       ),
     );
   }

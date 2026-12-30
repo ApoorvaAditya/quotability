@@ -3,6 +3,9 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:quotability/features/people/application/people_use_cases.dart';
+import 'package:quotability/features/people/domain/entities/people_directory.dart';
+import 'package:quotability/features/people/domain/failures/people_failure.dart';
 import 'package:quotability/features/quotes/application/delete_quote.dart';
 import 'package:quotability/features/quotes/application/get_quotes.dart';
 import 'package:quotability/features/quotes/application/update_quote.dart';
@@ -18,10 +21,13 @@ class _MockUpdate extends Mock implements UpdateQuote;
 
 class _MockDelete extends Mock implements DeleteQuote;
 
+class _MockPeople extends Mock implements GetPeople;
+
 void main() {
   late _MockGet get;
   late _MockUpdate update;
   late _MockDelete delete;
+  late _MockPeople people;
   const failure = QuotesFailure.storage();
   final one = quoteOf(1);
   final two = quoteOf(2, turns: [turnOf('Something else')]);
@@ -37,9 +43,11 @@ void main() {
     get = _MockGet();
     update = _MockUpdate();
     delete = _MockDelete();
+    people = _MockPeople();
+    when(() => people(any())).thenAnswer((_) async => right(const []));
   });
 
-  QuotesBloc build() => QuotesBloc(get, update, delete);
+  QuotesBloc build() => QuotesBloc(get, update, delete, people);
 
   QuotesState loaded(List<Quote> quotes, [SearchText? query]) =>
       QuotesState.loaded(
@@ -195,6 +203,48 @@ void main() {
       ],
     );
   }
+
+  blocTest<QuotesBloc, QuotesState>(
+    'colours the list with the saved people, and keeps them on a change',
+    setUp: () {
+      when(() => get(any())).thenAnswer((_) async => right([one, two]));
+      when(() => people(any()))
+          .thenAnswer((_) async => right([personOf(1, 'Sam')]));
+      when(() => delete(any())).thenAnswer((_) async => right(unit));
+    },
+    build: build,
+    act: (bloc) => bloc
+      ..add(const QuotesEvent.started())
+      ..add(QuotesEvent.deleted(one)),
+    skip: 1,
+    expect: () => [
+      QuotesState.loaded(
+        quotes: NonEmptyList.of(one, [two]),
+        query: everything,
+        people: PeopleDirectory([personOf(1, 'Sam')]),
+      ),
+      QuotesState.loaded(
+        quotes: NonEmptyList.of(two),
+        query: everything,
+        people: PeopleDirectory([personOf(1, 'Sam')]),
+      ),
+    ],
+  );
+
+  blocTest<QuotesBloc, QuotesState>(
+    'shows the quotes when the people cannot be read',
+    setUp: () {
+      when(() => get(any())).thenAnswer((_) async => right([one]));
+      when(() => people(any()))
+          .thenAnswer((_) async => left(const PeopleFailure.storage()));
+    },
+    build: build,
+    act: (bloc) => bloc.add(const QuotesEvent.started()),
+    expect: () => [
+      const QuotesState.loading(),
+      loaded([one]),
+    ],
+  );
 
   test('only a loaded state has visible quotes', () {
     expect(const QuotesState.initial().visibleQuotes, isEmpty);

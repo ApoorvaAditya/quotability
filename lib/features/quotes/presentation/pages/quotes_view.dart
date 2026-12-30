@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quotability/design_system/adaptive_buttons.dart';
 import 'package:quotability/design_system/adaptive_confirmation.dart';
 import 'package:quotability/design_system/app_icon.dart';
+import 'package:quotability/features/people/domain/entities/people_directory.dart';
+import 'package:quotability/features/people/presentation/routes/people_route.dart';
 import 'package:quotability/features/quotes/domain/entities/quote.dart';
 import 'package:quotability/features/quotes/presentation/bloc/quotes_bloc.dart';
 import 'package:quotability/features/quotes/presentation/l10n/quotes_failure_message.dart';
@@ -27,6 +29,15 @@ class QuotesView extends StatelessWidget {
       title: Text(context.l10n.appTitle),
       actions: [
         AdaptiveIconButton(
+          icon: AppIcons.people,
+          label: context.l10n.peopleOpenTooltip,
+          emphasis: ButtonEmphasis.subtle,
+          onPressed: () => _reloadAfter(
+            context,
+            (context) => const PeopleRoute().push<void>(context),
+          ),
+        ),
+        AdaptiveIconButton(
           icon: AppIcons.settings,
           label: context.l10n.settingsOpenTooltip,
           emphasis: ButtonEmphasis.subtle,
@@ -35,7 +46,10 @@ class QuotesView extends StatelessWidget {
       ],
     ),
     floatingActionButton: FloatingActionButton.extended(
-      onPressed: () => _add(context),
+      onPressed: () => _reloadAfter(
+        context,
+        (context) => const AddQuoteRoute().push<void>(context),
+      ),
       icon: Icon(AppIcons.add.of(context)),
       label: Text(context.l10n.quotesAddButton),
     ),
@@ -62,7 +76,10 @@ class QuotesView extends StatelessWidget {
               ),
             ),
             QuotesEmpty() => _Message(text: context.l10n.quotesEmpty),
-            final QuotesLoaded loaded => _List(quotes: loaded.visibleQuotes),
+            final QuotesLoaded loaded => _List(
+              quotes: loaded.visibleQuotes,
+              people: loaded.people,
+            ),
             QuotesError(:final failure) => _Error(
               message: failure.message(context.l10n),
             ),
@@ -72,18 +89,23 @@ class QuotesView extends StatelessWidget {
     ),
   );
 
-  /// Opens the add screen, then shows what was added.
-  static Future<void> _add(BuildContext context) async {
+  /// Opens another screen with [open], then reloads: it may have added a
+  /// quote or changed who the people are.
+  static Future<void> _reloadAfter(
+    BuildContext context,
+    Future<void> Function(BuildContext context) open,
+  ) async {
     final bloc = context.read<QuotesBloc>();
-    await const AddQuoteRoute().push<void>(context);
+    await open(context);
     bloc.add(const QuotesEvent.started());
   }
 }
 
 class _List extends StatelessWidget {
-  const new({required this.quotes});
+  const new({required this.quotes, required this.people});
 
   final List<Quote> quotes;
+  final PeopleDirectory people;
 
   @override
   Widget build(BuildContext context) {
@@ -117,6 +139,12 @@ class _List extends StatelessWidget {
                 return QuoteRow(
                   key: ValueKey(quote.id),
                   quote: quote,
+                  people: people,
+                  onSpeakerPressed: (person) => QuotesView._reloadAfter(
+                    context,
+                    (context) =>
+                        PersonRoute(id: person.id.value).push<void>(context),
+                  ),
                   onFavoriteToggled: () =>
                       bloc.add(QuotesEvent.favoriteToggled(quote)),
                   onDeletePressed: () => _confirmDelete(context, quote),

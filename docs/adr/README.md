@@ -23,6 +23,7 @@ Short records of the decisions this template is built on: what the situation was
 | 17 | [Pages on sheets are an opt-in package](0017-pages-on-sheets-are-an-opt-in-package.md) |
 | 18 | [Quotes are stored one per entry, on the device](0018-quotes-are-stored-one-per-entry-on-the-device.md) |
 | 19 | [Paper and ink, with the colour from people](0019-paper-and-ink-with-colour-from-people.md) |
+| 20 | [A saved person is a set of names](0020-a-saved-person-is-a-set-of-names.md) |
 
 ## Adding one
 

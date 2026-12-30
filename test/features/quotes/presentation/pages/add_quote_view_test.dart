@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:quotability/features/people/domain/entities/people_directory.dart';
 import 'package:quotability/features/quotes/application/add_quote.dart';
 import 'package:quotability/features/quotes/domain/failures/quotes_failure.dart';
 import 'package:quotability/features/quotes/presentation/bloc/add_quote_bloc.dart';
@@ -170,6 +171,36 @@ void main() {
     await tap(tester, find.widgetWithText(ChoiceChip, 'Priya'));
     await tester.pump();
     expect(find.widgetWithText(ChoiceChip, 'Priya'), findsNothing);
+  });
+
+  testWidgets('typing a name suggests saved people, then recent names', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      state: AddQuoteState(
+        recentSpeakers: [nameOf('Priya'), nameOf('Pat'), nameOf('Sam')],
+        people: PeopleDirectory([
+          personOf(1, 'Pirya', aliases: ['Priya']),
+        ]),
+      ),
+    );
+    await tester.enterTextVisible(words(), 'Hi');
+    await tap(tester, find.text('Name'));
+    await tester.pump();
+    final field = find.widgetWithText(TextField, 'Who said it');
+    await tester.enterTextVisible(field, 'p');
+    await tester.pump();
+    expect(find.widgetWithText(ActionChip, 'Pirya'), findsOneWidget);
+    expect(find.widgetWithText(ActionChip, 'Pat'), findsOneWidget);
+    expect(find.widgetWithText(ActionChip, 'Priya'), findsNothing);
+    expect(find.widgetWithText(ActionChip, 'Sam'), findsNothing);
+
+    await tap(tester, find.widgetWithText(ActionChip, 'Pat'));
+    await tester.pump();
+    expect(find.widgetWithText(ChoiceChip, 'Pat'), findsOneWidget);
+    await tap(tester, find.text('Save'));
+    expect(savedQuote().turns.items, [turnOf('Hi', speaker: 'Pat')]);
   });
 
   testWidgets('Return adds a reply line, which can be removed', (tester) async {

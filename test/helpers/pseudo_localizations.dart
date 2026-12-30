@@ -317,4 +317,127 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get addQuoteVerbAsked => pseudoLocalize(super.addQuoteVerbAsked);
+
+  @override
+  String get peopleOpenTooltip => pseudoLocalize(super.peopleOpenTooltip);
+
+  @override
+  String get peopleTitle => pseudoLocalize(super.peopleTitle);
+
+  @override
+  String get peopleEmpty => pseudoLocalize(super.peopleEmpty);
+
+  @override
+  String get peopleSavedSection => pseudoLocalize(super.peopleSavedSection);
+
+  @override
+  String get peopleUnsavedSection => pseudoLocalize(super.peopleUnsavedSection);
+
+  @override
+  String get peopleUnsavedHint => pseudoLocalize(super.peopleUnsavedHint);
+
+  @override
+  String get peopleSaveAsPersonButton =>
+      pseudoLocalize(super.peopleSaveAsPersonButton);
+
+  @override
+  String get peopleErrorStorage => pseudoLocalize(super.peopleErrorStorage);
+
+  @override
+  String personName(String name) => pseudoLocalize(super.personName(name));
+
+  @override
+  String personLineCount(int count) =>
+      pseudoLocalize(super.personLineCount(count));
+
+  @override
+  String personAlsoCalled(String names) =>
+      pseudoLocalize(super.personAlsoCalled(names));
+
+  @override
+  String get personGone => pseudoLocalize(super.personGone);
+
+  @override
+  String get personRenameButton => pseudoLocalize(super.personRenameButton);
+
+  @override
+  String get personRenameTitle => pseudoLocalize(super.personRenameTitle);
+
+  @override
+  String get personNameLabel => pseudoLocalize(super.personNameLabel);
+
+  @override
+  String get personSaveButton => pseudoLocalize(super.personSaveButton);
+
+  @override
+  String get personCancel => pseudoLocalize(super.personCancel);
+
+  @override
+  String get personColorButton => pseudoLocalize(super.personColorButton);
+
+  @override
+  String get personColorTitle => pseudoLocalize(super.personColorTitle);
+
+  @override
+  String get personMergeButton => pseudoLocalize(super.personMergeButton);
+
+  @override
+  String get personMergePickTitle => pseudoLocalize(super.personMergePickTitle);
+
+  @override
+  String get personMaybeSame => pseudoLocalize(super.personMaybeSame);
+
+  @override
+  String personMergeTitle(String other, String person) =>
+      pseudoLocalize(super.personMergeTitle(other, person));
+
+  @override
+  String personMergeMessage(String person) =>
+      pseudoLocalize(super.personMergeMessage(person));
+
+  @override
+  String get personMergeConfirm => pseudoLocalize(super.personMergeConfirm);
+
+  @override
+  String get personDeleteButton => pseudoLocalize(super.personDeleteButton);
+
+  @override
+  String personDeleteTitle(String person) =>
+      pseudoLocalize(super.personDeleteTitle(person));
+
+  @override
+  String get personDeleteMessage => pseudoLocalize(super.personDeleteMessage);
+
+  @override
+  String get personDeleteConfirm => pseudoLocalize(super.personDeleteConfirm);
+
+  @override
+  String get colorTomato => pseudoLocalize(super.colorTomato);
+
+  @override
+  String get colorCobalt => pseudoLocalize(super.colorCobalt);
+
+  @override
+  String get colorPink => pseudoLocalize(super.colorPink);
+
+  @override
+  String get colorLime => pseudoLocalize(super.colorLime);
+
+  @override
+  String get colorSun => pseudoLocalize(super.colorSun);
+
+  @override
+  String get colorTeal => pseudoLocalize(super.colorTeal);
+
+  @override
+  String get colorPlum => pseudoLocalize(super.colorPlum);
+
+  @override
+  String get colorOrange => pseudoLocalize(super.colorOrange);
+
+  @override
+  String get colorSky => pseudoLocalize(super.colorSky);
+
+  @override
+  String get colorForest => pseudoLocalize(super.colorForest);
 }

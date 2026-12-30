@@ -555,13 +555,13 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function()?  empty,TResult Function( NonEmptyList<Quote> quotes,  SearchText query,  Option<QuotesFailure> problem)?  loaded,TResult Function( QuotesFailure failure)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function()?  empty,TResult Function( NonEmptyList<Quote> quotes,  SearchText query,  PeopleDirectory people,  Option<QuotesFailure> problem)?  loaded,TResult Function( QuotesFailure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case QuotesInitial() when initial != null:
 return initial();case QuotesLoading() when loading != null:
 return loading();case QuotesEmpty() when empty != null:
 return empty();case QuotesLoaded() when loaded != null:
-return loaded(_that.quotes,_that.query,_that.problem);case QuotesError() when error != null:
+return loaded(_that.quotes,_that.query,_that.people,_that.problem);case QuotesError() when error != null:
 return error(_that.failure);case _:
   return orElse();
 
@@ -580,13 +580,13 @@ return error(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function()  empty,required TResult Function( NonEmptyList<Quote> quotes,  SearchText query,  Option<QuotesFailure> problem)  loaded,required TResult Function( QuotesFailure failure)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function()  empty,required TResult Function( NonEmptyList<Quote> quotes,  SearchText query,  PeopleDirectory people,  Option<QuotesFailure> problem)  loaded,required TResult Function( QuotesFailure failure)  error,}) {final _that = this;
 switch (_that) {
 case QuotesInitial():
 return initial();case QuotesLoading():
 return loading();case QuotesEmpty():
 return empty();case QuotesLoaded():
-return loaded(_that.quotes,_that.query,_that.problem);case QuotesError():
+return loaded(_that.quotes,_that.query,_that.people,_that.problem);case QuotesError():
 return error(_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -601,13 +601,13 @@ return error(_that.failure);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function()?  empty,TResult? Function( NonEmptyList<Quote> quotes,  SearchText query,  Option<QuotesFailure> problem)?  loaded,TResult? Function( QuotesFailure failure)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function()?  empty,TResult? Function( NonEmptyList<Quote> quotes,  SearchText query,  PeopleDirectory people,  Option<QuotesFailure> problem)?  loaded,TResult? Function( QuotesFailure failure)?  error,}) {final _that = this;
 switch (_that) {
 case QuotesInitial() when initial != null:
 return initial();case QuotesLoading() when loading != null:
 return loading();case QuotesEmpty() when empty != null:
 return empty();case QuotesLoaded() when loaded != null:
-return loaded(_that.quotes,_that.query,_that.problem);case QuotesError() when error != null:
+return loaded(_that.quotes,_that.query,_that.people,_that.problem);case QuotesError() when error != null:
 return error(_that.failure);case _:
   return null;
 
@@ -716,11 +716,12 @@ String toString() {
 
 
 class QuotesLoaded extends QuotesState {
-  const QuotesLoaded({required this.quotes, required this.query, this.problem = const None()}): super._();
+  const QuotesLoaded({required this.quotes, required this.query, this.people = PeopleDirectory.empty, this.problem = const None()}): super._();
   
 
  final  NonEmptyList<Quote> quotes;
  final  SearchText query;
+@JsonKey() final  PeopleDirectory people;
 @JsonKey() final  Option<QuotesFailure> problem;
 
 /// Create a copy of QuotesState
@@ -733,18 +734,18 @@ $QuotesLoadedCopyWith<QuotesLoaded> get copyWith => _$QuotesLoadedCopyWithImpl<Q
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is QuotesLoaded&&(identical(other.quotes, quotes) || other.quotes == quotes)&&(identical(other.query, query) || other.query == query)&&(identical(other.problem, problem) || other.problem == problem));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is QuotesLoaded&&(identical(other.quotes, quotes) || other.quotes == quotes)&&(identical(other.query, query) || other.query == query)&&(identical(other.people, people) || other.people == people)&&(identical(other.problem, problem) || other.problem == problem));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,quotes,query,problem);
+    return Object.hash(runtimeType,quotes,query,people,problem);
 }
 
 @override
 String toString() {
-    return 'QuotesState.loaded(quotes: $quotes, query: $query, problem: $problem)';
+    return 'QuotesState.loaded(quotes: $quotes, query: $query, people: $people, problem: $problem)';
 }
 
 
@@ -755,11 +756,11 @@ abstract mixin class $QuotesLoadedCopyWith<$Res> implements $QuotesStateCopyWith
   factory $QuotesLoadedCopyWith(QuotesLoaded value, $Res Function(QuotesLoaded) _then) = _$QuotesLoadedCopyWithImpl;
 @useResult
 $Res call({
- NonEmptyList<Quote> quotes, SearchText query, Option<QuotesFailure> problem
+ NonEmptyList<Quote> quotes, SearchText query, PeopleDirectory people, Option<QuotesFailure> problem
 });
 
 
-
+$PeopleDirectoryCopyWith<$Res> get people;
 
 }
 /// @nodoc
@@ -772,16 +773,26 @@ class _$QuotesLoadedCopyWithImpl<$Res>
 
 /// Create a copy of QuotesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? quotes = null,Object? query = null,Object? problem = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? quotes = null,Object? query = null,Object? people = null,Object? problem = null,}) {
   return _then(QuotesLoaded(
 quotes: null == quotes ? _self.quotes : quotes // ignore: cast_nullable_to_non_nullable
 as NonEmptyList<Quote>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
-as SearchText,problem: null == problem ? _self.problem : problem // ignore: cast_nullable_to_non_nullable
+as SearchText,people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
+as PeopleDirectory,problem: null == problem ? _self.problem : problem // ignore: cast_nullable_to_non_nullable
 as Option<QuotesFailure>,
   ));
 }
 
-
+/// Create a copy of QuotesState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PeopleDirectoryCopyWith<$Res> get people {
+  
+  return $PeopleDirectoryCopyWith<$Res>(_self.people, (value) {
+    return _then(_self.copyWith(people: value));
+  });
+}
 }
 
 /// @nodoc

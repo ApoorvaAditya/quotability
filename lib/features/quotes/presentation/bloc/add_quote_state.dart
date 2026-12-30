@@ -1,11 +1,13 @@
 part of 'add_quote_bloc.dart';
 
-/// The add screen: the names it offers, and where saving stands.
+/// The add screen: the names it offers, the saved people (for their colours
+/// and for suggestions), and where saving stands.
 @freezed
 abstract class AddQuoteState with _$AddQuoteState {
   /// Creates the state.
   const factory({
     @Default([]) List<PersonName> recentSpeakers,
+    @Default(PeopleDirectory.empty) PeopleDirectory people,
     @Default(AddQuoteStatus.editing()) AddQuoteStatus status,
   }) = _AddQuoteState;
 }

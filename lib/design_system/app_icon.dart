@@ -117,4 +117,32 @@ abstract final class AppIcons {
     cupertino: CupertinoIcons.xmark,
     sfSymbol: 'xmark',
   );
+
+  /// The people who said things.
+  static const AppIcon people = AppIcon._(
+    material: Icons.people_outline,
+    cupertino: CupertinoIcons.person_2,
+    sfSymbol: 'person.2',
+  );
+
+  /// Change a name.
+  static const AppIcon edit = AppIcon._(
+    material: Icons.edit_outlined,
+    cupertino: CupertinoIcons.pencil,
+    sfSymbol: 'pencil',
+  );
+
+  /// Pick a colour.
+  static const AppIcon palette = AppIcon._(
+    material: Icons.palette_outlined,
+    cupertino: CupertinoIcons.paintbrush,
+    sfSymbol: 'paintpalette',
+  );
+
+  /// Two of the same, made one.
+  static const AppIcon merge = AppIcon._(
+    material: Icons.merge,
+    cupertino: CupertinoIcons.arrow_merge,
+    sfSymbol: 'arrow.triangle.merge',
+  );
 }

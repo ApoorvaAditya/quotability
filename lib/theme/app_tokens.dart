@@ -47,17 +47,6 @@ enum PersonHue {
 
   /// The colour of text and marks drawn on [color].
   Color get onColor => darkText ? AppInk.night : AppInk.paper;
-
-  /// The colour for a name, until saved people carry a colour of their own:
-  /// the same name always gets the same colour, on every device.
-  ///
-  /// [key] should already be folded (`SearchText`), so "Zoë" and "zoe" match.
-  static PersonHue forName(String key) {
-    // A small, stable string hash (not `hashCode`, which may change between
-    // runs).
-    final hash = key.codeUnits.fold(7, (h, unit) => (h * 31 + unit) & 0xFFFFFF);
-    return values[hash % values.length];
-  }
 }
 
 /// The ground and the ink: plain paper in light mode, near-black at night.

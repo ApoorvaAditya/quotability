@@ -444,5 +444,194 @@
   "addQuoteVerbAsked": "asked",
   "@addQuoteVerbAsked": {
     "description": "Verb chip."
+  },
+  "peopleOpenTooltip": "People",
+  "@peopleOpenTooltip": {
+    "description": "Button that opens the people screen."
+  },
+  "peopleTitle": "People",
+  "@peopleTitle": {
+    "description": "Title of the people screen."
+  },
+  "peopleEmpty": "Nobody yet. Names you add to quotes show up here, ready to save as people.",
+  "@peopleEmpty": {
+    "description": "Shown when there are no people and no names."
+  },
+  "peopleSavedSection": "Saved",
+  "@peopleSavedSection": {
+    "description": "Header of the saved people."
+  },
+  "peopleUnsavedSection": "Not saved yet",
+  "@peopleUnsavedSection": {
+    "description": "Header of names not saved as people."
+  },
+  "peopleUnsavedHint": "Save a name to give it a colour and a page. Every quote with that name joins them.",
+  "@peopleUnsavedHint": {
+    "description": "Explains saving a name."
+  },
+  "peopleSaveAsPersonButton": "Save",
+  "@peopleSaveAsPersonButton": {
+    "description": "Saves a name as a person."
+  },
+  "peopleErrorStorage": "Couldn't reach your saved people. Please try again.",
+  "@peopleErrorStorage": {
+    "description": "Shown when people can't be read or written."
+  },
+  "personName": "{name}",
+  "@personName": {
+    "description": "A person's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personLineCount": "{count, plural, =0{No lines yet} =1{1 line} other{{count} lines}}",
+  "@personLineCount": {
+    "description": "How many lines a person said.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "personAlsoCalled": "Also called {names}",
+  "@personAlsoCalled": {
+    "description": "The other names a person goes by.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "personGone": "This person isn't saved any more.",
+  "@personGone": {
+    "description": "Shown when a person's page has nobody."
+  },
+  "personRenameButton": "Rename",
+  "@personRenameButton": {
+    "description": "Button that renames a person."
+  },
+  "personRenameTitle": "Rename",
+  "@personRenameTitle": {
+    "description": "Title of the rename dialog."
+  },
+  "personNameLabel": "Name",
+  "@personNameLabel": {
+    "description": "Label of the name field."
+  },
+  "personSaveButton": "Save",
+  "@personSaveButton": {
+    "description": "Saves the new name."
+  },
+  "personCancel": "Cancel",
+  "@personCancel": {
+    "description": "Closes a person dialog."
+  },
+  "personColorButton": "Change colour",
+  "@personColorButton": {
+    "description": "Button that changes a person's colour."
+  },
+  "personColorTitle": "Colour",
+  "@personColorTitle": {
+    "description": "Title of the colour dialog."
+  },
+  "personMergeButton": "Merge with someone",
+  "@personMergeButton": {
+    "description": "Button that merges two people."
+  },
+  "personMergePickTitle": "Who is the same person?",
+  "@personMergePickTitle": {
+    "description": "Title of the merge picker."
+  },
+  "personMaybeSame": "Might be the same",
+  "@personMaybeSame": {
+    "description": "Shown on a likely duplicate."
+  },
+  "personMergeTitle": "Merge {other} into {person}?",
+  "@personMergeTitle": {
+    "description": "Asked before merging.",
+    "placeholders": {
+      "other": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "personMergeMessage": "Their quotes all become {person}'s. This can't be undone.",
+  "@personMergeMessage": {
+    "description": "Body of the merge question.",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "personMergeConfirm": "Merge",
+  "@personMergeConfirm": {
+    "description": "Confirms merging."
+  },
+  "personDeleteButton": "Delete person",
+  "@personDeleteButton": {
+    "description": "Button that deletes a person."
+  },
+  "personDeleteTitle": "Delete {person}?",
+  "@personDeleteTitle": {
+    "description": "Asked before deleting a person.",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "personDeleteMessage": "Their quotes stay, with the name as it was typed.",
+  "@personDeleteMessage": {
+    "description": "Body of the delete question."
+  },
+  "personDeleteConfirm": "Delete",
+  "@personDeleteConfirm": {
+    "description": "Confirms deleting a person."
+  },
+  "colorTomato": "Tomato",
+  "@colorTomato": {
+    "description": "Colour name."
+  },
+  "colorCobalt": "Cobalt",
+  "@colorCobalt": {
+    "description": "Colour name."
+  },
+  "colorPink": "Pink",
+  "@colorPink": {
+    "description": "Colour name."
+  },
+  "colorLime": "Lime",
+  "@colorLime": {
+    "description": "Colour name."
+  },
+  "colorSun": "Sun",
+  "@colorSun": {
+    "description": "Colour name."
+  },
+  "colorTeal": "Teal",
+  "@colorTeal": {
+    "description": "Colour name."
+  },
+  "colorPlum": "Plum",
+  "@colorPlum": {
+    "description": "Colour name."
+  },
+  "colorOrange": "Orange",
+  "@colorOrange": {
+    "description": "Colour name."
+  },
+  "colorSky": "Sky",
+  "@colorSky": {
+    "description": "Colour name."
+  },
+  "colorForest": "Forest",
+  "@colorForest": {
+    "description": "Colour name."
   }
 }
