@@ -221,12 +221,12 @@ void main() {
       QuotesState.loaded(
         quotes: NonEmptyList.of(one, [two]),
         query: everything,
-        people: PeopleDirectory([personOf(1, 'Sam')]),
+        people: PeopleDirectory.of([personOf(1, 'Sam')]),
       ),
       QuotesState.loaded(
         quotes: NonEmptyList.of(two),
         query: everything,
-        people: PeopleDirectory([personOf(1, 'Sam')]),
+        people: PeopleDirectory.of([personOf(1, 'Sam')]),
       ),
     ],
   );

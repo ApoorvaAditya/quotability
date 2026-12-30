@@ -14,8 +14,8 @@ sealed class PeopleState with _$PeopleState {
   /// unsaved names come from. [problem] is set when the last change could
   /// not be saved; what is stored still shows.
   const factory ready({
-    required List<Person> people,
-    required List<Quote> quotes,
+    required IList<Person> people,
+    required IList<Quote> quotes,
     @Default(None()) Option<PeopleFailure> problem,
   }) = PeopleReady;
 

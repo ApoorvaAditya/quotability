@@ -150,7 +150,7 @@ String toString() {
 /// @nodoc
 mixin _$ShortcutSet {
 
- List<AppShortcut> get shortcuts;
+ IList<AppShortcut> get shortcuts;
 
 
 
@@ -184,29 +184,23 @@ String toString() {
 
 
 class _ShortcutSet extends ShortcutSet {
-  const _ShortcutSet( List<AppShortcut> shortcuts): _shortcuts = shortcuts,super._();
+  const _ShortcutSet(this.shortcuts): super._();
   
 
- final  List<AppShortcut> _shortcuts;
-@override List<AppShortcut> get shortcuts {
-  if (_shortcuts is EqualUnmodifiableListView) return _shortcuts;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_shortcuts);
-}
-
+@override final  IList<AppShortcut> shortcuts;
 
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShortcutSet&&const DeepCollectionEquality().equals(other.shortcuts, _shortcuts));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShortcutSet&&const DeepCollectionEquality().equals(other.shortcuts, shortcuts));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_shortcuts));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(shortcuts));
 }
 
 @override

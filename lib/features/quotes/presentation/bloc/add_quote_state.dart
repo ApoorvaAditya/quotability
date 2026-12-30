@@ -8,8 +8,8 @@ abstract class AddQuoteState with _$AddQuoteState {
   /// Creates the state.
   const factory({
     @Default(AddQuoteTarget.newQuote()) AddQuoteTarget target,
-    @Default([]) List<PersonName> recentSpeakers,
-    @Default([]) List<TagName> knownTags,
+    @Default(IListConst<PersonName>([])) IList<PersonName> recentSpeakers,
+    @Default(IListConst<TagName>([])) IList<TagName> knownTags,
     @Default(PeopleDirectory.empty) PeopleDirectory people,
     @Default(AddQuoteStatus.editing()) AddQuoteStatus status,
   }) = _AddQuoteState;

@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
@@ -54,8 +55,8 @@ void main() {
     List<Quote> quotes, {
     Option<QuotesFailure> problem = const None(),
   }) => QuotePageState.ready(
-    quotes: quotes,
-    people: PeopleDirectory([sam]),
+    quotes: quotes.lock,
+    people: PeopleDirectory.of([sam]),
     problem: problem,
   );
 
@@ -76,7 +77,7 @@ void main() {
     build: build,
     act: (bloc) => bloc.add(const QuotePageEvent.started()),
     expect: () => [
-      QuotePageState.ready(quotes: [one, two]),
+      QuotePageState.ready(quotes: [one, two].lock),
     ],
   );
 

@@ -73,21 +73,21 @@ int get hashCode {
 /// @nodoc
 mixin _$DesktopRelease {
 
- AppVersion get version; Option<String> get notes; Map<DesktopPlatform, SecureUrl> get downloads;
+ AppVersion get version; Option<String> get notes; IMap<DesktopPlatform, SecureUrl> get downloads;
 
 
 
 @override
 bool operator ==(Object other) {
   final _this = this as DesktopRelease;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DesktopRelease&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&const DeepCollectionEquality().equals(other.downloads, _this.downloads));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DesktopRelease&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.downloads, _this.downloads) || other.downloads == _this.downloads));
 }
 
 
 @override
 int get hashCode {
   final _this = this as DesktopRelease;
-  return Object.hash(runtimeType,_this.version,_this.notes,const DeepCollectionEquality().hash(_this.downloads));
+  return Object.hash(runtimeType,_this.version,_this.notes,_this.downloads);
 }
 
 @override
@@ -107,31 +107,25 @@ String toString() {
 
 
 class _DesktopRelease extends DesktopRelease {
-  const _DesktopRelease({required this.version, required this.notes, required  Map<DesktopPlatform, SecureUrl> downloads}): _downloads = downloads,super._();
+  const _DesktopRelease({required this.version, required this.notes, required this.downloads}): super._();
   
 
 @override final  AppVersion version;
 @override final  Option<String> notes;
- final  Map<DesktopPlatform, SecureUrl> _downloads;
-@override Map<DesktopPlatform, SecureUrl> get downloads {
-  if (_downloads is EqualUnmodifiableMapView) return _downloads;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(_downloads);
-}
-
+@override final  IMap<DesktopPlatform, SecureUrl> downloads;
 
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DesktopRelease&&(identical(other.version, version) || other.version == version)&&(identical(other.notes, notes) || other.notes == notes)&&const DeepCollectionEquality().equals(other.downloads, _downloads));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DesktopRelease&&(identical(other.version, version) || other.version == version)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.downloads, downloads) || other.downloads == downloads));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,version,notes,const DeepCollectionEquality().hash(_downloads));
+    return Object.hash(runtimeType,version,notes,downloads);
 }
 
 @override

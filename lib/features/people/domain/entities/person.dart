@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:quotability/features/people/domain/value_objects/person_color.dart';
 import 'package:quotability/features/quotes/domain/value_objects/person_name.dart';
@@ -20,7 +21,7 @@ abstract class Person with _$Person {
     required PersonColor color,
     required DateTime createdAt,
     required DateTime updatedAt,
-    @Default([]) List<PersonName> aliases,
+    @Default(IListConst<PersonName>([])) IList<PersonName> aliases,
   }) = _Person;
 
   const new _();
@@ -48,8 +49,8 @@ abstract class Person with _$Person {
   Person mergedWith(Person other) =>
       copyWith(aliases: _distinct([...aliases, ...other.names], without: name));
 
-  static List<PersonName> _distinct(
-    List<PersonName> names, {
+  static IList<PersonName> _distinct(
+    Iterable<PersonName> names, {
     PersonName? without,
   }) {
     final seen = <SearchText>{
@@ -58,6 +59,6 @@ abstract class Person with _$Person {
     return [
       for (final n in names)
         if (seen.add(SearchText.of(n.value))) n,
-    ];
+    ].lock;
   }
 }

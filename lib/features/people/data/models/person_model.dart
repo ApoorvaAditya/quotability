@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:quotability/features/people/domain/entities/person.dart';
@@ -55,7 +56,7 @@ abstract class PersonModel with _$PersonModel {
                         color: color,
                         createdAt: createdAt,
                         updatedAt: updatedAt,
-                        aliases: aliases,
+                        aliases: aliases.lock,
                       ),
                     ),
               ),

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PeopleDirectory {
 
- List<Person> get people;
+ IList<Person> get people;
 /// Create a copy of PeopleDirectory
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -51,7 +51,7 @@ abstract mixin class $PeopleDirectoryCopyWith<$Res>  {
   factory $PeopleDirectoryCopyWith(PeopleDirectory value, $Res Function(PeopleDirectory) _then) = _$PeopleDirectoryCopyWithImpl;
 @useResult
 $Res call({
- List<Person> people
+ IList<Person> people
 });
 
 
@@ -71,7 +71,7 @@ class _$PeopleDirectoryCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? people = null,}) {
   return _then(PeopleDirectory(
 null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
-as List<Person>,
+as IList<Person>,
   ));
 }
 
@@ -156,7 +156,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<Person> people)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( IList<Person> people)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PeopleDirectory() when $default != null:
 return $default(_that.people);case _:
@@ -177,7 +177,7 @@ return $default(_that.people);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<Person> people)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( IList<Person> people)  $default,) {final _that = this;
 switch (_that) {
 case _PeopleDirectory():
 return $default(_that.people);case _:
@@ -197,7 +197,7 @@ return $default(_that.people);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<Person> people)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( IList<Person> people)?  $default,) {final _that = this;
 switch (_that) {
 case _PeopleDirectory() when $default != null:
 return $default(_that.people);case _:
@@ -212,16 +212,10 @@ return $default(_that.people);case _:
 
 
 class _PeopleDirectory extends PeopleDirectory {
-  const _PeopleDirectory( List<Person> people): _people = people,super._();
+  const _PeopleDirectory(this.people): super._();
   
 
- final  List<Person> _people;
-@override List<Person> get people {
-  if (_people is EqualUnmodifiableListView) return _people;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_people);
-}
-
+@override final  IList<Person> people;
 
 /// Create a copy of PeopleDirectory
 /// with the given fields replaced by the non-null parameter values.
@@ -233,13 +227,13 @@ _$PeopleDirectoryCopyWith<_PeopleDirectory> get copyWith => __$PeopleDirectoryCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PeopleDirectory&&const DeepCollectionEquality().equals(other.people, _people));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PeopleDirectory&&const DeepCollectionEquality().equals(other.people, people));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_people));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(people));
 }
 
 @override
@@ -255,7 +249,7 @@ abstract mixin class _$PeopleDirectoryCopyWith<$Res> implements $PeopleDirectory
   factory _$PeopleDirectoryCopyWith(_PeopleDirectory value, $Res Function(_PeopleDirectory) _then) = __$PeopleDirectoryCopyWithImpl;
 @override @useResult
 $Res call({
- List<Person> people
+ IList<Person> people
 });
 
 
@@ -274,8 +268,8 @@ class __$PeopleDirectoryCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? people = null,}) {
   return _then(_PeopleDirectory(
-null == people ? _self._people : people // ignore: cast_nullable_to_non_nullable
-as List<Person>,
+null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
+as IList<Person>,
   ));
 }
 

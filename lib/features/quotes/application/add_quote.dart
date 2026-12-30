@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
@@ -24,7 +25,7 @@ abstract class NewQuote with _$NewQuote {
     @Default(None()) Option<QuoteSituation> situation,
     @Default(None()) Option<PlaceLabel> place,
     @Default(false) bool isPrivate,
-    @Default([]) List<TagName> tags,
+    @Default(IListConst<TagName>([])) IList<TagName> tags,
   }) = _NewQuote;
 
   const new _();

@@ -148,11 +148,12 @@ void main() {
         downloads: {DesktopPlatform.linux: url('https://a.example/x')},
       ).getOrElse((f) => fail('$f'));
       expect(release.notes, const None());
-      expect(
-        () =>
-            release.downloads[DesktopPlatform.macos] = url('https://b.example'),
-        throwsUnsupportedError,
+      final more = release.downloads.add(
+        DesktopPlatform.macos,
+        url('https://b.example'),
       );
+      expect(more.length, 2);
+      expect(release.downloads.length, 1);
     });
   });
 

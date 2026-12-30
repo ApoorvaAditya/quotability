@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:quotability/features/quotes/application/add_quote.dart';
@@ -52,11 +53,11 @@ abstract class QuoteDraft with _$QuoteDraft {
   /// Creates a draft. Starts with one empty line, said on [saidOn].
   const factory({
     required CalendarDate saidOn,
-    @Default([TurnDraft(key: 0)]) List<TurnDraft> turns,
+    @Default(IListConst([TurnDraft(key: 0)])) IList<TurnDraft> turns,
     @Default('') String situation,
     @Default('') String place,
     @Default(false) bool isPrivate,
-    @Default([]) List<TagName> tags,
+    @Default(IListConst<TagName>([])) IList<TagName> tags,
   }) = _QuoteDraft;
 
   const new _();
@@ -67,7 +68,7 @@ abstract class QuoteDraft with _$QuoteDraft {
     turns: [
       for (final (index, turn) in quote.turns.items.indexed)
         TurnDraft.fromTurn(index, turn),
-    ],
+    ].lock,
     situation: quote.situation.map((value) => value.value).getOrElse(() => ''),
     place: quote.place.map((value) => value.value).getOrElse(() => ''),
     isPrivate: quote.isPrivate,
@@ -103,7 +104,7 @@ abstract class QuoteDraft with _$QuoteDraft {
             turns.fold(0, (highest, t) => t.key > highest ? t.key : highest) +
             1,
       ),
-    ],
+    ].lock,
   );
 
   /// The draft with [change] applied to its line [key].
@@ -115,12 +116,12 @@ abstract class QuoteDraft with _$QuoteDraft {
         turns: [
           for (final existing in turns)
             if (existing.key == key) change(existing) else existing,
-        ],
+        ].lock,
       );
 
   /// The draft without the line [key]. The last line cannot be removed.
   QuoteDraft withoutTurn(int key) => turns.length > 1
-      ? copyWith(turns: [...turns.where((t) => t.key != key)])
+      ? copyWith(turns: turns.removeWhere((t) => t.key == key))
       : this;
 
   /// Whether anything has been typed, so closing would lose it.
@@ -141,12 +142,11 @@ abstract class QuoteDraft with _$QuoteDraft {
   /// is already there.
   QuoteDraft withTag(String text) => TagName.create(text).match(
     (_) => this,
-    (tag) => tags.any(tag.isSameAs) ? this : copyWith(tags: [...tags, tag]),
+    (tag) => tags.any(tag.isSameAs) ? this : copyWith(tags: tags.add(tag)),
   );
 
   /// The draft without [tag].
-  QuoteDraft withoutTag(TagName tag) =>
-      copyWith(tags: [...tags.where((t) => t != tag)]);
+  QuoteDraft withoutTag(TagName tag) => copyWith(tags: tags.remove(tag));
 
   /// Whether a line can be removed (there is more than one).
   bool get canRemoveTurn => turns.length > 1;

@@ -42,7 +42,7 @@ class DeckBloc extends Bloc<DeckEvent, DeckState> {
     if (state case DeckError()) emit(const DeckState.loading());
     final deal = await _getDeck(const NoParams());
     // People only colour the cards: without them the deck still deals.
-    final people = PeopleDirectory(
+    final people = PeopleDirectory.of(
       (await _getPeople(const NoParams())).getOrElse((_) => const []),
     );
     switch (deal) {

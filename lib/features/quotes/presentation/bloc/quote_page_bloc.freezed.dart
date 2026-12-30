@@ -478,7 +478,7 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<Quote> quotes,  PeopleDirectory people,  Option<QuotesFailure> problem)?  ready,TResult Function()?  deleted,TResult Function( QuotesFailure failure)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( IList<Quote> quotes,  PeopleDirectory people,  Option<QuotesFailure> problem)?  ready,TResult Function()?  deleted,TResult Function( QuotesFailure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case QuotePageLoading() when loading != null:
 return loading();case QuotePageReady() when ready != null:
@@ -502,7 +502,7 @@ return error(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<Quote> quotes,  PeopleDirectory people,  Option<QuotesFailure> problem)  ready,required TResult Function()  deleted,required TResult Function( QuotesFailure failure)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( IList<Quote> quotes,  PeopleDirectory people,  Option<QuotesFailure> problem)  ready,required TResult Function()  deleted,required TResult Function( QuotesFailure failure)  error,}) {final _that = this;
 switch (_that) {
 case QuotePageLoading():
 return loading();case QuotePageReady():
@@ -522,7 +522,7 @@ return error(_that.failure);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<Quote> quotes,  PeopleDirectory people,  Option<QuotesFailure> problem)?  ready,TResult? Function()?  deleted,TResult? Function( QuotesFailure failure)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( IList<Quote> quotes,  PeopleDirectory people,  Option<QuotesFailure> problem)?  ready,TResult? Function()?  deleted,TResult? Function( QuotesFailure failure)?  error,}) {final _that = this;
 switch (_that) {
 case QuotePageLoading() when loading != null:
 return loading();case QuotePageReady() when ready != null:
@@ -572,16 +572,10 @@ String toString() {
 
 
 class QuotePageReady implements QuotePageState {
-  const QuotePageReady({required  List<Quote> quotes, this.people = PeopleDirectory.empty, this.problem = const None()}): _quotes = quotes;
+  const QuotePageReady({required this.quotes, this.people = PeopleDirectory.empty, this.problem = const None()});
   
 
- final  List<Quote> _quotes;
- List<Quote> get quotes {
-  if (_quotes is EqualUnmodifiableListView) return _quotes;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_quotes);
-}
-
+ final  IList<Quote> quotes;
 @JsonKey() final  PeopleDirectory people;
 @JsonKey() final  Option<QuotesFailure> problem;
 
@@ -595,13 +589,13 @@ $QuotePageReadyCopyWith<QuotePageReady> get copyWith => _$QuotePageReadyCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is QuotePageReady&&const DeepCollectionEquality().equals(other.quotes, _quotes)&&(identical(other.people, people) || other.people == people)&&(identical(other.problem, problem) || other.problem == problem));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is QuotePageReady&&const DeepCollectionEquality().equals(other.quotes, quotes)&&(identical(other.people, people) || other.people == people)&&(identical(other.problem, problem) || other.problem == problem));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_quotes),people,problem);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(quotes),people,problem);
 }
 
 @override
@@ -617,7 +611,7 @@ abstract mixin class $QuotePageReadyCopyWith<$Res> implements $QuotePageStateCop
   factory $QuotePageReadyCopyWith(QuotePageReady value, $Res Function(QuotePageReady) _then) = _$QuotePageReadyCopyWithImpl;
 @useResult
 $Res call({
- List<Quote> quotes, PeopleDirectory people, Option<QuotesFailure> problem
+ IList<Quote> quotes, PeopleDirectory people, Option<QuotesFailure> problem
 });
 
 
@@ -636,8 +630,8 @@ class _$QuotePageReadyCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? quotes = null,Object? people = null,Object? problem = null,}) {
   return _then(QuotePageReady(
-quotes: null == quotes ? _self._quotes : quotes // ignore: cast_nullable_to_non_nullable
-as List<Quote>,people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
+quotes: null == quotes ? _self.quotes : quotes // ignore: cast_nullable_to_non_nullable
+as IList<Quote>,people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
 as PeopleDirectory,problem: null == problem ? _self.problem : problem // ignore: cast_nullable_to_non_nullable
 as Option<QuotesFailure>,
   ));

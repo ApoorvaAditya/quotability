@@ -287,7 +287,7 @@ String toString() {
 /// @nodoc
 mixin _$TrayConfig {
 
- String get iconAsset; String get tooltip; List<TrayItem> get items;
+ String get iconAsset; String get tooltip; IList<TrayItem> get items;
 
 
 
@@ -321,31 +321,25 @@ String toString() {
 
 
 class _TrayConfig extends TrayConfig {
-  const _TrayConfig(this.iconAsset, this.tooltip,  List<TrayItem> items): _items = items,super._();
+  const _TrayConfig(this.iconAsset, this.tooltip, this.items): super._();
   
 
 @override final  String iconAsset;
 @override final  String tooltip;
- final  List<TrayItem> _items;
-@override List<TrayItem> get items {
-  if (_items is EqualUnmodifiableListView) return _items;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_items);
-}
-
+@override final  IList<TrayItem> items;
 
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TrayConfig&&(identical(other.iconAsset, iconAsset) || other.iconAsset == iconAsset)&&(identical(other.tooltip, tooltip) || other.tooltip == tooltip)&&const DeepCollectionEquality().equals(other.items, _items));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TrayConfig&&(identical(other.iconAsset, iconAsset) || other.iconAsset == iconAsset)&&(identical(other.tooltip, tooltip) || other.tooltip == tooltip)&&const DeepCollectionEquality().equals(other.items, items));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,iconAsset,tooltip,const DeepCollectionEquality().hash(_items));
+    return Object.hash(runtimeType,iconAsset,tooltip,const DeepCollectionEquality().hash(items));
 }
 
 @override

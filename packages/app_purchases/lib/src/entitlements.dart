@@ -1,5 +1,6 @@
 import 'package:app_purchases/src/product_types.dart';
 import 'package:app_purchases/src/purchase_types.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -15,21 +16,19 @@ part 'entitlements.freezed.dart';
 abstract class Entitlements with _$Entitlements {
   const new _();
 
-  const factory _internal(Map<ProductId, Option<DateTime>> granted) =
+  const factory _internal(IMap<ProductId, Option<DateTime>> granted) =
       _Entitlements;
 
   /// Nothing owned yet.
-  static const Entitlements none = Entitlements._internal({});
+  static const Entitlements none = Entitlements._internal(IMapConst({}));
 
   /// Whether [product] is owned at [now]: granted, and not expired.
   bool owns(ProductId product, {required DateTime now}) =>
       granted[product]?.match(() => true, now.isBefore) ?? false;
 
   /// These entitlements plus the verified [purchase].
-  Entitlements grant(VerifiedPurchase purchase) => Entitlements._internal({
-    ...granted,
-    purchase.product: purchase.expiresAt,
-  });
+  Entitlements grant(VerifiedPurchase purchase) =>
+      Entitlements._internal(granted.add(purchase.product, purchase.expiresAt));
 
   /// Rebuilds entitlements from earlier verified purchases (what was saved).
   // A static method, not a second factory: freezed would treat a second

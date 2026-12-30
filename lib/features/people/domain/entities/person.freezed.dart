@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Person {
 
- UniqueId get id; PersonName get name; PersonColor get color; DateTime get createdAt; DateTime get updatedAt; List<PersonName> get aliases;
+ UniqueId get id; PersonName get name; PersonColor get color; DateTime get createdAt; DateTime get updatedAt; IList<PersonName> get aliases;
 /// Create a copy of Person
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -51,7 +51,7 @@ abstract mixin class $PersonCopyWith<$Res>  {
   factory $PersonCopyWith(Person value, $Res Function(Person) _then) = _$PersonCopyWithImpl;
 @useResult
 $Res call({
- UniqueId id, PersonName name, PersonColor color, DateTime createdAt, DateTime updatedAt, List<PersonName> aliases
+ UniqueId id, PersonName name, PersonColor color, DateTime createdAt, DateTime updatedAt, IList<PersonName> aliases
 });
 
 
@@ -76,7 +76,7 @@ as PersonName,color: null == color ? _self.color : color // ignore: cast_nullabl
 as PersonColor,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,aliases: null == aliases ? _self.aliases : aliases // ignore: cast_nullable_to_non_nullable
-as List<PersonName>,
+as IList<PersonName>,
   ));
 }
 
@@ -161,7 +161,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UniqueId id,  PersonName name,  PersonColor color,  DateTime createdAt,  DateTime updatedAt,  List<PersonName> aliases)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UniqueId id,  PersonName name,  PersonColor color,  DateTime createdAt,  DateTime updatedAt,  IList<PersonName> aliases)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Person() when $default != null:
 return $default(_that.id,_that.name,_that.color,_that.createdAt,_that.updatedAt,_that.aliases);case _:
@@ -182,7 +182,7 @@ return $default(_that.id,_that.name,_that.color,_that.createdAt,_that.updatedAt,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UniqueId id,  PersonName name,  PersonColor color,  DateTime createdAt,  DateTime updatedAt,  List<PersonName> aliases)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UniqueId id,  PersonName name,  PersonColor color,  DateTime createdAt,  DateTime updatedAt,  IList<PersonName> aliases)  $default,) {final _that = this;
 switch (_that) {
 case _Person():
 return $default(_that.id,_that.name,_that.color,_that.createdAt,_that.updatedAt,_that.aliases);case _:
@@ -202,7 +202,7 @@ return $default(_that.id,_that.name,_that.color,_that.createdAt,_that.updatedAt,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UniqueId id,  PersonName name,  PersonColor color,  DateTime createdAt,  DateTime updatedAt,  List<PersonName> aliases)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UniqueId id,  PersonName name,  PersonColor color,  DateTime createdAt,  DateTime updatedAt,  IList<PersonName> aliases)?  $default,) {final _that = this;
 switch (_that) {
 case _Person() when $default != null:
 return $default(_that.id,_that.name,_that.color,_that.createdAt,_that.updatedAt,_that.aliases);case _:
@@ -217,7 +217,7 @@ return $default(_that.id,_that.name,_that.color,_that.createdAt,_that.updatedAt,
 
 
 class _Person extends Person {
-  const _Person({required this.id, required this.name, required this.color, required this.createdAt, required this.updatedAt,  List<PersonName> aliases = const []}): _aliases = aliases,super._();
+  const _Person({required this.id, required this.name, required this.color, required this.createdAt, required this.updatedAt, this.aliases = const IListConst<PersonName>([])}): super._();
   
 
 @override final  UniqueId id;
@@ -225,13 +225,7 @@ class _Person extends Person {
 @override final  PersonColor color;
 @override final  DateTime createdAt;
 @override final  DateTime updatedAt;
- final  List<PersonName> _aliases;
-@override@JsonKey() List<PersonName> get aliases {
-  if (_aliases is EqualUnmodifiableListView) return _aliases;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_aliases);
-}
-
+@override@JsonKey() final  IList<PersonName> aliases;
 
 /// Create a copy of Person
 /// with the given fields replaced by the non-null parameter values.
@@ -243,13 +237,13 @@ _$PersonCopyWith<_Person> get copyWith => __$PersonCopyWithImpl<_Person>(this, _
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Person&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.color, color) || other.color == color)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&const DeepCollectionEquality().equals(other.aliases, _aliases));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Person&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.color, color) || other.color == color)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&const DeepCollectionEquality().equals(other.aliases, aliases));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,color,createdAt,updatedAt,const DeepCollectionEquality().hash(_aliases));
+    return Object.hash(runtimeType,id,name,color,createdAt,updatedAt,const DeepCollectionEquality().hash(aliases));
 }
 
 @override
@@ -265,7 +259,7 @@ abstract mixin class _$PersonCopyWith<$Res> implements $PersonCopyWith<$Res> {
   factory _$PersonCopyWith(_Person value, $Res Function(_Person) _then) = __$PersonCopyWithImpl;
 @override @useResult
 $Res call({
- UniqueId id, PersonName name, PersonColor color, DateTime createdAt, DateTime updatedAt, List<PersonName> aliases
+ UniqueId id, PersonName name, PersonColor color, DateTime createdAt, DateTime updatedAt, IList<PersonName> aliases
 });
 
 
@@ -289,8 +283,8 @@ as UniqueId,name: null == name ? _self.name : name // ignore: cast_nullable_to_n
 as PersonName,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
 as PersonColor,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime,aliases: null == aliases ? _self._aliases : aliases // ignore: cast_nullable_to_non_nullable
-as List<PersonName>,
+as DateTime,aliases: null == aliases ? _self.aliases : aliases // ignore: cast_nullable_to_non_nullable
+as IList<PersonName>,
   ));
 }
 

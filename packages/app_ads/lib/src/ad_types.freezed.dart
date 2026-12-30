@@ -82,21 +82,21 @@ String toString() {
 /// @nodoc
 mixin _$AdUnits {
 
- Map<AdFormat, AdUnitId> get android; Map<AdFormat, AdUnitId> get ios;
+ IMap<AdFormat, AdUnitId> get android; IMap<AdFormat, AdUnitId> get ios;
 
 
 
 @override
 bool operator ==(Object other) {
   final _this = this as AdUnits;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdUnits&&const DeepCollectionEquality().equals(other.android, _this.android)&&const DeepCollectionEquality().equals(other.ios, _this.ios));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdUnits&&(identical(other.android, _this.android) || other.android == _this.android)&&(identical(other.ios, _this.ios) || other.ios == _this.ios));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AdUnits;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.android),const DeepCollectionEquality().hash(_this.ios));
+  return Object.hash(runtimeType,_this.android,_this.ios);
 }
 
 @override
@@ -116,36 +116,24 @@ String toString() {
 
 
 class _AdUnits extends AdUnits {
-  const _AdUnits( Map<AdFormat, AdUnitId> android,  Map<AdFormat, AdUnitId> ios): _android = android,_ios = ios,super._();
+  const _AdUnits(this.android, this.ios): super._();
   
 
- final  Map<AdFormat, AdUnitId> _android;
-@override Map<AdFormat, AdUnitId> get android {
-  if (_android is EqualUnmodifiableMapView) return _android;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(_android);
-}
-
- final  Map<AdFormat, AdUnitId> _ios;
-@override Map<AdFormat, AdUnitId> get ios {
-  if (_ios is EqualUnmodifiableMapView) return _ios;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(_ios);
-}
-
+@override final  IMap<AdFormat, AdUnitId> android;
+@override final  IMap<AdFormat, AdUnitId> ios;
 
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AdUnits&&const DeepCollectionEquality().equals(other.android, _android)&&const DeepCollectionEquality().equals(other.ios, _ios));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AdUnits&&(identical(other.android, android) || other.android == android)&&(identical(other.ios, ios) || other.ios == ios));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_android),const DeepCollectionEquality().hash(_ios));
+    return Object.hash(runtimeType,android,ios);
 }
 
 @override

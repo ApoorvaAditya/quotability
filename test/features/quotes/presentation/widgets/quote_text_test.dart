@@ -89,7 +89,7 @@ void main() {
   });
 
   test('a saved speaker has their colour; anyone else has none', () {
-    final people = PeopleDirectory([
+    final people = PeopleDirectory.of([
       personOf(1, 'Zoë', color: PersonColor.sun),
     ]);
     expect(hueOf(Some(nameOf('zoe')), people), const Some(PersonHue.sun));

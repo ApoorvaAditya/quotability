@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -83,7 +84,7 @@ typedef StoredDecision = ({bool granted, DateTime at, int version});
 abstract class ConsentSnapshot with _$ConsentSnapshot {
   const new _();
 
-  const factory _internal(Map<ConsentPurpose, ConsentStatus> statuses) =
+  const factory _internal(IMap<ConsentPurpose, ConsentStatus> statuses) =
       _ConsentSnapshot;
 
   /// Works out each policy purpose's status from the [stored] decisions:
@@ -94,16 +95,18 @@ abstract class ConsentSnapshot with _$ConsentSnapshot {
   static ConsentSnapshot fromStored(
     ConsentPolicy policy,
     Map<ConsentPurpose, StoredDecision> stored,
-  ) => ConsentSnapshot._internal({
-    for (final purpose in policy.purposes.items)
-      purpose: switch (stored[purpose]) {
-        null => const ConsentStatus.notAsked(),
-        final d when d.version < policy.version =>
-          const ConsentStatus.outdated(),
-        final d when d.granted => ConsentStatus.granted(d.at),
-        final d => ConsentStatus.denied(d.at),
-      },
-  });
+  ) => ConsentSnapshot._internal(
+    {
+      for (final purpose in policy.purposes.items)
+        purpose: switch (stored[purpose]) {
+          null => const ConsentStatus.notAsked(),
+          final d when d.version < policy.version =>
+            const ConsentStatus.outdated(),
+          final d when d.granted => ConsentStatus.granted(d.at),
+          final d => ConsentStatus.denied(d.at),
+        },
+    }.lock,
+  );
 
   /// The status of [purpose]; a purpose the policy does not ask about is
   /// `notAsked`.

@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -64,7 +65,7 @@ abstract class DesktopRelease with _$DesktopRelease {
   const factory _internal({
     required AppVersion version,
     required Option<String> notes,
-    required Map<DesktopPlatform, SecureUrl> downloads,
+    required IMap<DesktopPlatform, SecureUrl> downloads,
   }) = _DesktopRelease;
 
   /// The release, or a failure when it has no download at all (a release
@@ -79,7 +80,7 @@ abstract class DesktopRelease with _$DesktopRelease {
           DesktopRelease._internal(
             version: version,
             notes: notes,
-            downloads: Map.unmodifiable(downloads),
+            downloads: downloads.lock,
           ),
         );
 }

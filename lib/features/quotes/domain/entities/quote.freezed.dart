@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Quote {
 
- UniqueId get id; NonEmptyList<Turn> get turns; CalendarDate get saidOn; DateTime get createdAt; DateTime get updatedAt; Option<QuoteSituation> get situation; Option<PlaceLabel> get place; bool get isFavorite; bool get isPrivate; List<TagName> get tags;
+ UniqueId get id; NonEmptyList<Turn> get turns; CalendarDate get saidOn; DateTime get createdAt; DateTime get updatedAt; Option<QuoteSituation> get situation; Option<PlaceLabel> get place; bool get isFavorite; bool get isPrivate; IList<TagName> get tags;
 /// Create a copy of Quote
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -51,7 +51,7 @@ abstract mixin class $QuoteCopyWith<$Res>  {
   factory $QuoteCopyWith(Quote value, $Res Function(Quote) _then) = _$QuoteCopyWithImpl;
 @useResult
 $Res call({
- UniqueId id, NonEmptyList<Turn> turns, CalendarDate saidOn, DateTime createdAt, DateTime updatedAt, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isFavorite, bool isPrivate, List<TagName> tags
+ UniqueId id, NonEmptyList<Turn> turns, CalendarDate saidOn, DateTime createdAt, DateTime updatedAt, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isFavorite, bool isPrivate, IList<TagName> tags
 });
 
 
@@ -80,7 +80,7 @@ as Option<QuoteSituation>,place: null == place ? _self.place : place // ignore: 
 as Option<PlaceLabel>,isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
 as bool,isPrivate: null == isPrivate ? _self.isPrivate : isPrivate // ignore: cast_nullable_to_non_nullable
 as bool,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
-as List<TagName>,
+as IList<TagName>,
   ));
 }
 
@@ -165,7 +165,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UniqueId id,  NonEmptyList<Turn> turns,  CalendarDate saidOn,  DateTime createdAt,  DateTime updatedAt,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isFavorite,  bool isPrivate,  List<TagName> tags)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UniqueId id,  NonEmptyList<Turn> turns,  CalendarDate saidOn,  DateTime createdAt,  DateTime updatedAt,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isFavorite,  bool isPrivate,  IList<TagName> tags)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Quote() when $default != null:
 return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedAt,_that.situation,_that.place,_that.isFavorite,_that.isPrivate,_that.tags);case _:
@@ -186,7 +186,7 @@ return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedA
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UniqueId id,  NonEmptyList<Turn> turns,  CalendarDate saidOn,  DateTime createdAt,  DateTime updatedAt,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isFavorite,  bool isPrivate,  List<TagName> tags)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UniqueId id,  NonEmptyList<Turn> turns,  CalendarDate saidOn,  DateTime createdAt,  DateTime updatedAt,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isFavorite,  bool isPrivate,  IList<TagName> tags)  $default,) {final _that = this;
 switch (_that) {
 case _Quote():
 return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedAt,_that.situation,_that.place,_that.isFavorite,_that.isPrivate,_that.tags);case _:
@@ -206,7 +206,7 @@ return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedA
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UniqueId id,  NonEmptyList<Turn> turns,  CalendarDate saidOn,  DateTime createdAt,  DateTime updatedAt,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isFavorite,  bool isPrivate,  List<TagName> tags)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UniqueId id,  NonEmptyList<Turn> turns,  CalendarDate saidOn,  DateTime createdAt,  DateTime updatedAt,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isFavorite,  bool isPrivate,  IList<TagName> tags)?  $default,) {final _that = this;
 switch (_that) {
 case _Quote() when $default != null:
 return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedAt,_that.situation,_that.place,_that.isFavorite,_that.isPrivate,_that.tags);case _:
@@ -221,7 +221,7 @@ return $default(_that.id,_that.turns,_that.saidOn,_that.createdAt,_that.updatedA
 
 
 class _Quote extends Quote {
-  const _Quote({required this.id, required this.turns, required this.saidOn, required this.createdAt, required this.updatedAt, this.situation = const None(), this.place = const None(), this.isFavorite = false, this.isPrivate = false,  List<TagName> tags = const []}): _tags = tags,super._();
+  const _Quote({required this.id, required this.turns, required this.saidOn, required this.createdAt, required this.updatedAt, this.situation = const None(), this.place = const None(), this.isFavorite = false, this.isPrivate = false, this.tags = const IListConst<TagName>([])}): super._();
   
 
 @override final  UniqueId id;
@@ -233,13 +233,7 @@ class _Quote extends Quote {
 @override@JsonKey() final  Option<PlaceLabel> place;
 @override@JsonKey() final  bool isFavorite;
 @override@JsonKey() final  bool isPrivate;
- final  List<TagName> _tags;
-@override@JsonKey() List<TagName> get tags {
-  if (_tags is EqualUnmodifiableListView) return _tags;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_tags);
-}
-
+@override@JsonKey() final  IList<TagName> tags;
 
 /// Create a copy of Quote
 /// with the given fields replaced by the non-null parameter values.
@@ -251,13 +245,13 @@ _$QuoteCopyWith<_Quote> get copyWith => __$QuoteCopyWithImpl<_Quote>(this, _$ide
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Quote&&(identical(other.id, id) || other.id == id)&&(identical(other.turns, turns) || other.turns == turns)&&(identical(other.saidOn, saidOn) || other.saidOn == saidOn)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.situation, situation) || other.situation == situation)&&(identical(other.place, place) || other.place == place)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&(identical(other.isPrivate, isPrivate) || other.isPrivate == isPrivate)&&const DeepCollectionEquality().equals(other.tags, _tags));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Quote&&(identical(other.id, id) || other.id == id)&&(identical(other.turns, turns) || other.turns == turns)&&(identical(other.saidOn, saidOn) || other.saidOn == saidOn)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.situation, situation) || other.situation == situation)&&(identical(other.place, place) || other.place == place)&&(identical(other.isFavorite, isFavorite) || other.isFavorite == isFavorite)&&(identical(other.isPrivate, isPrivate) || other.isPrivate == isPrivate)&&const DeepCollectionEquality().equals(other.tags, tags));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,turns,saidOn,createdAt,updatedAt,situation,place,isFavorite,isPrivate,const DeepCollectionEquality().hash(_tags));
+    return Object.hash(runtimeType,id,turns,saidOn,createdAt,updatedAt,situation,place,isFavorite,isPrivate,const DeepCollectionEquality().hash(tags));
 }
 
 @override
@@ -273,7 +267,7 @@ abstract mixin class _$QuoteCopyWith<$Res> implements $QuoteCopyWith<$Res> {
   factory _$QuoteCopyWith(_Quote value, $Res Function(_Quote) _then) = __$QuoteCopyWithImpl;
 @override @useResult
 $Res call({
- UniqueId id, NonEmptyList<Turn> turns, CalendarDate saidOn, DateTime createdAt, DateTime updatedAt, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isFavorite, bool isPrivate, List<TagName> tags
+ UniqueId id, NonEmptyList<Turn> turns, CalendarDate saidOn, DateTime createdAt, DateTime updatedAt, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isFavorite, bool isPrivate, IList<TagName> tags
 });
 
 
@@ -301,8 +295,8 @@ as DateTime,situation: null == situation ? _self.situation : situation // ignore
 as Option<QuoteSituation>,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as Option<PlaceLabel>,isFavorite: null == isFavorite ? _self.isFavorite : isFavorite // ignore: cast_nullable_to_non_nullable
 as bool,isPrivate: null == isPrivate ? _self.isPrivate : isPrivate // ignore: cast_nullable_to_non_nullable
-as bool,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
-as List<TagName>,
+as bool,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as IList<TagName>,
   ));
 }
 

@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -59,13 +60,13 @@ abstract class AppShortcut with _$AppShortcut {
 abstract class ShortcutSet with _$ShortcutSet {
   const new _();
 
-  const factory _internal(List<AppShortcut> shortcuts) = _ShortcutSet;
+  const factory _internal(IList<AppShortcut> shortcuts) = _ShortcutSet;
 
   /// How many shortcuts iOS and Android both show.
   static const int maxShortcuts = 4;
 
   /// No shortcuts (clears the published ones).
-  static const ShortcutSet empty = ShortcutSet._internal([]);
+  static const ShortcutSet empty = ShortcutSet._internal(IListConst([]));
 
   /// Validates count and id uniqueness.
   static Either<ValueFailure<int>, ShortcutSet> create(
@@ -81,7 +82,7 @@ abstract class ShortcutSet with _$ShortcutSet {
     }
     final ids = shortcuts.map((s) => s.id).toSet();
     return ids.length == shortcuts.length
-        ? right(ShortcutSet._internal(List.unmodifiable(shortcuts)))
+        ? right(ShortcutSet._internal(shortcuts.lock))
         : left(ValueFailure.invalidFormat(failedValue: shortcuts.length));
   }
 }

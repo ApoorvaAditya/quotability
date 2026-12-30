@@ -26,6 +26,7 @@ Short records of the decisions this template is built on: what the situation was
 | 20 | [A saved person is a set of names](0020-a-saved-person-is-a-set-of-names.md) |
 | 21 | [The deck is home](0021-the-deck-is-home.md) |
 | 22 | [Every design value is a theme token](0022-every-design-value-is-a-theme-token.md) |
+| 23 | [Collections in value types are immutable types](0023-collections-in-value-types-are-immutable-types.md) |
 
 ## Adding one
 

@@ -97,7 +97,7 @@ class QuoteScript extends HookWidget {
   /// For each line, whether it sits on the end side: the first speaker on
   /// the start side, the next on the end, and so on, each speaker keeping
   /// their side. A line with nobody named stays with the line before it.
-  static List<bool> _sidesOf(List<Turn> turns) {
+  static List<bool> _sidesOf(Iterable<Turn> turns) {
     final order = <SearchText>[];
     final sides = <bool>[];
     for (final turn in turns) {

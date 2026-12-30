@@ -26,7 +26,7 @@ class SaveNameAsPerson implements UseCase<PeopleFailure, Person, PersonName> {
       case Left(:final value):
         return left(value);
       case Right(value: final people):
-        final existing = PeopleDirectory(people).personCalled(params.value);
+        final existing = PeopleDirectory.of(people).personCalled(params.value);
         if (existing case Some(value: final person)) return right(person);
         final now = _clock.now();
         final person = Person(

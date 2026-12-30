@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:app_responsive/app_responsive.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart' show None, Option, Some;
@@ -77,7 +78,7 @@ class QuotePageView extends StatelessWidget {
         },
       );
 
-  Option<int> _indexOf(List<Quote> quotes) => id.flatMap(
+  Option<int> _indexOf(IList<Quote> quotes) => id.flatMap(
     (id) => switch (quotes.indexWhere((q) => q.id == id)) {
       -1 => const None(),
       final index => Some(index),
@@ -89,7 +90,7 @@ class QuotePageView extends StatelessWidget {
 class _Pages extends HookWidget {
   const new({required this.quotes, required this.start, required this.people});
 
-  final List<Quote> quotes;
+  final IList<Quote> quotes;
   final int start;
   final PeopleDirectory people;
 

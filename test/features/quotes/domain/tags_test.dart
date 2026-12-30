@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:quotability/features/quotes/application/add_quote.dart';
@@ -47,7 +48,7 @@ void main() {
       situation: Some(situationOf('Lunch')),
       place: Some(placeOf('Park')),
       isPrivate: true,
-      tags: [tagOf('new')],
+      tags: [tagOf('new')].lock,
     );
     final edited = edit.applyTo(original);
     expect(edited.id, original.id);

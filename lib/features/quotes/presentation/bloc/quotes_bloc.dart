@@ -53,7 +53,7 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
     }
     final result = await _getQuotes(const NoParams());
     // People only colour the list: without them it still shows the quotes.
-    final people = PeopleDirectory(
+    final people = PeopleDirectory.of(
       (await _getPeople(const NoParams())).getOrElse((_) => const []),
     );
     emit(
@@ -95,7 +95,7 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
   }
 
   List<Quote> get _quotes => switch (state) {
-    QuotesLoaded(:final quotes) => quotes.items,
+    QuotesLoaded(:final quotes) => quotes.items.unlockView,
     QuotesInitial() ||
     QuotesLoading() ||
     QuotesEmpty() ||

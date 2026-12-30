@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NewQuote {
 
- NonEmptyList<Turn> get turns; CalendarDate get saidOn; Option<QuoteSituation> get situation; Option<PlaceLabel> get place; bool get isPrivate; List<TagName> get tags;
+ NonEmptyList<Turn> get turns; CalendarDate get saidOn; Option<QuoteSituation> get situation; Option<PlaceLabel> get place; bool get isPrivate; IList<TagName> get tags;
 /// Create a copy of NewQuote
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -51,7 +51,7 @@ abstract mixin class $NewQuoteCopyWith<$Res>  {
   factory $NewQuoteCopyWith(NewQuote value, $Res Function(NewQuote) _then) = _$NewQuoteCopyWithImpl;
 @useResult
 $Res call({
- NonEmptyList<Turn> turns, CalendarDate saidOn, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isPrivate, List<TagName> tags
+ NonEmptyList<Turn> turns, CalendarDate saidOn, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isPrivate, IList<TagName> tags
 });
 
 
@@ -76,7 +76,7 @@ as CalendarDate,situation: null == situation ? _self.situation : situation // ig
 as Option<QuoteSituation>,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as Option<PlaceLabel>,isPrivate: null == isPrivate ? _self.isPrivate : isPrivate // ignore: cast_nullable_to_non_nullable
 as bool,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
-as List<TagName>,
+as IList<TagName>,
   ));
 }
 
@@ -161,7 +161,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate,  List<TagName> tags)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate,  IList<TagName> tags)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NewQuote() when $default != null:
 return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPrivate,_that.tags);case _:
@@ -182,7 +182,7 @@ return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPri
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate,  List<TagName> tags)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate,  IList<TagName> tags)  $default,) {final _that = this;
 switch (_that) {
 case _NewQuote():
 return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPrivate,_that.tags);case _:
@@ -202,7 +202,7 @@ return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPri
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate,  List<TagName> tags)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( NonEmptyList<Turn> turns,  CalendarDate saidOn,  Option<QuoteSituation> situation,  Option<PlaceLabel> place,  bool isPrivate,  IList<TagName> tags)?  $default,) {final _that = this;
 switch (_that) {
 case _NewQuote() when $default != null:
 return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPrivate,_that.tags);case _:
@@ -217,7 +217,7 @@ return $default(_that.turns,_that.saidOn,_that.situation,_that.place,_that.isPri
 
 
 class _NewQuote extends NewQuote {
-  const _NewQuote({required this.turns, required this.saidOn, this.situation = const None(), this.place = const None(), this.isPrivate = false,  List<TagName> tags = const []}): _tags = tags,super._();
+  const _NewQuote({required this.turns, required this.saidOn, this.situation = const None(), this.place = const None(), this.isPrivate = false, this.tags = const IListConst<TagName>([])}): super._();
   
 
 @override final  NonEmptyList<Turn> turns;
@@ -225,13 +225,7 @@ class _NewQuote extends NewQuote {
 @override@JsonKey() final  Option<QuoteSituation> situation;
 @override@JsonKey() final  Option<PlaceLabel> place;
 @override@JsonKey() final  bool isPrivate;
- final  List<TagName> _tags;
-@override@JsonKey() List<TagName> get tags {
-  if (_tags is EqualUnmodifiableListView) return _tags;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_tags);
-}
-
+@override@JsonKey() final  IList<TagName> tags;
 
 /// Create a copy of NewQuote
 /// with the given fields replaced by the non-null parameter values.
@@ -243,13 +237,13 @@ _$NewQuoteCopyWith<_NewQuote> get copyWith => __$NewQuoteCopyWithImpl<_NewQuote>
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NewQuote&&(identical(other.turns, turns) || other.turns == turns)&&(identical(other.saidOn, saidOn) || other.saidOn == saidOn)&&(identical(other.situation, situation) || other.situation == situation)&&(identical(other.place, place) || other.place == place)&&(identical(other.isPrivate, isPrivate) || other.isPrivate == isPrivate)&&const DeepCollectionEquality().equals(other.tags, _tags));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NewQuote&&(identical(other.turns, turns) || other.turns == turns)&&(identical(other.saidOn, saidOn) || other.saidOn == saidOn)&&(identical(other.situation, situation) || other.situation == situation)&&(identical(other.place, place) || other.place == place)&&(identical(other.isPrivate, isPrivate) || other.isPrivate == isPrivate)&&const DeepCollectionEquality().equals(other.tags, tags));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,turns,saidOn,situation,place,isPrivate,const DeepCollectionEquality().hash(_tags));
+    return Object.hash(runtimeType,turns,saidOn,situation,place,isPrivate,const DeepCollectionEquality().hash(tags));
 }
 
 @override
@@ -265,7 +259,7 @@ abstract mixin class _$NewQuoteCopyWith<$Res> implements $NewQuoteCopyWith<$Res>
   factory _$NewQuoteCopyWith(_NewQuote value, $Res Function(_NewQuote) _then) = __$NewQuoteCopyWithImpl;
 @override @useResult
 $Res call({
- NonEmptyList<Turn> turns, CalendarDate saidOn, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isPrivate, List<TagName> tags
+ NonEmptyList<Turn> turns, CalendarDate saidOn, Option<QuoteSituation> situation, Option<PlaceLabel> place, bool isPrivate, IList<TagName> tags
 });
 
 
@@ -289,8 +283,8 @@ as NonEmptyList<Turn>,saidOn: null == saidOn ? _self.saidOn : saidOn // ignore: 
 as CalendarDate,situation: null == situation ? _self.situation : situation // ignore: cast_nullable_to_non_nullable
 as Option<QuoteSituation>,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as Option<PlaceLabel>,isPrivate: null == isPrivate ? _self.isPrivate : isPrivate // ignore: cast_nullable_to_non_nullable
-as bool,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
-as List<TagName>,
+as bool,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as IList<TagName>,
   ));
 }
 

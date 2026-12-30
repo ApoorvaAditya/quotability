@@ -119,7 +119,9 @@ void main() {
         ).isLeft(),
         isTrue,
       );
-      expect(() => make().items.clear(), throwsUnsupportedError);
+      final config = make();
+      expect(config.items.clear(), isEmpty);
+      expect(config.items, isNotEmpty, reason: 'clearing gives a new list');
     });
   });
 

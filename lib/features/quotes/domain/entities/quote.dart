@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:quotability/features/quotes/domain/entities/turn.dart';
@@ -24,7 +25,7 @@ abstract class Quote with _$Quote {
     @Default(None()) Option<PlaceLabel> place,
     @Default(false) bool isFavorite,
     @Default(false) bool isPrivate,
-    @Default([]) List<TagName> tags,
+    @Default(IListConst<TagName>([])) IList<TagName> tags,
   }) = _Quote;
 
   const new _();

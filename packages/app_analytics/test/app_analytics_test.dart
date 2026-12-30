@@ -90,10 +90,8 @@ void main() {
       ).getOrElse((f) => fail('$f'));
       source[name('b')] = text('2');
       expect(event.parameters, hasLength(1));
-      expect(
-        () => event.parameters[name('c')] = text('3'),
-        throwsUnsupportedError,
-      );
+      expect(event.parameters.add(name('c'), text('3')).length, 2);
+      expect(event.parameters, hasLength(1));
     });
   });
 

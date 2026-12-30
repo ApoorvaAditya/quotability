@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:app_core/testing.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
@@ -43,7 +44,7 @@ void main() {
       saidOn: dayOf('2026-12-29'),
       place: Some(placeOf('Chicago')),
       isPrivate: true,
-      tags: [tagOf('family')],
+      tags: [tagOf('family')].lock,
     );
 
     test('saves a quote with a new id and the time it was saved', () async {

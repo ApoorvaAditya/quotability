@@ -87,10 +87,12 @@ void main() {
       );
     });
 
-    test('is unmodifiable and compares by value', () {
+    test('is immutable and compares by value', () {
       final a = policy();
-      expect(() => a.hosts.add('evil.com'), throwsUnsupportedError);
+      expect(a.hosts.add('evil.com'), contains('evil.com'));
+      expect(a.hosts, isNot(contains('evil.com')));
       expect(a, policy());
+      expect(a.hashCode, policy().hashCode);
     });
   });
 

@@ -105,7 +105,7 @@ void main() {
         Scaffold(
           body: QuoteRow(
             quote: quote,
-            people: PeopleDirectory([priya]),
+            people: PeopleDirectory.of([priya]),
             onSpeakerPressed: opened.add,
           ),
         ),
@@ -119,7 +119,7 @@ void main() {
     ) async {
       await tester.pumpApp(
         Scaffold(
-          body: QuoteRow(quote: quote, people: PeopleDirectory([priya])),
+          body: QuoteRow(quote: quote, people: PeopleDirectory.of([priya])),
         ),
       );
       expect(find.byType(InkWell), findsNothing);

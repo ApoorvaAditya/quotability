@@ -75,7 +75,9 @@ void main() {
         reason: 'duplicate ids',
       );
       expect(ShortcutSet.empty.shortcuts, isEmpty);
-      expect(() => set(four).shortcuts.add(four.first), throwsUnsupportedError);
+      final published = set(four);
+      expect(published.shortcuts.add(four.first), hasLength(5));
+      expect(published.shortcuts, hasLength(4), reason: 'adding gives a copy');
     });
   });
 

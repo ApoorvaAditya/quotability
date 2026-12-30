@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart' show Some;
@@ -201,7 +202,7 @@ void main() {
                   turns: [turnOf('Words', speaker: 'Priya', saidTo: 'Kim')],
                 ),
               ),
-              knownTags: [tagOf('family'), tagOf('work')],
+              knownTags: [tagOf('family'), tagOf('work')].lock,
             ),
           ),
         ]) {
@@ -228,11 +229,11 @@ void main() {
 
         final priya = personOf(1, 'Priya', aliases: ['Pri']);
         final peopleState = PeopleState.ready(
-          people: [priya, personOf(2, 'Pirya')],
+          people: [priya, personOf(2, 'Pirya')].lock,
           quotes: [
             quoteOf(1, turns: [turnOf('Words', speaker: 'Priya')]),
             quoteOf(2, turns: [turnOf('More', speaker: 'Dad')]),
-          ],
+          ].lock,
         );
 
         for (final (name, view) in [
@@ -278,7 +279,7 @@ void main() {
               position: 0,
               saved: 3,
               today: dayOf('2026-12-29'),
-              people: PeopleDirectory([priya]),
+              people: PeopleDirectory.of([priya]),
             ),
           ),
           ('empty', const DeckState.empty(saved: 0)),
@@ -321,8 +322,8 @@ void main() {
             bloc,
             const Stream<QuotePageState>.empty(),
             initialState: QuotePageState.ready(
-              quotes: [quote],
-              people: PeopleDirectory([priya]),
+              quotes: [quote].lock,
+              people: PeopleDirectory.of([priya]),
             ),
           );
           await _pump(

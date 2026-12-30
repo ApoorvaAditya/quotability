@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
@@ -30,8 +31,8 @@ void main() {
   ];
   PeopleState ready({Option<PeopleFailure> problem = const None()}) =>
       PeopleState.ready(
-        people: [mom, pirya, priya],
-        quotes: quotes,
+        people: [mom, pirya, priya].lock,
+        quotes: quotes.lock,
         problem: problem,
       );
 
@@ -74,7 +75,10 @@ void main() {
     });
 
     testWidgets('says who shows up here when there is nobody', (tester) async {
-      await pump(tester, const PeopleState.ready(people: [], quotes: []));
+      await pump(
+        tester,
+        const PeopleState.ready(people: IListConst([]), quotes: IListConst([])),
+      );
       expect(find.textContaining('Nobody yet'), findsOneWidget);
     });
 
@@ -90,7 +94,10 @@ void main() {
     });
 
     testWidgets('only the unsaved names when nobody is saved', (tester) async {
-      await pump(tester, PeopleState.ready(people: const [], quotes: quotes));
+      await pump(
+        tester,
+        PeopleState.ready(people: const IListConst([]), quotes: quotes.lock),
+      );
       expect(find.text('Saved'), findsNothing);
       expect(find.text('Dad'), findsOneWidget);
     });
@@ -98,7 +105,10 @@ void main() {
     testWidgets('only the saved people when every name is saved', (
       tester,
     ) async {
-      await pump(tester, PeopleState.ready(people: [priya], quotes: const []));
+      await pump(
+        tester,
+        PeopleState.ready(people: [priya].lock, quotes: const IListConst([])),
+      );
       expect(find.text('Not saved yet'), findsNothing);
       expect(find.text('Priya'), findsOneWidget);
     });
@@ -283,7 +293,10 @@ void main() {
     });
 
     testWidgets('cannot merge when nobody else is saved', (tester) async {
-      await pump(tester, PeopleState.ready(people: [priya], quotes: quotes));
+      await pump(
+        tester,
+        PeopleState.ready(people: [priya].lock, quotes: quotes.lock),
+      );
       await tester.tap(find.byTooltip('Merge with someone'));
       await tester.pumpAndSettle();
       expect(find.text('Who is the same person?'), findsNothing);
