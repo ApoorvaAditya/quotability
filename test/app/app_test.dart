@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:quotability/app/app.dart';
 import 'package:quotability/di/injection.dart';
-import 'package:quotability/features/quotes/presentation/bloc/quotes_bloc.dart';
+import 'package:quotability/features/deck/presentation/bloc/deck_bloc.dart';
 import 'package:quotability/features/settings/domain/entities/app_settings.dart';
 import 'package:quotability/features/settings/domain/value_objects/theme_preference.dart';
 import 'package:quotability/features/settings/presentation/bloc/settings_bloc.dart';
@@ -15,8 +15,7 @@ import 'package:quotability/infrastructure/session/no_session_status.dart';
 
 import '../features/settings/helpers.dart';
 
-class _MockQuotesBloc extends MockBloc<QuotesEvent, QuotesState>
-    implements QuotesBloc;
+class _MockDeckBloc extends MockBloc<DeckEvent, DeckState> implements DeckBloc;
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
@@ -45,11 +44,11 @@ void main() {
   setUp(() {
     session = _Session();
     addTearDown(session.controller.close);
-    final quotesBloc = _MockQuotesBloc();
-    when(() => quotesBloc.state).thenReturn(const QuotesState.loading());
+    final deckBloc = _MockDeckBloc();
+    when(() => deckBloc.state).thenReturn(const DeckState.loading());
     settingsBloc = _MockSettingsBloc();
     getIt
-      ..registerFactory<QuotesBloc>(() => quotesBloc)
+      ..registerFactory<DeckBloc>(() => deckBloc)
       ..registerFactory<SettingsBloc>(() => settingsBloc)
       ..registerSingleton<SessionStatus>(const NoSessionStatus())
       ..registerSingleton<AuthRoutePolicy>(AuthRoutePolicy.open);
@@ -68,13 +67,13 @@ void main() {
     tester,
   ) async {
     var created = 0;
-    await getIt.unregister<QuotesBloc>();
+    await getIt.unregister<DeckBloc>();
     await getIt.unregister<SessionStatus>();
     getIt
-      ..registerFactory<QuotesBloc>(() {
+      ..registerFactory<DeckBloc>(() {
         created++;
-        final bloc = _MockQuotesBloc();
-        when(() => bloc.state).thenReturn(const QuotesState.loading());
+        final bloc = _MockDeckBloc();
+        when(() => bloc.state).thenReturn(const DeckState.loading());
         return bloc;
       })
       ..registerSingleton<SessionStatus>(session);

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:quotability/design_system/adaptive_buttons.dart';
-import 'package:quotability/features/quotes/presentation/routes/quotes_route.dart';
+import 'package:quotability/features/deck/presentation/routes/deck_route.dart';
 import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/theme/theme_context.dart';
 
@@ -30,7 +30,7 @@ class NotFoundPage extends StatelessWidget {
                 SizedBox(height: context.spacing.md),
                 AdaptiveButton(
                   label: l10n.goHomeButtonLabel,
-                  onPressed: () => const QuotesRoute().go(context),
+                  onPressed: () => const DeckRoute().go(context),
                 ),
               ],
             ),

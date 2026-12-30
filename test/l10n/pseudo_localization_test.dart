@@ -7,7 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart' show Some;
 import 'package:material_ui/material_ui.dart';
 import 'package:quotability/app/not_found_page.dart';
+import 'package:quotability/features/deck/domain/failures/deck_failure.dart';
+import 'package:quotability/features/deck/presentation/bloc/deck_bloc.dart';
+import 'package:quotability/features/deck/presentation/pages/deck_view.dart';
 import 'package:quotability/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:quotability/features/people/domain/entities/people_directory.dart';
 import 'package:quotability/features/people/presentation/bloc/people_bloc.dart';
 import 'package:quotability/features/people/presentation/pages/people_view.dart';
 import 'package:quotability/features/people/presentation/pages/person_view.dart';
@@ -26,6 +30,8 @@ import 'package:quotability/theme/app_theme.dart';
 import '../../tool/pseudo_localizations.dart';
 import '../helpers/fixtures.dart';
 import '../helpers/pseudo.dart';
+
+class _MockDeckBloc extends MockBloc<DeckEvent, DeckState> implements DeckBloc;
 
 class _MockPeopleBloc extends MockBloc<PeopleEvent, PeopleState>
     implements PeopleBloc;
@@ -219,6 +225,54 @@ void main() {
             await _pump(
               tester,
               BlocProvider<PeopleBloc>.value(value: bloc, child: view),
+              scale: 2,
+              direction: direction,
+            );
+            expect(tester.takeException(), isNull, reason: 'no overflow');
+            expect(_unlocalized(tester), isEmpty);
+          });
+        }
+
+        for (final (name, state) in [
+          (
+            'ready',
+            DeckState.ready(
+              cards: NonEmptyList.of(
+                quoteOf(
+                  1,
+                  saidOn: '2025-12-29',
+                  place: 'Kitchen',
+                  situation: 'At dinner',
+                  isFavorite: true,
+                  turns: [
+                    turnOf('Words', speaker: 'Priya', verb: 'yelled'),
+                    turnOf('Reply', speaker: 'Kim', saidTo: 'Priya'),
+                  ],
+                ),
+                [quoteOf(2), quoteOf(3)],
+              ),
+              position: 0,
+              saved: 3,
+              today: dayOf('2026-12-29'),
+              people: PeopleDirectory([priya]),
+            ),
+          ),
+          ('empty', const DeckState.empty(saved: 0)),
+          ('error', const DeckState.error(DeckFailure.storage())),
+        ]) {
+          testWidgets('DeckView ($name)', (tester) async {
+            final bloc = _MockDeckBloc();
+            whenListen(
+              bloc,
+              const Stream<DeckState>.empty(),
+              initialState: state,
+            );
+            await _pump(
+              tester,
+              BlocProvider<DeckBloc>.value(
+                value: bloc,
+                child: const DeckView(),
+              ),
               scale: 2,
               direction: direction,
             );

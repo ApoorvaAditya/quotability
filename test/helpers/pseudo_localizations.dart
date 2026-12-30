@@ -440,4 +440,26 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get colorForest => pseudoLocalize(super.colorForest);
+
+  @override
+  String deckSearchButton(int count) =>
+      pseudoLocalize(super.deckSearchButton(count));
+
+  @override
+  String deckYearsAgo(int count) => pseudoLocalize(super.deckYearsAgo(count));
+
+  @override
+  String get deckEmpty => pseudoLocalize(super.deckEmpty);
+
+  @override
+  String get deckHint => pseudoLocalize(super.deckHint);
+
+  @override
+  String get deckNextAction => pseudoLocalize(super.deckNextAction);
+
+  @override
+  String get deckShuffleAction => pseudoLocalize(super.deckShuffleAction);
+
+  @override
+  String get deckErrorStorage => pseudoLocalize(super.deckErrorStorage);
 }

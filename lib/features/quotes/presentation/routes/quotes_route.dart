@@ -5,12 +5,9 @@ import 'package:quotability/features/quotes/presentation/pages/quotes_page.dart'
 
 part 'quotes_route.g.dart';
 
-/// The home screen: every saved quote. Register `$quotesRoute` in
-/// `app/app_router.dart`.
-@TypedGoRoute<QuotesRoute>(
-  path: '/',
-  routes: [TypedGoRoute<AddQuoteRoute>(path: 'new')],
-)
+/// Every saved quote, with search; opened from the deck's search field.
+/// Register `$quotesRoute` and `$addQuoteRoute` in `app/app_router.dart`.
+@TypedGoRoute<QuotesRoute>(path: '/quotes')
 class QuotesRoute extends GoRouteData with $QuotesRoute {
   /// Creates the route.
   const new();
@@ -19,8 +16,9 @@ class QuotesRoute extends GoRouteData with $QuotesRoute {
   Widget build(BuildContext context, GoRouterState state) => const QuotesPage();
 }
 
-/// Quick capture of a new quote, above the list (`/new`, so a shortcut can
-/// open it directly later).
+/// Quick capture of a new quote, over whatever is open (`/new`, so a
+/// shortcut can open it directly later).
+@TypedGoRoute<AddQuoteRoute>(path: '/new')
 class AddQuoteRoute extends GoRouteData with $AddQuoteRoute {
   /// Creates the route.
   const new();
