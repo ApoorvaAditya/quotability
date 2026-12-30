@@ -9,6 +9,9 @@ import 'package:mocktail/mocktail.dart';
 import 'package:quotability/app/app_router.dart';
 import 'package:quotability/app/not_found_page.dart';
 import 'package:quotability/di/injection.dart';
+import 'package:quotability/features/deck/presentation/bloc/deck_bloc.dart';
+import 'package:quotability/features/deck/presentation/pages/deck_view.dart';
+import 'package:quotability/features/deck/presentation/routes/deck_route.dart';
 import 'package:quotability/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:quotability/features/quotes/presentation/bloc/add_quote_bloc.dart';
 import 'package:quotability/features/quotes/presentation/bloc/quotes_bloc.dart';
@@ -21,6 +24,8 @@ import 'package:quotability/features/settings/presentation/pages/settings_page.d
 import 'package:quotability/infrastructure/session/no_session_status.dart';
 import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/theme/app_theme.dart';
+
+class _MockDeckBloc extends MockBloc<DeckEvent, DeckState> implements DeckBloc;
 
 class _MockQuotesBloc extends MockBloc<QuotesEvent, QuotesState>
     implements QuotesBloc;
@@ -43,7 +48,10 @@ void main() {
         .thenReturn(const SettingsState.ready(AppSettings.defaults));
     final bloc = _MockQuotesBloc();
     when(() => bloc.state).thenReturn(const QuotesState.loading());
+    final deck = _MockDeckBloc();
+    when(() => deck.state).thenReturn(const DeckState.loading());
     getIt
+      ..registerFactory<DeckBloc>(() => deck)
       ..registerFactory<QuotesBloc>(() => bloc)
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
@@ -75,13 +83,19 @@ void main() {
     );
   }
 
-  test('QuotesRoute is the root and AddQuoteRoute is below it', () {
-    expect(const QuotesRoute().location, '/');
+  test('the deck is the root, with the list and capture beside it', () {
+    expect(const DeckRoute().location, '/');
+    expect(const QuotesRoute().location, '/quotes');
     expect(const AddQuoteRoute().location, '/new');
   });
 
-  testWidgets('starts on the quotes screen', (tester) async {
+  testWidgets('starts on the deck', (tester) async {
     await pumpRouter(tester);
+    expect(find.byType(DeckView), findsOneWidget);
+  });
+
+  testWidgets('/quotes opens the list', (tester) async {
+    await pumpRouter(tester, initialLocation: '/quotes');
     expect(find.byType(QuotesView), findsOneWidget);
   });
 
@@ -95,10 +109,10 @@ void main() {
     // Not pumpAndSettle: the loading spinner animates forever.
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(QuotesView), findsOneWidget);
+    expect(find.byType(DeckView), findsOneWidget);
   });
 
-  testWidgets('/new opens quick capture above the list', (tester) async {
+  testWidgets('/new opens quick capture', (tester) async {
     final addBloc = _MockAddQuoteBloc();
     when(() => addBloc.state).thenReturn(const AddQuoteState());
     getIt

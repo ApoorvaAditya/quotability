@@ -130,5 +130,12 @@
   "colorPlum": "Ciruela",
   "colorOrange": "Naranja",
   "colorSky": "Cielo",
-  "colorForest": "Bosque"
+  "colorForest": "Bosque",
+  "deckSearchButton": "{count, plural, =0{Busca en tus citas} =1{Buscar en 1 cita} other{Buscar en {count} citas}}",
+  "deckYearsAgo": "{count, plural, =1{Hoy hace un año} other{Hoy hace {count} años}}",
+  "deckEmpty": "Hoy alguien va a decir algo bueno.",
+  "deckHint": "Tira hacia abajo para barajar · desliza para la siguiente",
+  "deckNextAction": "Siguiente cita",
+  "deckShuffleAction": "Barajar",
+  "deckErrorStorage": "No se pudo acceder a tus citas. Inténtalo de nuevo."
 }

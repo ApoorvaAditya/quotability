@@ -8,8 +8,8 @@ import 'package:quotability/bootstrap.dart';
 import 'package:quotability/features/quotes/presentation/widgets/quote_row.dart';
 
 /// Registers the end-to-end flow: start the real app (real DI, real storage),
-/// change theme and language in settings, save, find and delete a quote,
-/// restore.
+/// change theme and language in settings, save a quote from the deck, find
+/// it in the list and delete it, restore.
 ///
 /// Shared by the device run (`integration_test/app_test.dart`) and the
 /// headless run (`test/e2e/app_flow_headless_test.dart`). The binding must
@@ -75,6 +75,12 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
       );
       await tester.pump();
       await tester.pressButton('Save');
+      // Back on the deck; its search field opens the list of every quote.
+      await tester.pumpUntil(
+        () => find.text('What was said').evaluate().isEmpty,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Search'));
       await tester.pumpUntilFound(card);
       await tester.pumpAndSettle();
 
@@ -87,6 +93,8 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
       await tester.tap(find.text('Delete'));
       await tester.pumpUntil(() => card.evaluate().isEmpty);
       expect(card, findsNothing);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
 
       // Leave the device as we found it: follow the system again.
       await tester.pressButton('Open settings');

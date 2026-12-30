@@ -880,6 +880,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forest'**
   String get colorForest;
+
+  /// The search field on the deck that opens the list of every quote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Search your quotes} =1{Search 1 quote} other{Search {count} quotes}}'**
+  String deckSearchButton(int count);
+
+  /// Above a card said on this day in an earlier year.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One year ago today} other{{count} years ago today}}'**
+  String deckYearsAgo(int count);
+
+  /// The deck when nothing is saved yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody\'s going to say something good today.'**
+  String get deckEmpty;
+
+  /// Under the deck: the two gestures.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull down to shuffle · swipe for the next'**
+  String get deckHint;
+
+  /// Screen reader action on the card in front.
+  ///
+  /// In en, this message translates to:
+  /// **'Next quote'**
+  String get deckNextAction;
+
+  /// Screen reader action and button that deals the deck again.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get deckShuffleAction;
+
+  /// The deck could not be loaded or a change could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your quotes. Please try again.'**
+  String get deckErrorStorage;
 }
 
 class _AppLocalizationsDelegate

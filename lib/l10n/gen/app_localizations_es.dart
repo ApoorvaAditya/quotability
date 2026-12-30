@@ -471,4 +471,44 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get colorForest => 'Bosque';
+
+  @override
+  String deckSearchButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Buscar en $count citas',
+      one: 'Buscar en 1 cita',
+      zero: 'Busca en tus citas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deckYearsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hoy hace $count años',
+      one: 'Hoy hace un año',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deckEmpty => 'Hoy alguien va a decir algo bueno.';
+
+  @override
+  String get deckHint =>
+      'Tira hacia abajo para barajar · desliza para la siguiente';
+
+  @override
+  String get deckNextAction => 'Siguiente cita';
+
+  @override
+  String get deckShuffleAction => 'Barajar';
+
+  @override
+  String get deckErrorStorage =>
+      'No se pudo acceder a tus citas. Inténtalo de nuevo.';
 }

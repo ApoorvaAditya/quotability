@@ -13,6 +13,7 @@ void main() {
         AppStorageNamespace.offlineCache: 'offline_cache',
         AppStorageNamespace.quotes: 'quotes',
         AppStorageNamespace.people: 'people',
+        AppStorageNamespace.deckHistory: 'deck_history',
       },
     );
   });
@@ -38,6 +39,7 @@ void main() {
         // Saved before any sign-in; a sign-out must not erase them.
         AppStorageNamespace.quotes: StorageScope.device,
         AppStorageNamespace.people: StorageScope.device,
+        AppStorageNamespace.deckHistory: StorageScope.device,
       },
     );
   });

@@ -4,6 +4,7 @@ import 'package:cupertino_native_better/cupertino_native_better.dart'
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:quotability/app/not_found_page.dart';
+import 'package:quotability/features/deck/presentation/routes/deck_route.dart';
 import 'package:quotability/features/people/presentation/routes/people_route.dart';
 import 'package:quotability/features/quotes/presentation/routes/quotes_route.dart';
 import 'package:quotability/features/settings/presentation/routes/settings_route.dart';
@@ -24,11 +25,17 @@ GoRouter createAppRouter({
   Listenable? refreshListenable,
   String? initialLocation,
 }) => GoRouter(
-  initialLocation: initialLocation ?? const QuotesRoute().location,
+  initialLocation: initialLocation ?? const DeckRoute().location,
   refreshListenable: refreshListenable,
   redirect: (_, state) =>
       policy.redirect(session.state, state.uri).toNullable(),
-  routes: [$quotesRoute, $peopleRoute, $settingsRoute],
+  routes: [
+    $deckRoute,
+    $quotesRoute,
+    $addQuoteRoute,
+    $peopleRoute,
+    $settingsRoute,
+  ],
   errorBuilder: (_, _) => const NotFoundPage(),
   // Keeps native Liquid Glass views below sheets and dialogs pushed on top.
   observers: [CNTabBarRouteObserver()],

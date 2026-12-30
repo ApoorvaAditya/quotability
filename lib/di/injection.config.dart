@@ -15,6 +15,19 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:quotability/config/app_config.dart' as _i507;
+import 'package:quotability/features/deck/application/deck_use_cases.dart'
+    as _i922;
+import 'package:quotability/features/deck/data/datasources/deck_history_local_data_source.dart'
+    as _i964;
+import 'package:quotability/features/deck/data/datasources/deck_history_local_data_source_impl.dart'
+    as _i338;
+import 'package:quotability/features/deck/data/deck_data_module.dart' as _i8;
+import 'package:quotability/features/deck/data/repositories/deck_history_repository_impl.dart'
+    as _i461;
+import 'package:quotability/features/deck/domain/repositories/i_deck_history_repository.dart'
+    as _i136;
+import 'package:quotability/features/deck/presentation/bloc/deck_bloc.dart'
+    as _i324;
 import 'package:quotability/features/offline_data/application/clear_offline_data.dart'
     as _i974;
 import 'package:quotability/features/offline_data/presentation/bloc/offline_data_bloc.dart'
@@ -122,6 +135,7 @@ extension GetItInjectableX on _i174.GetIt {
     final quotesDataModule = _$QuotesDataModule();
     final peopleDataModule = _$PeopleDataModule();
     final dataErasureModule = _$DataErasureModule();
+    final deckDataModule = _$DeckDataModule();
     final networkModule = _$NetworkModule();
     await gh.singletonAsync<_i130.AppInfo>(
       () => appInfoModule.appInfo(),
@@ -210,6 +224,13 @@ extension GetItInjectableX on _i174.GetIt {
       ),
       instanceName: 'user_data_eraser',
     );
+    await gh.singletonAsync<_i130.KeyValueStorage>(
+      () => deckDataModule.deckHistoryKeyValueStorage(
+        gh<_i130.KeyValueStorageFactory>(),
+      ),
+      instanceName: 'deck_history',
+      preResolve: true,
+    );
     gh.lazySingleton<_i463.QuotesLocalDataSource>(
       () => _i237.QuotesLocalDataSourceImpl(
         gh<_i130.KeyValueStorage>(instanceName: 'quotes'),
@@ -278,6 +299,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i485.UpdateQuote>(
       () => _i485.UpdateQuote(gh<_i830.IQuotesRepository>(), gh<_i130.Clock>()),
     );
+    gh.lazySingleton<_i964.DeckHistoryLocalDataSource>(
+      () => _i338.DeckHistoryLocalDataSourceImpl(
+        gh<_i130.KeyValueStorage>(instanceName: 'deck_history'),
+      ),
+    );
     gh.factory<_i974.ClearOfflineData>(
       () => _i974.ClearOfflineData(gh<_i130.OfflineCache>()),
     );
@@ -313,6 +339,18 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.AppLogger>(),
       ),
     );
+    gh.lazySingleton<_i136.IDeckHistoryRepository>(
+      () => _i461.DeckHistoryRepositoryImpl(
+        gh<_i964.DeckHistoryLocalDataSource>(),
+        gh<_i130.AppLogger>(),
+      ),
+    );
+    gh.factory<_i922.MarkQuoteSeen>(
+      () => _i922.MarkQuoteSeen(
+        gh<_i136.IDeckHistoryRepository>(),
+        gh<_i130.Clock>(),
+      ),
+    );
     gh.factory<_i865.SaveNameAsPerson>(
       () => _i865.SaveNameAsPerson(
         gh<_i395.IPeopleRepository>(),
@@ -326,6 +364,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i865.MergePeople>(
       () => _i865.MergePeople(gh<_i395.IPeopleRepository>(), gh<_i130.Clock>()),
+    );
+    gh.factory<_i922.GetDeck>(
+      () => _i922.GetDeck(
+        gh<_i830.IQuotesRepository>(),
+        gh<_i136.IDeckHistoryRepository>(),
+        gh<_i130.Clock>(),
+        gh<_i130.RandomSource>(),
+      ),
     );
     gh.factory<_i865.GetPeople>(
       () => _i865.GetPeople(gh<_i395.IPeopleRepository>()),
@@ -341,6 +387,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i865.UpdatePerson>(),
         gh<_i865.MergePeople>(),
         gh<_i865.DeletePerson>(),
+      ),
+    );
+    gh.factory<_i324.DeckBloc>(
+      () => _i324.DeckBloc(
+        gh<_i922.GetDeck>(),
+        gh<_i922.MarkQuoteSeen>(),
+        gh<_i485.UpdateQuote>(),
+        gh<_i865.GetPeople>(),
       ),
     );
     gh.factory<_i827.AddQuoteBloc>(
@@ -381,5 +435,7 @@ class _$QuotesDataModule extends _i776.QuotesDataModule {}
 class _$PeopleDataModule extends _i562.PeopleDataModule {}
 
 class _$DataErasureModule extends _i15.DataErasureModule {}
+
+class _$DeckDataModule extends _i8.DeckDataModule {}
 
 class _$NetworkModule extends _i152.NetworkModule {}

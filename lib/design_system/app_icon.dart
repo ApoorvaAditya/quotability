@@ -145,4 +145,18 @@ abstract final class AppIcons {
     cupertino: CupertinoIcons.arrow_merge,
     sfSymbol: 'arrow.triangle.merge',
   );
+
+  /// Deal again, in a new order.
+  static const AppIcon shuffle = AppIcon._(
+    material: Icons.shuffle,
+    cupertino: CupertinoIcons.shuffle,
+    sfSymbol: 'shuffle',
+  );
+
+  /// The next one.
+  static const AppIcon next = AppIcon._(
+    material: Icons.arrow_forward,
+    cupertino: CupertinoIcons.arrow_right,
+    sfSymbol: 'arrow.right',
+  );
 }

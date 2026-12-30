@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +8,7 @@ import 'package:quotability/features/people/domain/entities/person.dart';
 import 'package:quotability/features/quotes/domain/entities/quote.dart';
 import 'package:quotability/features/quotes/domain/entities/turn.dart';
 import 'package:quotability/features/quotes/presentation/widgets/attribution.dart';
+import 'package:quotability/features/quotes/presentation/widgets/favorite_stamp.dart';
 import 'package:quotability/features/quotes/presentation/widgets/quote_text.dart';
 import 'package:quotability/features/quotes/presentation/widgets/redacted_text.dart';
 import 'package:quotability/l10n/l10n.dart';
@@ -49,9 +48,6 @@ class QuoteRow extends HookWidget {
 
   /// The size lines are set at in the list.
   static const double lineSize = 22;
-
-  /// How long the star's stamp takes.
-  static const Duration favoriteStamp = Duration(milliseconds: 220);
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +109,7 @@ class QuoteRow extends HookWidget {
           Column(
             children: [
               if (onFavoriteToggled case final VoidCallback onFavorite)
-                _Stamp(
+                FavoriteStamp(
                   isFavorite: quote.isFavorite,
                   child: AdaptiveIconButton(
                     icon: quote.isFavorite
@@ -137,39 +133,6 @@ class QuoteRow extends HookWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Swells [child] briefly each time [isFavorite] changes, not when first
-/// shown; stays still when the device asks for less motion.
-class _Stamp extends HookWidget {
-  const new({required this.isFavorite, required this.child});
-
-  final bool isFavorite;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = useAnimationController(
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : QuoteRow.favoriteStamp,
-    );
-    final previous = usePrevious(isFavorite);
-    useEffect(() {
-      if (previous case final bool was when was != isFavorite) {
-        controller.forward(from: 0);
-      }
-      return null;
-    }, [isFavorite]);
-    return AnimatedBuilder(
-      animation: controller,
-      builder: (_, child) => Transform.scale(
-        scale: 1 + 0.3 * math.sin(math.pi * controller.value),
-        child: child,
-      ),
-      child: child,
     );
   }
 }

@@ -633,5 +633,43 @@
   "colorForest": "Forest",
   "@colorForest": {
     "description": "Colour name."
+  },
+  "deckSearchButton": "{count, plural, =0{Search your quotes} =1{Search 1 quote} other{Search {count} quotes}}",
+  "@deckSearchButton": {
+    "description": "The search field on the deck that opens the list of every quote.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deckYearsAgo": "{count, plural, =1{One year ago today} other{{count} years ago today}}",
+  "@deckYearsAgo": {
+    "description": "Above a card said on this day in an earlier year.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deckEmpty": "Somebody's going to say something good today.",
+  "@deckEmpty": {
+    "description": "The deck when nothing is saved yet."
+  },
+  "deckHint": "Pull down to shuffle · swipe for the next",
+  "@deckHint": {
+    "description": "Under the deck: the two gestures."
+  },
+  "deckNextAction": "Next quote",
+  "@deckNextAction": {
+    "description": "Screen reader action on the card in front."
+  },
+  "deckShuffleAction": "Shuffle",
+  "@deckShuffleAction": {
+    "description": "Screen reader action and button that deals the deck again."
+  },
+  "deckErrorStorage": "Couldn't reach your quotes. Please try again.",
+  "@deckErrorStorage": {
+    "description": "The deck could not be loaded or a change could not be saved."
   }
 }
