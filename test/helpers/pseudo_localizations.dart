@@ -462,4 +462,26 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get deckErrorStorage => pseudoLocalize(super.deckErrorStorage);
+
+  @override
+  String get quoteGone => pseudoLocalize(super.quoteGone);
+
+  @override
+  String get editQuoteTitle => pseudoLocalize(super.editQuoteTitle);
+
+  @override
+  String get addQuoteTagChip => pseudoLocalize(super.addQuoteTagChip);
+
+  @override
+  String get addQuoteTagLabel => pseudoLocalize(super.addQuoteTagLabel);
+
+  @override
+  String addQuoteRemoveTagButton(String tag) =>
+      pseudoLocalize(super.addQuoteRemoveTagButton(tag));
+
+  @override
+  String quoteTag(String tag) => pseudoLocalize(super.quoteTag(tag));
+
+  @override
+  String get quoteEditButton => pseudoLocalize(super.quoteEditButton);
 }

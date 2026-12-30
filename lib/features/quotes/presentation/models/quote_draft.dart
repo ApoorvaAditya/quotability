@@ -2,12 +2,14 @@ import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:quotability/features/quotes/application/add_quote.dart';
+import 'package:quotability/features/quotes/domain/entities/quote.dart';
 import 'package:quotability/features/quotes/domain/entities/turn.dart';
 import 'package:quotability/features/quotes/domain/value_objects/person_name.dart';
 import 'package:quotability/features/quotes/domain/value_objects/place_label.dart';
 import 'package:quotability/features/quotes/domain/value_objects/quote_situation.dart';
 import 'package:quotability/features/quotes/domain/value_objects/quote_words.dart';
 import 'package:quotability/features/quotes/domain/value_objects/speech_verb.dart';
+import 'package:quotability/features/quotes/domain/value_objects/tag_name.dart';
 
 part 'quote_draft.freezed.dart';
 
@@ -26,6 +28,15 @@ abstract class TurnDraft with _$TurnDraft {
 
   const new _();
 
+  /// The line [turn] as a draft, at [key].
+  factory fromTurn(int key, Turn turn) => TurnDraft(
+    key: key,
+    words: turn.words.value,
+    speaker: turn.speaker.map((name) => name.value).getOrElse(() => ''),
+    verb: turn.verb.map((verb) => verb.value).getOrElse(() => ''),
+    saidTo: turn.saidTo.map((name) => name.value).getOrElse(() => ''),
+  );
+
   /// The valid turn, or `None` while the words are missing or a part is too
   /// long. Parts left empty are left out.
   Option<Turn> get turn => QuoteWords.create(words).toOption().flatMap(
@@ -40,7 +51,8 @@ abstract class TurnDraft with _$TurnDraft {
   );
 }
 
-/// The whole add form, as typed.
+/// The whole capture form, as typed: a new quote, or a saved one being
+/// edited.
 @freezed
 abstract class QuoteDraft with _$QuoteDraft {
   /// Creates a draft. Starts with one empty line, said on [saidOn].
@@ -50,9 +62,23 @@ abstract class QuoteDraft with _$QuoteDraft {
     @Default('') String situation,
     @Default('') String place,
     @Default(false) bool isPrivate,
+    @Default([]) List<TagName> tags,
   }) = _QuoteDraft;
 
   const new _();
+
+  /// The saved [quote], ready to edit.
+  factory fromQuote(Quote quote) => QuoteDraft(
+    saidOn: quote.saidOn,
+    turns: [
+      for (final (index, turn) in quote.turns.items.indexed)
+        TurnDraft.fromTurn(index, turn),
+    ],
+    situation: quote.situation.map((value) => value.value).getOrElse(() => ''),
+    place: quote.place.map((value) => value.value).getOrElse(() => ''),
+    isPrivate: quote.isPrivate,
+    tags: quote.tags,
+  );
 
   /// The quote to save, or `None` while any line or detail is not valid.
   /// Saving is only offered when this is `Some`.
@@ -68,6 +94,7 @@ abstract class QuoteDraft with _$QuoteDraft {
                   situation: situation,
                   place: place,
                   isPrivate: isPrivate,
+                  tags: tags,
                 ),
               ),
             ),
@@ -104,6 +131,7 @@ abstract class QuoteDraft with _$QuoteDraft {
 
   /// Whether anything has been typed, so closing would lose it.
   bool get hasText =>
+      tags.isNotEmpty ||
       situation.trim().isNotEmpty ||
       place.trim().isNotEmpty ||
       turns.any(
@@ -114,6 +142,17 @@ abstract class QuoteDraft with _$QuoteDraft {
           t.saidTo,
         ].any((text) => text.trim().isNotEmpty),
       );
+
+  /// The draft with the tag typed as [text], unless it is not a valid tag or
+  /// is already there.
+  QuoteDraft withTag(String text) => TagName.create(text).match(
+    (_) => this,
+    (tag) => tags.any(tag.isSameAs) ? this : copyWith(tags: [...tags, tag]),
+  );
+
+  /// The draft without [tag].
+  QuoteDraft withoutTag(TagName tag) =>
+      copyWith(tags: [...tags.where((t) => t != tag)]);
 
   /// Whether a line can be removed (there is more than one).
   bool get canRemoveTurn => turns.length > 1;

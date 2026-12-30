@@ -170,6 +170,18 @@ void main() {
       expect(find.byType(QuoteRow), findsOneWidget);
     });
 
+    testWidgets('a quote opens on its own page, then the page reloads', (
+      tester,
+    ) async {
+      await pump(tester, ready());
+      await tester.tap(find.text('“The dog is the reason”'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(Key('quote ${quotes.first.id.value}')), findsOneWidget);
+      tester.state<NavigatorState>(find.byType(Navigator).last).pop();
+      await tester.pumpAndSettle();
+      verify(() => bloc.add(const PeopleEvent.started())).called(1);
+    });
+
     testWidgets('someone who said nothing yet has no list', (tester) async {
       await pump(tester, ready(), id: Some(pirya.id));
       expect(find.text('No lines yet'), findsOneWidget);

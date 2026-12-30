@@ -159,6 +159,19 @@ void main() {
     verify(() => bloc.add(const DeckEvent.next())).called(1);
   });
 
+  testWidgets('a tap opens the quote, and the deck deals again after', (
+    tester,
+  ) async {
+    await pump(tester, ready());
+    await tester.tap(find.text('“First words”'));
+    await tester.pump(kDoubleTapTimeout * 2);
+    await tester.pumpAndSettle();
+    expect(find.byKey(Key('quote ${one.id.value}')), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+    verify(() => bloc.add(const DeckEvent.started())).called(1);
+  });
+
   testWidgets('a double tap makes it a favourite', (tester) async {
     await pump(tester, ready());
     await tester.tap(card);

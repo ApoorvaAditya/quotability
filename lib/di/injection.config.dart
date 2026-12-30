@@ -59,6 +59,8 @@ import 'package:quotability/features/quotes/application/add_quote.dart'
     as _i285;
 import 'package:quotability/features/quotes/application/delete_quote.dart'
     as _i1070;
+import 'package:quotability/features/quotes/application/get_known_tags.dart'
+    as _i1045;
 import 'package:quotability/features/quotes/application/get_quotes.dart'
     as _i199;
 import 'package:quotability/features/quotes/application/get_recent_speakers.dart'
@@ -77,6 +79,8 @@ import 'package:quotability/features/quotes/domain/repositories/i_quotes_reposit
     as _i830;
 import 'package:quotability/features/quotes/presentation/bloc/add_quote_bloc.dart'
     as _i827;
+import 'package:quotability/features/quotes/presentation/bloc/quote_page_bloc.dart'
+    as _i1057;
 import 'package:quotability/features/quotes/presentation/bloc/quotes_bloc.dart'
     as _i994;
 import 'package:quotability/features/settings/application/get_settings.dart'
@@ -326,6 +330,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1070.DeleteQuote>(
       () => _i1070.DeleteQuote(gh<_i830.IQuotesRepository>()),
     );
+    gh.factory<_i1045.GetKnownTags>(
+      () => _i1045.GetKnownTags(gh<_i830.IQuotesRepository>()),
+    );
     gh.factory<_i199.GetQuotes>(
       () => _i199.GetQuotes(gh<_i830.IQuotesRepository>()),
     );
@@ -387,6 +394,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i535.GetPeople>(
       () => _i535.GetPeople(gh<_i395.IPeopleRepository>()),
     );
+    gh.factory<_i1057.QuotePageBloc>(
+      () => _i1057.QuotePageBloc(
+        gh<_i199.GetQuotes>(),
+        gh<_i485.UpdateQuote>(),
+        gh<_i1070.DeleteQuote>(),
+        gh<_i535.GetPeople>(),
+      ),
+    );
     gh.factory<_i994.QuotesBloc>(
       () => _i994.QuotesBloc(
         gh<_i199.GetQuotes>(),
@@ -403,13 +418,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i535.GetPeople>(),
       ),
     );
-    gh.factory<_i827.AddQuoteBloc>(
-      () => _i827.AddQuoteBloc(
-        gh<_i285.AddQuote>(),
-        gh<_i280.GetRecentSpeakers>(),
-        gh<_i535.GetPeople>(),
-      ),
-    );
     gh.factory<_i859.PeopleBloc>(
       () => _i859.PeopleBloc(
         gh<_i535.GetPeople>(),
@@ -418,6 +426,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i6.UpdatePerson>(),
         gh<_i952.MergePeople>(),
         gh<_i983.DeletePerson>(),
+      ),
+    );
+    gh.factory<_i827.AddQuoteBloc>(
+      () => _i827.AddQuoteBloc(
+        gh<_i285.AddQuote>(),
+        gh<_i485.UpdateQuote>(),
+        gh<_i199.GetQuotes>(),
+        gh<_i280.GetRecentSpeakers>(),
+        gh<_i1045.GetKnownTags>(),
+        gh<_i535.GetPeople>(),
       ),
     );
     return this;

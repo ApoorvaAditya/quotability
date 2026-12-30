@@ -14,7 +14,9 @@ import 'package:quotability/features/people/presentation/bloc/people_bloc.dart';
 import 'package:quotability/features/people/presentation/l10n/people_messages.dart';
 import 'package:quotability/features/people/presentation/widgets/people_shared.dart';
 import 'package:quotability/features/people/presentation/widgets/person_hue.dart';
+import 'package:quotability/features/quotes/domain/entities/quote.dart';
 import 'package:quotability/features/quotes/domain/value_objects/person_name.dart';
+import 'package:quotability/features/quotes/presentation/routes/quotes_route.dart';
 import 'package:quotability/features/quotes/presentation/widgets/quote_row.dart';
 import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/theme/app_tokens.dart';
@@ -168,6 +170,7 @@ class _Page extends StatelessWidget {
                               key: ValueKey(quote.id),
                               quote: quote,
                               people: state.directory,
+                              onPressed: () => _openQuote(context, quote),
                             ),
                         ],
                       ),
@@ -179,6 +182,12 @@ class _Page extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _openQuote(BuildContext context, Quote quote) async {
+    final bloc = context.read<PeopleBloc>();
+    await QuoteRoute(id: quote.id.value).push<void>(context);
+    bloc.add(const PeopleEvent.started());
   }
 
   Future<void> _rename(BuildContext context) async {

@@ -5,6 +5,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:quotability/features/quotes/application/add_quote.dart';
 import 'package:quotability/features/quotes/application/delete_quote.dart';
+import 'package:quotability/features/quotes/application/get_known_tags.dart';
 import 'package:quotability/features/quotes/application/get_quotes.dart';
 import 'package:quotability/features/quotes/application/get_recent_speakers.dart';
 import 'package:quotability/features/quotes/application/update_quote.dart';
@@ -42,6 +43,7 @@ void main() {
       saidOn: dayOf('2026-12-29'),
       place: Some(placeOf('Chicago')),
       isPrivate: true,
+      tags: [tagOf('family')],
     );
 
     test('saves a quote with a new id and the time it was saved', () async {
@@ -55,6 +57,7 @@ void main() {
       expect(quote.situation, const None());
       expect(quote.isPrivate, isTrue);
       expect(quote.isFavorite, isFalse);
+      expect(quote.tags, [tagOf('family')]);
       expect(quote.createdAt, clock.time);
       expect(quote.updatedAt, clock.time);
       verify(() => repository.saveQuote(quote)).called(1);
@@ -142,6 +145,32 @@ void main() {
       expect(
         await GetRecentSpeakers(repository)(const NoParams()),
         left<QuotesFailure, List<PersonName>>(failure),
+      );
+    });
+  });
+
+  group('GetKnownTags', () {
+    test('lists each tag once, as first typed, the most used first', () async {
+      when(repository.getQuotes).thenAnswer(
+        (_) async => right([
+          quoteOf(1, tags: ['Work', 'family']),
+          quoteOf(2, tags: ['family']),
+          quoteOf(3, tags: ['FAMILY', 'trips']),
+          quoteOf(4),
+        ]),
+      );
+      final tags = (await GetKnownTags(repository)(const NoParams()))
+          .getOrElse((f) => fail('$f'));
+      expect(tags.first.value, 'family');
+      expect(tags.map((t) => t.value).toSet(), {'family', 'Work', 'trips'});
+      expect(tags, hasLength(3));
+    });
+
+    test('passes a failure on', () async {
+      when(repository.getQuotes).thenAnswer((_) async => left(failure));
+      expect(
+        (await GetKnownTags(repository)(const NoParams())).isLeft(),
+        isTrue,
       );
     });
   });

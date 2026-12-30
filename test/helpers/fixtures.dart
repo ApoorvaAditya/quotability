@@ -10,6 +10,7 @@ import 'package:quotability/features/quotes/domain/value_objects/place_label.dar
 import 'package:quotability/features/quotes/domain/value_objects/quote_situation.dart';
 import 'package:quotability/features/quotes/domain/value_objects/quote_words.dart';
 import 'package:quotability/features/quotes/domain/value_objects/speech_verb.dart';
+import 'package:quotability/features/quotes/domain/value_objects/tag_name.dart';
 
 /// A valid [HttpUrl]; fails the test if [url] is invalid.
 HttpUrl httpUrlOf(String url) =>
@@ -26,6 +27,9 @@ PersonName nameOf(String text) =>
 /// A valid [SpeechVerb]; fails the test otherwise.
 SpeechVerb verbOf(String text) =>
     SpeechVerb.create(text).getOrElse((f) => fail('$f'));
+
+/// A valid [TagName]; fails the test otherwise.
+TagName tagOf(String text) => TagName.create(text).getOrElse((f) => fail('$f'));
 
 /// A valid [PlaceLabel]; fails the test otherwise.
 PlaceLabel placeOf(String text) =>
@@ -61,6 +65,7 @@ Quote quoteOf(
   String? situation,
   bool isFavorite = false,
   bool isPrivate = false,
+  List<String> tags = const [],
 }) {
   final moment = createdAt ?? DateTime.utc(2026, 12, 1, 12);
   final lines = turns ?? [turnOf('Quote number $id', speaker: 'Sam')];
@@ -74,6 +79,7 @@ Quote quoteOf(
     situation: Option.fromNullable(situation).map(situationOf),
     isFavorite: isFavorite,
     isPrivate: isPrivate,
+    tags: [for (final tag in tags) tagOf(tag)],
   );
 }
 

@@ -159,6 +159,18 @@ void main() {
     expect(find.byKey(Key('person ${ben.id.value}')), findsOneWidget);
   });
 
+  testWidgets('a quote opens on its own page, then the list reloads', (
+    tester,
+  ) async {
+    await pump(tester, loaded());
+    await tester.tap(find.text('“Hello there”'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(Key('quote ${one.id.value}')), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+    verify(() => bloc.add(const QuotesEvent.started())).called(1);
+  });
+
   testWidgets('the settings button opens settings', (tester) async {
     await pump(tester, const QuotesState.empty());
     await tester.tap(find.byTooltip('Open settings'));
