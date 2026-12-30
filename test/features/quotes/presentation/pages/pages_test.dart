@@ -21,7 +21,7 @@ import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/theme/app_theme.dart';
 
 import '../../../../helpers/fixtures.dart';
-import 'router_harness.dart';
+import '../../../../helpers/pump_router.dart';
 
 class _MockQuotes extends MockBloc<QuotesEvent, QuotesState>
     implements QuotesBloc;

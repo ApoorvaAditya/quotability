@@ -14,7 +14,7 @@ import 'package:quotability/features/quotes/presentation/widgets/quote_row.dart'
 import 'package:quotability/theme/app_theme.dart';
 
 import '../../../../helpers/fixtures.dart';
-import 'router_harness.dart';
+import '../../../../helpers/pump_router.dart';
 
 class _MockBloc extends MockBloc<QuotesEvent, QuotesState>
     implements QuotesBloc;

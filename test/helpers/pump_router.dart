@@ -12,7 +12,7 @@ Future<GoRouter> pumpWithRouter(
   Widget? newScreen,
   String initialLocation = '/',
   ThemeData? theme,
-}) async {
+}) {
   final router = GoRouter(
     initialLocation: initialLocation,
     routes: [
@@ -52,6 +52,51 @@ Future<GoRouter> pumpWithRouter(
       ),
     ],
   );
+  return _pump(tester, router, theme: theme);
+}
+
+/// Pumps [people] at `/people` and [person] (or a stand-in) at
+/// `/people/:id` and a stand-in at `/quote/:id`, starting at
+/// [initialLocation], so typed navigation can be
+/// followed and popped.
+Future<GoRouter> pumpPeopleRouter(
+  WidgetTester tester, {
+  required Widget people,
+  Widget? person,
+  String initialLocation = '/people',
+}) {
+  final router = GoRouter(
+    initialLocation: initialLocation,
+    routes: [
+      GoRoute(
+        path: '/people',
+        builder: (_, _) => people,
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (_, state) =>
+                person ??
+                Scaffold(key: Key('person ${state.pathParameters['id']}')),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/quote/:id',
+        builder: (_, state) =>
+            Scaffold(key: Key('quote ${state.pathParameters['id']}')),
+      ),
+    ],
+  );
+  return _pump(tester, router);
+}
+
+/// Pumps [router] in a [MaterialApp] set up like the real app, and disposes
+/// it when the test ends.
+Future<GoRouter> _pump(
+  WidgetTester tester,
+  GoRouter router, {
+  ThemeData? theme,
+}) async {
   addTearDown(router.dispose);
   await tester.pumpWidget(
     MaterialApp.router(

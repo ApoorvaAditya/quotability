@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quotability/design_system/adaptive_buttons.dart';
 import 'package:quotability/design_system/adaptive_confirmation.dart';
 import 'package:quotability/design_system/app_icon.dart';
+import 'package:quotability/design_system/status_views.dart';
 import 'package:quotability/features/people/domain/entities/people_directory.dart';
 import 'package:quotability/features/people/presentation/routes/people_route.dart';
 import 'package:quotability/features/quotes/domain/entities/quote.dart';
@@ -62,26 +63,21 @@ class QuotesView extends StatelessWidget {
           },
           listener: (context, state) {
             if (state case QuotesLoaded(problem: Some(:final value))) {
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  SnackBar(content: Text(value.message(context.l10n))),
-                );
+              showFailureSnackBar(context, value.message(context.l10n));
             }
           },
           builder: (context, state) => switch (state) {
-            QuotesInitial() || QuotesLoading() => Center(
-              child: CircularProgressIndicator.adaptive(
-                semanticsLabel: context.l10n.loadingSemanticLabel,
-              ),
-            ),
+            QuotesInitial() || QuotesLoading() => const LoadingView(),
             QuotesEmpty() => _Message(text: context.l10n.quotesEmpty),
             final QuotesLoaded loaded => _List(
               quotes: loaded.visibleQuotes,
               people: loaded.people,
             ),
-            QuotesError(:final failure) => _Error(
-              message: failure.message(context.l10n),
+            QuotesError(:final failure) => StatusMessage(
+              text: failure.message(context.l10n),
+              style: context.textTheme.bodyLarge,
+              onRetry: () =>
+                  context.read<QuotesBloc>().add(const QuotesEvent.started()),
             ),
           },
         ),
@@ -211,38 +207,6 @@ class _Message extends StatelessWidget {
         text,
         textAlign: TextAlign.center,
         style: context.textTheme.bodyLarge,
-      ),
-    ),
-  );
-}
-
-class _Error extends StatelessWidget {
-  const new({required this.message});
-
-  final String message;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: SingleChildScrollView(
-      padding: EdgeInsets.all(context.spacing.lg),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              message,
-              textAlign: TextAlign.center,
-              style: context.textTheme.bodyLarge,
-            ),
-          ),
-          SizedBox(height: context.spacing.sm),
-          AdaptiveButton(
-            label: context.l10n.retryButtonLabel,
-            onPressed: () =>
-                context.read<QuotesBloc>().add(const QuotesEvent.started()),
-          ),
-        ],
       ),
     ),
   );

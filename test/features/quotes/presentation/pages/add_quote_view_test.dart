@@ -12,7 +12,7 @@ import 'package:quotability/features/quotes/presentation/pages/add_quote_view.da
 import 'package:quotability/theme/app_theme.dart';
 
 import '../../../../helpers/fixtures.dart';
-import 'router_harness.dart';
+import '../../../../helpers/pump_router.dart';
 
 class _MockBloc extends MockBloc<AddQuoteEvent, AddQuoteState>
     implements AddQuoteBloc;
