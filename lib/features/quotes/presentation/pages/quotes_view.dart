@@ -16,7 +16,6 @@ import 'package:quotability/features/quotes/presentation/routes/quotes_route.dar
 import 'package:quotability/features/quotes/presentation/widgets/quote_row.dart';
 import 'package:quotability/features/settings/presentation/routes/settings_route.dart';
 import 'package:quotability/l10n/l10n.dart';
-import 'package:quotability/theme/app_tokens.dart';
 import 'package:quotability/theme/theme_context.dart';
 
 /// The list of saved quotes, with search. Expects a [QuotesBloc] above it.

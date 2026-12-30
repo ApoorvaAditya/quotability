@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:quotability/theme/app_tokens.dart';
 import 'package:quotability/theme/theme_context.dart';
 
 /// Black bars the shape of [text] set in [style], so a private quote shows
