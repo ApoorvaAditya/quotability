@@ -18,13 +18,17 @@ enum AppStorageNamespace implements StorageNamespace {
   offlineCache,
 
   /// Saved quotes, one entry per quote.
-  quotes;
+  quotes,
+
+  /// Saved people, one entry per person.
+  people;
 
   @override
   String get storageName => switch (this) {
     settings => 'settings',
     offlineCache => 'offline_cache',
     quotes => 'quotes',
+    people => 'people',
   };
 
   /// Whose data each store holds. Signing out erases the `user` stores and
@@ -36,6 +40,7 @@ enum AppStorageNamespace implements StorageNamespace {
     // Quotes are saved before anyone signs in, and signing in is optional,
     // so a sign-out must never erase the only copy. Revisit with sync.
     quotes => StorageScope.device,
+    people => StorageScope.device,
   };
 
   /// Still at schema version 1 everywhere. When a feature's stored data
@@ -46,5 +51,6 @@ enum AppStorageNamespace implements StorageNamespace {
     settings => const [],
     offlineCache => const [],
     quotes => const [],
+    people => const [],
   };
 }

@@ -5,7 +5,7 @@ import 'package:quotability/l10n/l10n.dart';
 import 'package:quotability/theme/app_theme.dart';
 
 /// Pumps [home] at `/`, [newScreen] (or a stand-in) at `/new` and a
-/// stand-in at `/settings`, so typed navigation can be followed and popped.
+/// stand-ins at `/people`, `/people/:id` and `/settings`, so typed navigation can be followed and popped.
 Future<GoRouter> pumpWithRouter(
   WidgetTester tester,
   Widget home, {
@@ -23,6 +23,17 @@ Future<GoRouter> pumpWithRouter(
           GoRoute(
             path: 'new',
             builder: (_, _) => newScreen ?? const Scaffold(key: Key('new')),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/people',
+        builder: (_, _) => const Scaffold(key: Key('people')),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (_, state) =>
+                Scaffold(key: Key('person ${state.pathParameters['id']}')),
           ),
         ],
       ),

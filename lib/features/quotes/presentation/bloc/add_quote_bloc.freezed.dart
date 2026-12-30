@@ -284,7 +284,7 @@ $NewQuoteCopyWith<$Res> get quote {
 /// @nodoc
 mixin _$AddQuoteState {
 
- List<PersonName> get recentSpeakers; AddQuoteStatus get status;
+ List<PersonName> get recentSpeakers; PeopleDirectory get people; AddQuoteStatus get status;
 /// Create a copy of AddQuoteState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -296,20 +296,20 @@ $AddQuoteStateCopyWith<AddQuoteState> get copyWith => _$AddQuoteStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as AddQuoteState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddQuoteState&&const DeepCollectionEquality().equals(other.recentSpeakers, _this.recentSpeakers)&&(identical(other.status, _this.status) || other.status == _this.status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddQuoteState&&const DeepCollectionEquality().equals(other.recentSpeakers, _this.recentSpeakers)&&(identical(other.people, _this.people) || other.people == _this.people)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AddQuoteState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.recentSpeakers),_this.status);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.recentSpeakers),_this.people,_this.status);
 }
 
 @override
 String toString() {
   final _this = this as AddQuoteState;
-  return 'AddQuoteState(recentSpeakers: ${_this.recentSpeakers}, status: ${_this.status})';
+  return 'AddQuoteState(recentSpeakers: ${_this.recentSpeakers}, people: ${_this.people}, status: ${_this.status})';
 }
 
 
@@ -320,11 +320,11 @@ abstract mixin class $AddQuoteStateCopyWith<$Res>  {
   factory $AddQuoteStateCopyWith(AddQuoteState value, $Res Function(AddQuoteState) _then) = _$AddQuoteStateCopyWithImpl;
 @useResult
 $Res call({
- List<PersonName> recentSpeakers, AddQuoteStatus status
+ List<PersonName> recentSpeakers, PeopleDirectory people, AddQuoteStatus status
 });
 
 
-$AddQuoteStatusCopyWith<$Res> get status;
+$PeopleDirectoryCopyWith<$Res> get people;$AddQuoteStatusCopyWith<$Res> get status;
 
 }
 /// @nodoc
@@ -337,14 +337,24 @@ class _$AddQuoteStateCopyWithImpl<$Res>
 
 /// Create a copy of AddQuoteState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? recentSpeakers = null,Object? status = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? recentSpeakers = null,Object? people = null,Object? status = null,}) {
   return _then(AddQuoteState(
 recentSpeakers: null == recentSpeakers ? _self.recentSpeakers : recentSpeakers // ignore: cast_nullable_to_non_nullable
-as List<PersonName>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as List<PersonName>,people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
+as PeopleDirectory,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AddQuoteStatus,
   ));
 }
 /// Create a copy of AddQuoteState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PeopleDirectoryCopyWith<$Res> get people {
+  
+  return $PeopleDirectoryCopyWith<$Res>(_self.people, (value) {
+    return _then(_self.copyWith(people: value));
+  });
+}/// Create a copy of AddQuoteState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -435,10 +445,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<PersonName> recentSpeakers,  AddQuoteStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<PersonName> recentSpeakers,  PeopleDirectory people,  AddQuoteStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AddQuoteState() when $default != null:
-return $default(_that.recentSpeakers,_that.status);case _:
+return $default(_that.recentSpeakers,_that.people,_that.status);case _:
   return orElse();
 
 }
@@ -456,10 +466,10 @@ return $default(_that.recentSpeakers,_that.status);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<PersonName> recentSpeakers,  AddQuoteStatus status)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<PersonName> recentSpeakers,  PeopleDirectory people,  AddQuoteStatus status)  $default,) {final _that = this;
 switch (_that) {
 case _AddQuoteState():
-return $default(_that.recentSpeakers,_that.status);case _:
+return $default(_that.recentSpeakers,_that.people,_that.status);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -476,10 +486,10 @@ return $default(_that.recentSpeakers,_that.status);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<PersonName> recentSpeakers,  AddQuoteStatus status)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<PersonName> recentSpeakers,  PeopleDirectory people,  AddQuoteStatus status)?  $default,) {final _that = this;
 switch (_that) {
 case _AddQuoteState() when $default != null:
-return $default(_that.recentSpeakers,_that.status);case _:
+return $default(_that.recentSpeakers,_that.people,_that.status);case _:
   return null;
 
 }
@@ -491,7 +501,7 @@ return $default(_that.recentSpeakers,_that.status);case _:
 
 
 class _AddQuoteState implements AddQuoteState {
-  const _AddQuoteState({ List<PersonName> recentSpeakers = const [], this.status = const AddQuoteStatus.editing()}): _recentSpeakers = recentSpeakers;
+  const _AddQuoteState({ List<PersonName> recentSpeakers = const [], this.people = PeopleDirectory.empty, this.status = const AddQuoteStatus.editing()}): _recentSpeakers = recentSpeakers;
   
 
  final  List<PersonName> _recentSpeakers;
@@ -501,6 +511,7 @@ class _AddQuoteState implements AddQuoteState {
   return EqualUnmodifiableListView(_recentSpeakers);
 }
 
+@override@JsonKey() final  PeopleDirectory people;
 @override@JsonKey() final  AddQuoteStatus status;
 
 /// Create a copy of AddQuoteState
@@ -513,18 +524,18 @@ _$AddQuoteStateCopyWith<_AddQuoteState> get copyWith => __$AddQuoteStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddQuoteState&&const DeepCollectionEquality().equals(other.recentSpeakers, _recentSpeakers)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddQuoteState&&const DeepCollectionEquality().equals(other.recentSpeakers, _recentSpeakers)&&(identical(other.people, people) || other.people == people)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_recentSpeakers),status);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_recentSpeakers),people,status);
 }
 
 @override
 String toString() {
-    return 'AddQuoteState(recentSpeakers: $recentSpeakers, status: $status)';
+    return 'AddQuoteState(recentSpeakers: $recentSpeakers, people: $people, status: $status)';
 }
 
 
@@ -535,11 +546,11 @@ abstract mixin class _$AddQuoteStateCopyWith<$Res> implements $AddQuoteStateCopy
   factory _$AddQuoteStateCopyWith(_AddQuoteState value, $Res Function(_AddQuoteState) _then) = __$AddQuoteStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<PersonName> recentSpeakers, AddQuoteStatus status
+ List<PersonName> recentSpeakers, PeopleDirectory people, AddQuoteStatus status
 });
 
 
-@override $AddQuoteStatusCopyWith<$Res> get status;
+@override $PeopleDirectoryCopyWith<$Res> get people;@override $AddQuoteStatusCopyWith<$Res> get status;
 
 }
 /// @nodoc
@@ -552,15 +563,25 @@ class __$AddQuoteStateCopyWithImpl<$Res>
 
 /// Create a copy of AddQuoteState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? recentSpeakers = null,Object? status = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? recentSpeakers = null,Object? people = null,Object? status = null,}) {
   return _then(_AddQuoteState(
 recentSpeakers: null == recentSpeakers ? _self._recentSpeakers : recentSpeakers // ignore: cast_nullable_to_non_nullable
-as List<PersonName>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as List<PersonName>,people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
+as PeopleDirectory,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AddQuoteStatus,
   ));
 }
 
 /// Create a copy of AddQuoteState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PeopleDirectoryCopyWith<$Res> get people {
+  
+  return $PeopleDirectoryCopyWith<$Res>(_self.people, (value) {
+    return _then(_self.copyWith(people: value));
+  });
+}/// Create a copy of AddQuoteState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')

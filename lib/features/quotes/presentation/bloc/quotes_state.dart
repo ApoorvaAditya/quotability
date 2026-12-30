@@ -18,6 +18,7 @@ sealed class QuotesState with _$QuotesState {
   const factory loaded({
     required NonEmptyList<Quote> quotes,
     required SearchText query,
+    @Default(PeopleDirectory.empty) PeopleDirectory people,
     @Default(None()) Option<QuotesFailure> problem,
   }) = QuotesLoaded;
 

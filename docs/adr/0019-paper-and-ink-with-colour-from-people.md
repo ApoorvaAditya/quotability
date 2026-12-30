@@ -8,7 +8,7 @@ The template takes every colour from one seed (`ColorScheme.fromSeed`). Quotabil
 
 ## Decision
 
-`AppTheme` builds a monochrome scheme with ink as the only action colour and Inter Tight for text. Quotes are set in Instrument Serif by the quotes feature, sized by their length and styled by their verb (`VerbStyle`). The ten person colours are `PersonHue`, in `lib/theme/app_tokens.dart`. Until saved people exist, a name's colour comes from a stable hash of the name. Both fonts are bundled assets under the SIL Open Font License.
+`AppTheme` builds a monochrome scheme with ink as the only action colour and Inter Tight for text. Quotes are set in Instrument Serif by the quotes feature, sized by their length and styled by their verb (`VerbStyle`). The ten person colours are `PersonHue`, in `lib/theme/app_tokens.dart`. Only saved people have a colour ([20](0020-a-saved-person-is-a-set-of-names.md)); a name nobody saved shows in grey. Both fonts are bundled assets under the SIL Open Font License.
 
 ## Consequences
 

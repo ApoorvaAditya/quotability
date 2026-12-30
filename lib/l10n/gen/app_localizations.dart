@@ -646,6 +646,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'asked'**
   String get addQuoteVerbAsked;
+
+  /// Button that opens the people screen.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get peopleOpenTooltip;
+
+  /// Title of the people screen.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get peopleTitle;
+
+  /// Shown when there are no people and no names.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody yet. Names you add to quotes show up here, ready to save as people.'**
+  String get peopleEmpty;
+
+  /// Header of the saved people.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get peopleSavedSection;
+
+  /// Header of names not saved as people.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet'**
+  String get peopleUnsavedSection;
+
+  /// Explains saving a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a name to give it a colour and a page. Every quote with that name joins them.'**
+  String get peopleUnsavedHint;
+
+  /// Saves a name as a person.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get peopleSaveAsPersonButton;
+
+  /// Shown when people can't be read or written.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your saved people. Please try again.'**
+  String get peopleErrorStorage;
+
+  /// A person's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}'**
+  String personName(String name);
+
+  /// How many lines a person said.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No lines yet} =1{1 line} other{{count} lines}}'**
+  String personLineCount(int count);
+
+  /// The other names a person goes by.
+  ///
+  /// In en, this message translates to:
+  /// **'Also called {names}'**
+  String personAlsoCalled(String names);
+
+  /// Shown when a person's page has nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'This person isn\'t saved any more.'**
+  String get personGone;
+
+  /// Button that renames a person.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get personRenameButton;
+
+  /// Title of the rename dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get personRenameTitle;
+
+  /// Label of the name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get personNameLabel;
+
+  /// Saves the new name.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get personSaveButton;
+
+  /// Closes a person dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get personCancel;
+
+  /// Button that changes a person's colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Change colour'**
+  String get personColorButton;
+
+  /// Title of the colour dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get personColorTitle;
+
+  /// Button that merges two people.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge with someone'**
+  String get personMergeButton;
+
+  /// Title of the merge picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is the same person?'**
+  String get personMergePickTitle;
+
+  /// Shown on a likely duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Might be the same'**
+  String get personMaybeSame;
+
+  /// Asked before merging.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge {other} into {person}?'**
+  String personMergeTitle(String other, String person);
+
+  /// Body of the merge question.
+  ///
+  /// In en, this message translates to:
+  /// **'Their quotes all become {person}\'s. This can\'t be undone.'**
+  String personMergeMessage(String person);
+
+  /// Confirms merging.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get personMergeConfirm;
+
+  /// Button that deletes a person.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete person'**
+  String get personDeleteButton;
+
+  /// Asked before deleting a person.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {person}?'**
+  String personDeleteTitle(String person);
+
+  /// Body of the delete question.
+  ///
+  /// In en, this message translates to:
+  /// **'Their quotes stay, with the name as it was typed.'**
+  String get personDeleteMessage;
+
+  /// Confirms deleting a person.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get personDeleteConfirm;
+
+  /// Colour name.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomato'**
+  String get colorTomato;
+
+  /// Colour name.
+  ///
+  /// In en, this message translates to:
+  /// **'Cobalt'**
+  String get colorCobalt;
+
+  /// Colour name.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get colorPink;
+
+  /// Colour name.
+  ///
+  /// In en, this message translates to:
+  /// **'Lime'**
+  String get colorLime;
+
+  /// Colour name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get colorSun;
+
+  /// Colour name.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get colorTeal;
+
+  /// Colour name.
+  ///
+  /// In en, this message translates to:
+  /// **'Plum'**
+  String get colorPlum;
+
+  /// Colour name.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get colorOrange;
+
+  /// Colour name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky'**
+  String get colorSky;
+
+  /// Colour name.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get colorForest;
 }
 
 class _AppLocalizationsDelegate

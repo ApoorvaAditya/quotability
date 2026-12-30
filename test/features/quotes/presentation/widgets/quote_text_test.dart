@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quotability/features/people/domain/entities/people_directory.dart';
+import 'package:quotability/features/people/domain/value_objects/person_color.dart';
 import 'package:quotability/features/quotes/presentation/widgets/quote_text.dart';
 import 'package:quotability/theme/app_tokens.dart';
 
@@ -85,31 +87,13 @@ void main() {
     }
   });
 
-  test('a speaker has a colour; nobody has none', () {
-    expect(hueOf(Some(nameOf('Zoë'))), hueOf(Some(nameOf('zoe'))));
-    expect(hueOf(const None()), const None());
-  });
-
-  test('names get colours spread over all ten, the same every time', () {
-    final hues = {
-      for (final name in [
-        'sam',
-        'mom',
-        'dad',
-        'priya',
-        'raj',
-        'kim',
-        'jo',
-        'ana',
-        'li',
-        'max',
-        'zoe',
-        'ben',
-      ])
-        PersonHue.forName(name),
-    };
-    expect(hues.length, greaterThan(5));
-    expect(PersonHue.forName('sam'), PersonHue.forName('sam'));
+  test('a saved speaker has their colour; anyone else has none', () {
+    final people = PeopleDirectory([
+      personOf(1, 'Zoë', color: PersonColor.sun),
+    ]);
+    expect(hueOf(Some(nameOf('zoe')), people), const Some(PersonHue.sun));
+    expect(hueOf(Some(nameOf('Sam')), people), const None());
+    expect(hueOf(const None(), people), const None());
   });
 
   test('light hues carry dark text, the rest white', () {

@@ -19,6 +19,20 @@ import 'package:quotability/features/offline_data/application/clear_offline_data
     as _i974;
 import 'package:quotability/features/offline_data/presentation/bloc/offline_data_bloc.dart'
     as _i883;
+import 'package:quotability/features/people/application/people_use_cases.dart'
+    as _i865;
+import 'package:quotability/features/people/data/datasources/people_local_data_source.dart'
+    as _i906;
+import 'package:quotability/features/people/data/datasources/people_local_data_source_impl.dart'
+    as _i388;
+import 'package:quotability/features/people/data/people_data_module.dart'
+    as _i562;
+import 'package:quotability/features/people/data/repositories/people_repository_impl.dart'
+    as _i286;
+import 'package:quotability/features/people/domain/repositories/i_people_repository.dart'
+    as _i395;
+import 'package:quotability/features/people/presentation/bloc/people_bloc.dart'
+    as _i859;
 import 'package:quotability/features/quotes/application/add_quote.dart'
     as _i285;
 import 'package:quotability/features/quotes/application/delete_quote.dart'
@@ -106,6 +120,7 @@ extension GetItInjectableX on _i174.GetIt {
     final loggingModule = _$LoggingModule();
     final settingsDataModule = _$SettingsDataModule();
     final quotesDataModule = _$QuotesDataModule();
+    final peopleDataModule = _$PeopleDataModule();
     final dataErasureModule = _$DataErasureModule();
     final networkModule = _$NetworkModule();
     await gh.singletonAsync<_i130.AppInfo>(
@@ -177,6 +192,13 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i212.SecureStorageAccessTokenProvider(gh<_i130.SecureStorage>()),
     );
     await gh.singletonAsync<_i130.KeyValueStorage>(
+      () => peopleDataModule.peopleKeyValueStorage(
+        gh<_i130.KeyValueStorageFactory>(),
+      ),
+      instanceName: 'people',
+      preResolve: true,
+    );
+    await gh.singletonAsync<_i130.KeyValueStorage>(
       () => offlineModule.offlineCacheStore(gh<_i130.KeyValueStorageFactory>()),
       instanceName: 'offline_cache',
       preResolve: true,
@@ -234,6 +256,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.AppLogger>(),
       ),
     );
+    gh.lazySingleton<_i906.PeopleLocalDataSource>(
+      () => _i388.PeopleLocalDataSourceImpl(
+        gh<_i130.KeyValueStorage>(instanceName: 'people'),
+      ),
+    );
     gh.singleton<_i444.SessionDataCleaner>(
       () => _i444.SessionDataCleaner(
         gh<_i130.SessionStatus>(),
@@ -280,10 +307,47 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i623.UpdateLocalePreference>(),
       ),
     );
+    gh.lazySingleton<_i395.IPeopleRepository>(
+      () => _i286.PeopleRepositoryImpl(
+        gh<_i906.PeopleLocalDataSource>(),
+        gh<_i130.AppLogger>(),
+      ),
+    );
+    gh.factory<_i865.SaveNameAsPerson>(
+      () => _i865.SaveNameAsPerson(
+        gh<_i395.IPeopleRepository>(),
+        gh<_i130.IdGenerator>(),
+        gh<_i130.Clock>(),
+      ),
+    );
+    gh.factory<_i865.UpdatePerson>(
+      () =>
+          _i865.UpdatePerson(gh<_i395.IPeopleRepository>(), gh<_i130.Clock>()),
+    );
+    gh.factory<_i865.MergePeople>(
+      () => _i865.MergePeople(gh<_i395.IPeopleRepository>(), gh<_i130.Clock>()),
+    );
+    gh.factory<_i865.GetPeople>(
+      () => _i865.GetPeople(gh<_i395.IPeopleRepository>()),
+    );
+    gh.factory<_i865.DeletePerson>(
+      () => _i865.DeletePerson(gh<_i395.IPeopleRepository>()),
+    );
+    gh.factory<_i859.PeopleBloc>(
+      () => _i859.PeopleBloc(
+        gh<_i865.GetPeople>(),
+        gh<_i199.GetQuotes>(),
+        gh<_i865.SaveNameAsPerson>(),
+        gh<_i865.UpdatePerson>(),
+        gh<_i865.MergePeople>(),
+        gh<_i865.DeletePerson>(),
+      ),
+    );
     gh.factory<_i827.AddQuoteBloc>(
       () => _i827.AddQuoteBloc(
         gh<_i285.AddQuote>(),
         gh<_i280.GetRecentSpeakers>(),
+        gh<_i865.GetPeople>(),
       ),
     );
     gh.factory<_i994.QuotesBloc>(
@@ -291,6 +355,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i199.GetQuotes>(),
         gh<_i485.UpdateQuote>(),
         gh<_i1070.DeleteQuote>(),
+        gh<_i865.GetPeople>(),
       ),
     );
     return this;
@@ -312,6 +377,8 @@ class _$LoggingModule extends _i969.LoggingModule {}
 class _$SettingsDataModule extends _i368.SettingsDataModule {}
 
 class _$QuotesDataModule extends _i776.QuotesDataModule {}
+
+class _$PeopleDataModule extends _i562.PeopleDataModule {}
 
 class _$DataErasureModule extends _i15.DataErasureModule {}
 

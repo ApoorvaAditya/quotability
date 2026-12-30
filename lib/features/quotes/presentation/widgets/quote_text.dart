@@ -1,6 +1,8 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quotability/features/people/domain/entities/people_directory.dart';
+import 'package:quotability/features/people/presentation/widgets/person_hue.dart';
 import 'package:quotability/features/quotes/domain/value_objects/person_name.dart';
 import 'package:quotability/features/quotes/domain/value_objects/speech_verb.dart';
 import 'package:quotability/theme/app_tokens.dart';
@@ -133,6 +135,9 @@ class QuoteText extends StatelessWidget {
   }, style: style);
 }
 
-/// The colour of [speaker], or `None` when nobody is named.
-Option<PersonHue> hueOf(Option<PersonName> speaker) =>
-    speaker.map((name) => PersonHue.forName(SearchText.of(name.value).folded));
+/// The colour of [speaker]: the colour of the saved person of that name, or
+/// `None` when nobody is named or the name is not saved as a person yet.
+Option<PersonHue> hueOf(Option<PersonName> speaker, PeopleDirectory people) =>
+    speaker
+        .flatMap((name) => people.personCalled(name.value))
+        .map((person) => person.color.hue);

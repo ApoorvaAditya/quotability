@@ -331,4 +331,144 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get addQuoteVerbAsked => 'preguntó';
+
+  @override
+  String get peopleOpenTooltip => 'Personas';
+
+  @override
+  String get peopleTitle => 'Personas';
+
+  @override
+  String get peopleEmpty =>
+      'Nadie todavía. Los nombres que añadas a las citas aparecerán aquí, listos para guardarlos como personas.';
+
+  @override
+  String get peopleSavedSection => 'Guardadas';
+
+  @override
+  String get peopleUnsavedSection => 'Sin guardar';
+
+  @override
+  String get peopleUnsavedHint =>
+      'Guarda un nombre para darle un color y una página. Todas las citas con ese nombre se unen a esa persona.';
+
+  @override
+  String get peopleSaveAsPersonButton => 'Guardar';
+
+  @override
+  String get peopleErrorStorage =>
+      'No se pudieron leer tus personas guardadas. Inténtalo de nuevo.';
+
+  @override
+  String personName(String name) {
+    return '$name';
+  }
+
+  @override
+  String personLineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas',
+      one: '1 línea',
+      zero: 'Sin líneas todavía',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String personAlsoCalled(String names) {
+    return 'También llamada $names';
+  }
+
+  @override
+  String get personGone => 'Esta persona ya no está guardada.';
+
+  @override
+  String get personRenameButton => 'Cambiar nombre';
+
+  @override
+  String get personRenameTitle => 'Cambiar nombre';
+
+  @override
+  String get personNameLabel => 'Nombre';
+
+  @override
+  String get personSaveButton => 'Guardar';
+
+  @override
+  String get personCancel => 'Cancelar';
+
+  @override
+  String get personColorButton => 'Cambiar color';
+
+  @override
+  String get personColorTitle => 'Color';
+
+  @override
+  String get personMergeButton => 'Unir con alguien';
+
+  @override
+  String get personMergePickTitle => '¿Quién es la misma persona?';
+
+  @override
+  String get personMaybeSame => 'Podría ser la misma';
+
+  @override
+  String personMergeTitle(String other, String person) {
+    return '¿Unir a $other con $person?';
+  }
+
+  @override
+  String personMergeMessage(String person) {
+    return 'Todas sus citas pasan a ser de $person. No se puede deshacer.';
+  }
+
+  @override
+  String get personMergeConfirm => 'Unir';
+
+  @override
+  String get personDeleteButton => 'Eliminar persona';
+
+  @override
+  String personDeleteTitle(String person) {
+    return '¿Eliminar a $person?';
+  }
+
+  @override
+  String get personDeleteMessage =>
+      'Sus citas se quedan, con el nombre tal como se escribió.';
+
+  @override
+  String get personDeleteConfirm => 'Eliminar';
+
+  @override
+  String get colorTomato => 'Tomate';
+
+  @override
+  String get colorCobalt => 'Cobalto';
+
+  @override
+  String get colorPink => 'Rosa';
+
+  @override
+  String get colorLime => 'Lima';
+
+  @override
+  String get colorSun => 'Sol';
+
+  @override
+  String get colorTeal => 'Verde azulado';
+
+  @override
+  String get colorPlum => 'Ciruela';
+
+  @override
+  String get colorOrange => 'Naranja';
+
+  @override
+  String get colorSky => 'Cielo';
+
+  @override
+  String get colorForest => 'Bosque';
 }

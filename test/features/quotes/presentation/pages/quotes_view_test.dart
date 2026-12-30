@@ -6,6 +6,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:quotability/features/people/domain/entities/people_directory.dart';
 import 'package:quotability/features/quotes/domain/failures/quotes_failure.dart';
 import 'package:quotability/features/quotes/presentation/bloc/quotes_bloc.dart';
 import 'package:quotability/features/quotes/presentation/pages/quotes_view.dart';
@@ -131,6 +132,31 @@ void main() {
     router.pop();
     await tester.pumpAndSettle();
     verify(() => bloc.add(const QuotesEvent.started())).called(1);
+  });
+
+  testWidgets('the people button opens people, then reloads', (tester) async {
+    await pump(tester, const QuotesState.empty());
+    await tester.tap(find.byTooltip('People'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('people')), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+    verify(() => bloc.add(const QuotesEvent.started())).called(1);
+  });
+
+  testWidgets("a saved person's name opens their page", (tester) async {
+    final ben = personOf(1, 'Ben');
+    await pump(
+      tester,
+      QuotesState.loaded(
+        quotes: NonEmptyList.of(one),
+        query: SearchText.of(''),
+        people: PeopleDirectory([ben]),
+      ),
+    );
+    await tester.tap(find.text('Ben said'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(Key('person ${ben.id.value}')), findsOneWidget);
   });
 
   testWidgets('the settings button opens settings', (tester) async {

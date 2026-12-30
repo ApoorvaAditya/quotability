@@ -332,4 +332,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addQuoteVerbAsked => 'asked';
+
+  @override
+  String get peopleOpenTooltip => 'People';
+
+  @override
+  String get peopleTitle => 'People';
+
+  @override
+  String get peopleEmpty =>
+      'Nobody yet. Names you add to quotes show up here, ready to save as people.';
+
+  @override
+  String get peopleSavedSection => 'Saved';
+
+  @override
+  String get peopleUnsavedSection => 'Not saved yet';
+
+  @override
+  String get peopleUnsavedHint =>
+      'Save a name to give it a colour and a page. Every quote with that name joins them.';
+
+  @override
+  String get peopleSaveAsPersonButton => 'Save';
+
+  @override
+  String get peopleErrorStorage =>
+      'Couldn\'t reach your saved people. Please try again.';
+
+  @override
+  String personName(String name) {
+    return '$name';
+  }
+
+  @override
+  String personLineCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines',
+      one: '1 line',
+      zero: 'No lines yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String personAlsoCalled(String names) {
+    return 'Also called $names';
+  }
+
+  @override
+  String get personGone => 'This person isn\'t saved any more.';
+
+  @override
+  String get personRenameButton => 'Rename';
+
+  @override
+  String get personRenameTitle => 'Rename';
+
+  @override
+  String get personNameLabel => 'Name';
+
+  @override
+  String get personSaveButton => 'Save';
+
+  @override
+  String get personCancel => 'Cancel';
+
+  @override
+  String get personColorButton => 'Change colour';
+
+  @override
+  String get personColorTitle => 'Colour';
+
+  @override
+  String get personMergeButton => 'Merge with someone';
+
+  @override
+  String get personMergePickTitle => 'Who is the same person?';
+
+  @override
+  String get personMaybeSame => 'Might be the same';
+
+  @override
+  String personMergeTitle(String other, String person) {
+    return 'Merge $other into $person?';
+  }
+
+  @override
+  String personMergeMessage(String person) {
+    return 'Their quotes all become $person\'s. This can\'t be undone.';
+  }
+
+  @override
+  String get personMergeConfirm => 'Merge';
+
+  @override
+  String get personDeleteButton => 'Delete person';
+
+  @override
+  String personDeleteTitle(String person) {
+    return 'Delete $person?';
+  }
+
+  @override
+  String get personDeleteMessage =>
+      'Their quotes stay, with the name as it was typed.';
+
+  @override
+  String get personDeleteConfirm => 'Delete';
+
+  @override
+  String get colorTomato => 'Tomato';
+
+  @override
+  String get colorCobalt => 'Cobalt';
+
+  @override
+  String get colorPink => 'Pink';
+
+  @override
+  String get colorLime => 'Lime';
+
+  @override
+  String get colorSun => 'Sun';
+
+  @override
+  String get colorTeal => 'Teal';
+
+  @override
+  String get colorPlum => 'Plum';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorSky => 'Sky';
+
+  @override
+  String get colorForest => 'Forest';
 }

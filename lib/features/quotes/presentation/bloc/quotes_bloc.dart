@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:quotability/features/people/application/people_use_cases.dart';
+import 'package:quotability/features/people/domain/entities/people_directory.dart';
 import 'package:quotability/features/quotes/application/delete_quote.dart';
 import 'package:quotability/features/quotes/application/get_quotes.dart';
 import 'package:quotability/features/quotes/application/update_quote.dart';
@@ -18,7 +20,7 @@ part 'quotes_state.dart';
 @injectable
 class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
   /// Creates the bloc. Dispatch [QuotesEvent.started] to load.
-  new(this._getQuotes, this._updateQuote, this._deleteQuote)
+  new(this._getQuotes, this._updateQuote, this._deleteQuote, this._getPeople)
     : super(const QuotesState.initial()) {
     on<QuotesEvent>(_onEvent, transformer: sequential());
   }
@@ -26,6 +28,7 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
   final GetQuotes _getQuotes;
   final UpdateQuote _updateQuote;
   final DeleteQuote _deleteQuote;
+  final GetPeople _getPeople;
 
   Future<void> _onEvent(QuotesEvent event, Emitter<QuotesState> emit) =>
       switch (event) {
@@ -49,7 +52,16 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
       emit(const QuotesState.loading());
     }
     final result = await _getQuotes(const NoParams());
-    emit(result.match(QuotesState.error, (quotes) => _listOf(quotes, query)));
+    // People only colour the list: without them it still shows the quotes.
+    final people = PeopleDirectory(
+      (await _getPeople(const NoParams())).getOrElse((_) => const []),
+    );
+    emit(
+      result.match(
+        QuotesState.error,
+        (quotes) => _listOf(quotes, query, people),
+      ),
+    );
   }
 
   Future<void> _onSearchChanged(String text, Emitter<QuotesState> emit) async {
@@ -105,13 +117,25 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
         QuotesEmpty() ||
         QuotesError() => QuotesState.error(failure),
       },
-      (quotes) => _listOf(quotes, _query),
+      (quotes) => _listOf(quotes, _query, _people),
     ),
   );
 
-  static QuotesState _listOf(List<Quote> quotes, SearchText query) =>
-      NonEmptyList.fromList(quotes).match(
-        QuotesState.empty,
-        (quotes) => QuotesState.loaded(quotes: quotes, query: query),
-      );
+  PeopleDirectory get _people => switch (state) {
+    QuotesLoaded(:final people) => people,
+    QuotesInitial() ||
+    QuotesLoading() ||
+    QuotesEmpty() ||
+    QuotesError() => PeopleDirectory.empty,
+  };
+
+  static QuotesState _listOf(
+    List<Quote> quotes,
+    SearchText query,
+    PeopleDirectory people,
+  ) => NonEmptyList.fromList(quotes).match(
+    QuotesState.empty,
+    (quotes) =>
+        QuotesState.loaded(quotes: quotes, query: query, people: people),
+  );
 }

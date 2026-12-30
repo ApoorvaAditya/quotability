@@ -1,6 +1,8 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:quotability/features/people/domain/entities/person.dart';
+import 'package:quotability/features/people/domain/value_objects/person_color.dart';
 import 'package:quotability/features/quotes/domain/entities/quote.dart';
 import 'package:quotability/features/quotes/domain/entities/turn.dart';
 import 'package:quotability/features/quotes/domain/value_objects/person_name.dart';
@@ -74,3 +76,18 @@ Quote quoteOf(
     isPrivate: isPrivate,
   );
 }
+
+/// A saved person with id [id], called [name] (and [aliases]).
+Person personOf(
+  int id,
+  String name, {
+  PersonColor color = PersonColor.cobalt,
+  List<String> aliases = const [],
+}) => Person(
+  id: idOf(100 + id),
+  name: nameOf(name),
+  color: color,
+  aliases: [for (final alias in aliases) nameOf(alias)],
+  createdAt: DateTime.utc(2026, 12),
+  updatedAt: DateTime.utc(2026, 12),
+);
