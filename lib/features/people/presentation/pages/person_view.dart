@@ -71,9 +71,6 @@ class _Page extends StatelessWidget {
   final Person person;
   final PeopleReady state;
 
-  /// The largest the name is set.
-  static const double nameSize = 72;
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -138,8 +135,8 @@ class _Page extends StatelessWidget {
                       maxLines: 1,
                       style: TextStyle(
                         fontFamily: AppFonts.quote,
-                        fontSize: nameSize,
-                        height: 1.05,
+                        fontSize: context.quoteTokens.personName,
+                        height: context.quoteTokens.lineHeight,
                         color: onHue,
                       ),
                     ),
@@ -160,7 +157,9 @@ class _Page extends StatelessWidget {
                 if (quotes.isNotEmpty)
                   Material(
                     color: context.colorScheme.surface,
-                    borderRadius: BorderRadius.circular(AppRadii.card),
+                    borderRadius: BorderRadius.circular(
+                      context.quoteTokens.cardRadius,
+                    ),
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: spacing.md),
                       child: Column(
@@ -324,7 +323,7 @@ class _ColorDialog extends StatelessWidget {
                   border: color == selected
                       ? Border.all(
                           color: context.colorScheme.onSurface,
-                          width: 3,
+                          width: context.quoteTokens.selectionRing,
                         )
                       : null,
                 ),
@@ -359,7 +358,7 @@ class _MergeDialog extends StatelessWidget {
             for (final (index, person) in people.indexed)
               ListTile(
                 leading: CircleAvatar(
-                  radius: 12,
+                  radius: context.quoteTokens.personDotRadius,
                   backgroundColor: person.color.hue.color,
                 ),
                 title: Text(l10n.personName(person.name.value)),

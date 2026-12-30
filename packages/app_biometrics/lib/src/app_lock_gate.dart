@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:app_biometrics/src/app_lock.dart';
 import 'package:app_biometrics/src/app_lock_state.dart';
 import 'package:app_biometrics/src/app_lock_texts.dart';
+import 'package:app_theme/app_theme.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -81,23 +82,24 @@ class _LockScreen extends HookWidget {
     }, const []);
 
     final theme = Theme.of(context);
+    final spacing = context.spacing;
     return ColoredBox(
       color: theme.colorScheme.surface,
       child: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: EdgeInsets.all(spacing.lg),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 ExcludeSemantics(
                   child: Icon(
                     Icons.lock_outline,
-                    size: 48,
+                    size: context.sizes.iconXl,
                     color: theme.colorScheme.primary,
                   ),
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: spacing.md),
                 Semantics(
                   header: true,
                   child: Text(
@@ -106,14 +108,14 @@ class _LockScreen extends HookWidget {
                     textAlign: TextAlign.center,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: spacing.sm),
                 Text(
                   texts.message,
                   style: theme.textTheme.bodyLarge,
                   textAlign: TextAlign.center,
                 ),
                 if (failed.value) ...[
-                  const SizedBox(height: 16),
+                  SizedBox(height: spacing.md),
                   Semantics(
                     liveRegion: true,
                     child: Text(
@@ -125,7 +127,7 @@ class _LockScreen extends HookWidget {
                     ),
                   ),
                 ],
-                const SizedBox(height: 24),
+                SizedBox(height: spacing.lg),
                 FilledButton(
                   onPressed: busy.value ? null : unlock,
                   child: Text(texts.unlockLabel),

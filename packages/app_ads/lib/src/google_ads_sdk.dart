@@ -346,8 +346,12 @@ class _NativeView extends HookWidget {
     final current = ad.value;
     if (!loaded.value || current == null) return const SizedBox.shrink();
     return ConstrainedBox(
+      // The sizes Google's native templates require: an ad outside them is
+      // not shown.
       constraints: BoxConstraints(
+        // not-a-token: the small and medium template's least height (Google)
         minHeight: style == NativeAdStyle.small ? 90 : 320,
+        // not-a-token: the small and medium template's greatest height (Google)
         maxHeight: style == NativeAdStyle.small ? 200 : 400,
       ),
       child: AdWidget(ad: current),

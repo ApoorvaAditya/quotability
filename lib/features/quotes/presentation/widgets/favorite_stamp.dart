@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quotability/theme/theme_context.dart';
 
 /// Swells [child] briefly each time [isFavorite] changes, not when first
 /// shown; stays still when the device asks for less motion.
@@ -15,15 +16,12 @@ class FavoriteStamp extends HookWidget {
   /// What swells: the star, or the heart on a card.
   final Widget child;
 
-  /// How long the stamp takes.
-  static const Duration duration = Duration(milliseconds: 220);
-
   @override
   Widget build(BuildContext context) {
     final controller = useAnimationController(
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
-          : duration,
+          : context.quoteTokens.stamp,
     );
     final previous = usePrevious(isFavorite);
     useEffect(() {

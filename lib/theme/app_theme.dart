@@ -1,5 +1,5 @@
+import 'package:app_theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:quotability/theme/app_spacing.dart';
 import 'package:quotability/theme/app_tokens.dart';
 
 /// Single source of truth for the app's look on every platform.
@@ -13,6 +13,9 @@ import 'package:quotability/theme/app_tokens.dart';
 ///   platform-aware defaults; `VisualDensity.adaptivePlatformDensity` makes
 ///   desktop and web denser.
 /// - High-contrast variants are provided for the OS accessibility setting.
+/// - Every gap, radius, size, stroke, opacity and duration is a design token
+///   from `app_theme` (`appDesignTokens`): change a value there, or register
+///   a copy here, to re-skin every screen and package at once.
 abstract final class AppTheme {
   /// The ink everything is drawn in, light mode.
   static const Color seedColor = AppInk.night;
@@ -73,7 +76,7 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: ground,
       fontFamily: AppFonts.ui,
       visualDensity: VisualDensity.adaptivePlatformDensity,
-      extensions: const [AppSpacing.regular],
+      extensions: const [...appDesignTokens, AppQuoteTokens.regular],
     );
     return base.copyWith(
       textTheme: _withWeights(base.textTheme),
@@ -87,7 +90,9 @@ abstract final class AppTheme {
         elevation: 0,
         color: soft,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.card),
+          borderRadius: BorderRadius.circular(
+            AppQuoteTokens.regular.cardRadius,
+          ),
         ),
       ),
       // A chosen chip is ink with paper text, like the capture button.
@@ -103,7 +108,9 @@ abstract final class AppTheme {
         filled: true,
         fillColor: soft,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadii.input),
+          borderRadius: BorderRadius.circular(
+            AppQuoteTokens.regular.inputRadius,
+          ),
           borderSide: BorderSide.none,
         ),
       ),

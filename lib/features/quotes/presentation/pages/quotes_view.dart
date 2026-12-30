@@ -16,7 +16,6 @@ import 'package:quotability/features/quotes/presentation/routes/quotes_route.dar
 import 'package:quotability/features/quotes/presentation/widgets/quote_row.dart';
 import 'package:quotability/features/settings/presentation/routes/settings_route.dart';
 import 'package:quotability/l10n/l10n.dart';
-import 'package:quotability/theme/app_tokens.dart';
 import 'package:quotability/theme/theme_context.dart';
 
 /// The list of saved quotes, with search. Expects a [QuotesBloc] above it.
@@ -128,7 +127,8 @@ class _List extends StatelessWidget {
             ),
             sliver: SliverList.separated(
               itemCount: quotes.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
+              separatorBuilder: (_, _) =>
+                  Divider(height: context.strokes.divider),
               itemBuilder: (context, index) {
                 final quote = quotes[index];
                 final bloc = context.read<QuotesBloc>();
@@ -183,8 +183,10 @@ class _SearchField extends HookWidget {
       decoration: InputDecoration(
         prefixIcon: Icon(AppIcons.search.of(context)),
         hintText: context.l10n.quotesSearchLabel,
-        border: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadii.pill)),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(context.quoteTokens.pillRadius),
+          ),
           borderSide: BorderSide.none,
         ),
       ),

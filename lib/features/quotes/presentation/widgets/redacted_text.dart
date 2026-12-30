@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:quotability/theme/app_tokens.dart';
+import 'package:quotability/theme/theme_context.dart';
 
 /// Black bars the shape of [text] set in [style], so a private quote shows
 /// that it is there, and how long it is, without anyone reading it.
@@ -47,7 +47,7 @@ class RedactedText extends StatelessWidget {
                 margin: EdgeInsets.only(bottom: line.descent),
                 decoration: BoxDecoration(
                   color: style.color,
-                  borderRadius: AppRadii.bar,
+                  borderRadius: BorderRadius.circular(context.radii.xs),
                 ),
               ),
           ],

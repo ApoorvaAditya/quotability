@@ -159,7 +159,7 @@ class _SearchPill extends StatelessWidget {
     button: true,
     child: Material(
       color: context.colorScheme.surfaceContainerHighest,
-      borderRadius: BorderRadius.circular(AppRadii.pill),
+      borderRadius: BorderRadius.circular(context.quoteTokens.pillRadius),
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: onPressed,
@@ -217,13 +217,12 @@ class _Stack extends HookWidget {
   static const double throwDistance = 1 / 3;
 
   /// How fast, in widths a second, a flick sends a card away.
-  static const double throwSpeed = 1.5;
+  static const double throwSpeed =
+      1.5; // not-a-token: how hard a flick must be, not a look
 
   /// How far a pull down shuffles.
-  static const double shufflePull = 96;
-
-  /// How long a card takes to fly off.
-  static const Duration flyOff = Duration(milliseconds: 200);
+  static const double shufflePull =
+      96; // not-a-token: a drag distance that shuffles, not a look
 
   /// The spring a card settles back on.
   static const SpringDescription settle = SpringDescription(
@@ -282,7 +281,7 @@ class _Stack extends HookWidget {
                     final side = (drag.value + speed).isNegative ? -1.5 : 1.5;
                     await drag.animateTo(
                       side,
-                      duration: flyOff,
+                      duration: context.quoteTokens.cardFlyOff,
                       curve: Curves.easeOut,
                     );
                     next();
@@ -318,11 +317,11 @@ class _Stack extends HookWidget {
                                         (hue) => hue.color,
                                       ),
                                   borderRadius: BorderRadius.circular(
-                                    AppRadii.card,
+                                    context.quoteTokens.cardRadius,
                                   ),
                                   border: Border.all(
                                     color: context.colorScheme.surface,
-                                    width: 2,
+                                    width: context.quoteTokens.cardBorder,
                                   ),
                                 ),
                               ),
@@ -428,7 +427,7 @@ class _Empty extends StatelessWidget {
     padding: EdgeInsets.all(context.spacing.md),
     child: Material(
       color: context.colorScheme.inverseSurface,
-      borderRadius: BorderRadius.circular(AppRadii.card),
+      borderRadius: BorderRadius.circular(context.quoteTokens.cardRadius),
       child: Padding(
         padding: EdgeInsets.all(context.spacing.lg),
         child: Align(
@@ -437,8 +436,8 @@ class _Empty extends StatelessWidget {
             context.l10n.deckEmpty,
             style: TextStyle(
               fontFamily: AppFonts.quote,
-              fontSize: 40,
-              height: 1.05,
+              fontSize: context.quoteTokens.textLarge,
+              height: context.quoteTokens.lineHeight,
               color: context.colorScheme.onInverseSurface,
             ),
           ),

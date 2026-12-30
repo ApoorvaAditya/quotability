@@ -1,4 +1,5 @@
 import 'package:app_sheets/app_sheets.dart';
+import 'package:app_theme/app_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -248,7 +249,7 @@ void main() {
       await push(tester, 'search', const SheetKind.page());
       expect(
         tester.getSize(page('search')).width,
-        lessThan(AppSheet.asideWidth),
+        lessThan(AppLayout.regular.sheetAsideWidth),
       );
       expect(tester.getSize(page('search')).height, greaterThan(300));
       // What is beside them stays in use.

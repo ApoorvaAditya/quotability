@@ -86,24 +86,6 @@ abstract final class AppInk {
   static const Color dangerNight = Color(0xFFFF6A5C);
 }
 
-/// Corner radii.
-abstract final class AppRadii {
-  /// Text fields.
-  static const double input = 12;
-
-  /// Rows of a list.
-  static const double tile = 20;
-
-  /// Quote cards.
-  static const double card = 28;
-
-  /// Chips and the capture button: fully round.
-  static const double pill = 999;
-
-  /// A redaction bar over a private line.
-  static const BorderRadius bar = BorderRadius.all(Radius.circular(4));
-}
-
 /// The two typefaces, bundled as assets.
 abstract final class AppFonts {
   /// Every quote: somebody's words.

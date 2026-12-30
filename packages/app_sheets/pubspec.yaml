@@ -13,6 +13,8 @@ dependencies:
     path: ../app_core
   app_responsive:
     path: ../app_responsive
+  app_theme:
+    path: ../app_theme
   flutter:
     sdk: flutter
   flutter_hooks: ^0.21.4

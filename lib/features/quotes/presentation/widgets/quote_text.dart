@@ -6,6 +6,7 @@ import 'package:quotability/features/people/presentation/widgets/person_hue.dart
 import 'package:quotability/features/quotes/domain/value_objects/person_name.dart';
 import 'package:quotability/features/quotes/domain/value_objects/speech_verb.dart';
 import 'package:quotability/theme/app_tokens.dart';
+import 'package:quotability/theme/theme_context.dart';
 
 /// How a verb sets its line: "yelled" is loud, "whispered" is quiet, "sang"
 /// is sung. Every other verb, and no verb, is plain; the word itself still
@@ -48,32 +49,10 @@ enum VerbStyle {
   };
 }
 
-/// The sizes a quote is set at, by how long it is: short lines are big.
-abstract final class QuoteSizes {
-  /// Up to 40 characters.
-  static const double extraLarge = 56;
-
-  /// Up to 90 characters.
-  static const double large = 40;
-
-  /// Up to 180 characters.
-  static const double medium = 28;
-
-  /// Longer.
-  static const double small = 22;
-
-  /// The size for words [length] characters long.
-  static double forLength(int length) => switch (length) {
-    <= 40 => extraLarge,
-    <= 90 => large,
-    <= 180 => medium,
-    _ => small,
-  };
-}
-
 /// The text style of a quote set at [size] in [color], changed by
-/// [verbStyle].
+/// [verbStyle], with the line heights of [tokens] (`context.quoteTokens`).
 TextStyle quoteTextStyle({
+  required AppQuoteTokens tokens,
   required double size,
   required Color color,
   VerbStyle verbStyle = VerbStyle.plain,
@@ -81,7 +60,7 @@ TextStyle quoteTextStyle({
   VerbStyle.plain => TextStyle(
     fontFamily: AppFonts.quote,
     fontSize: size,
-    height: 1.05,
+    height: tokens.lineHeight,
     color: color,
   ),
   VerbStyle.loud => TextStyle(
@@ -89,21 +68,21 @@ TextStyle quoteTextStyle({
     fontWeight: FontWeight.w800,
     fontVariations: const [FontVariation.weight(800)],
     fontSize: size * 0.8,
-    height: 1.05,
+    height: tokens.lineHeight,
     color: color,
   ),
   VerbStyle.quiet => TextStyle(
     fontFamily: AppFonts.quote,
     fontStyle: FontStyle.italic,
     fontSize: size * 0.72,
-    height: 1.1,
-    color: color.withValues(alpha: 0.75),
+    height: tokens.quietLineHeight,
+    color: color.withValues(alpha: tokens.quietOpacity),
   ),
   VerbStyle.sung => TextStyle(
     fontFamily: AppFonts.quote,
     fontStyle: FontStyle.italic,
     fontSize: size,
-    height: 1.05,
+    height: tokens.lineHeight,
     color: color,
   ),
 };

@@ -5,6 +5,7 @@ import 'package:quotability/features/people/domain/entities/people_directory.dar
 import 'package:quotability/features/people/domain/value_objects/person_color.dart';
 import 'package:quotability/features/quotes/presentation/widgets/quote_text.dart';
 import 'package:quotability/theme/app_tokens.dart';
+import 'package:quotability/theme/theme_context.dart';
 
 import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/pump_app.dart';
@@ -26,21 +27,15 @@ void main() {
     expect(VerbStyle.of(const None()), VerbStyle.plain);
   });
 
-  test('short lines are set big, long lines small', () {
-    expect(QuoteSizes.forLength(40), QuoteSizes.extraLarge);
-    expect(QuoteSizes.forLength(41), QuoteSizes.large);
-    expect(QuoteSizes.forLength(90), QuoteSizes.large);
-    expect(QuoteSizes.forLength(180), QuoteSizes.medium);
-    expect(QuoteSizes.forLength(181), QuoteSizes.small);
-  });
-
   test('each verb style has its own type', () {
     const ink = AppInk.night;
-    final plain = quoteTextStyle(size: 40, color: ink);
+    const tokens = AppQuoteTokens.regular;
+    final plain = quoteTextStyle(tokens: tokens, size: 40, color: ink);
     expect(plain.fontFamily, AppFonts.quote);
     expect(plain.fontStyle, isNull);
 
     final loud = quoteTextStyle(
+      tokens: tokens,
       size: 40,
       color: ink,
       verbStyle: VerbStyle.loud,
@@ -50,6 +45,7 @@ void main() {
     expect(loud.fontSize, 32);
 
     final quiet = quoteTextStyle(
+      tokens: tokens,
       size: 40,
       color: ink,
       verbStyle: VerbStyle.quiet,
@@ -59,6 +55,7 @@ void main() {
     expect(quiet.color?.a, lessThan(1));
 
     final sung = quoteTextStyle(
+      tokens: tokens,
       size: 40,
       color: ink,
       verbStyle: VerbStyle.sung,
@@ -80,7 +77,11 @@ void main() {
         QuoteText(
           'It is a bird',
           verbStyle: style,
-          style: quoteTextStyle(size: 20, color: AppInk.night),
+          style: quoteTextStyle(
+            tokens: AppQuoteTokens.regular,
+            size: 20,
+            color: AppInk.night,
+          ),
         ),
       );
       expect(find.text(shown), findsOneWidget);
