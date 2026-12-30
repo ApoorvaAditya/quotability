@@ -455,21 +455,21 @@ String toString() {
 /// @nodoc
 mixin _$ConsentSnapshot {
 
- Map<ConsentPurpose, ConsentStatus> get statuses;
+ IMap<ConsentPurpose, ConsentStatus> get statuses;
 
 
 
 @override
 bool operator ==(Object other) {
   final _this = this as ConsentSnapshot;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConsentSnapshot&&const DeepCollectionEquality().equals(other.statuses, _this.statuses));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConsentSnapshot&&(identical(other.statuses, _this.statuses) || other.statuses == _this.statuses));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ConsentSnapshot;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.statuses));
+  return Object.hash(runtimeType,_this.statuses);
 }
 
 @override
@@ -489,29 +489,23 @@ String toString() {
 
 
 class _ConsentSnapshot extends ConsentSnapshot {
-  const _ConsentSnapshot( Map<ConsentPurpose, ConsentStatus> statuses): _statuses = statuses,super._();
+  const _ConsentSnapshot(this.statuses): super._();
   
 
- final  Map<ConsentPurpose, ConsentStatus> _statuses;
-@override Map<ConsentPurpose, ConsentStatus> get statuses {
-  if (_statuses is EqualUnmodifiableMapView) return _statuses;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(_statuses);
-}
-
+@override final  IMap<ConsentPurpose, ConsentStatus> statuses;
 
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConsentSnapshot&&const DeepCollectionEquality().equals(other.statuses, _statuses));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConsentSnapshot&&(identical(other.statuses, statuses) || other.statuses == statuses));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_statuses));
+    return Object.hash(runtimeType,statuses);
 }
 
 @override

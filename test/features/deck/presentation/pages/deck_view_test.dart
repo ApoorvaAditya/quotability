@@ -34,7 +34,7 @@ void main() {
         position: 0,
         saved: 5,
         today: dayOf('2026-12-30'),
-        people: PeopleDirectory([sam]),
+        people: PeopleDirectory.of([sam]),
         problem: problem,
       );
 

@@ -66,7 +66,7 @@ void main() {
     position: position,
     saved: cards.length,
     today: today,
-    people: PeopleDirectory([sam]),
+    people: PeopleDirectory.of([sam]),
     problem: problem,
   );
 

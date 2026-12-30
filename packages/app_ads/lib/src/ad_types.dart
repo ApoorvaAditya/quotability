@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -98,8 +99,8 @@ abstract class AdUnits with _$AdUnits {
   const new _();
 
   const factory _internal(
-    Map<AdFormat, AdUnitId> android,
-    Map<AdFormat, AdUnitId> ios,
+    IMap<AdFormat, AdUnitId> android,
+    IMap<AdFormat, AdUnitId> ios,
   ) = _AdUnits;
 
   /// Validates that every id is a unit of the right kind of AdMob account
@@ -114,9 +115,7 @@ abstract class AdUnits with _$AdUnits {
         return left(ValueFailure.invalidFormat(failedValue: id.value));
       }
     }
-    return right(
-      AdUnits._internal(Map.unmodifiable(android), Map.unmodifiable(ios)),
-    );
+    return right(AdUnits._internal(android.lock, ios.lock));
   }
 
   /// The unit to use for [format] on [platform] in [environment]: Google's

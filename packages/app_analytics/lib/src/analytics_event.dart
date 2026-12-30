@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -106,7 +107,7 @@ abstract class AnalyticsEvent with _$AnalyticsEvent {
 
   const factory _internal(
     AnalyticsName name,
-    Map<AnalyticsName, AnalyticsValue> parameters,
+    IMap<AnalyticsName, AnalyticsValue> parameters,
   ) = _AnalyticsEvent;
 
   /// Most parameters one event may carry.
@@ -117,7 +118,7 @@ abstract class AnalyticsEvent with _$AnalyticsEvent {
     AnalyticsName name, {
     Map<AnalyticsName, AnalyticsValue> parameters = const {},
   }) => parameters.length <= maxParameters
-      ? right(AnalyticsEvent._internal(name, Map.unmodifiable(parameters)))
+      ? right(AnalyticsEvent._internal(name, parameters.lock))
       : left(
           ValueFailure.aboveMaximum(
             failedValue: parameters.length,

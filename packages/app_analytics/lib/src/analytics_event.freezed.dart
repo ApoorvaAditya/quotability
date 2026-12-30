@@ -82,21 +82,21 @@ String toString() {
 /// @nodoc
 mixin _$AnalyticsEvent {
 
- AnalyticsName get name; Map<AnalyticsName, AnalyticsValue> get parameters;
+ AnalyticsName get name; IMap<AnalyticsName, AnalyticsValue> get parameters;
 
 
 
 @override
 bool operator ==(Object other) {
   final _this = this as AnalyticsEvent;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AnalyticsEvent&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.parameters, _this.parameters));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AnalyticsEvent&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.parameters, _this.parameters) || other.parameters == _this.parameters));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AnalyticsEvent;
-  return Object.hash(runtimeType,_this.name,const DeepCollectionEquality().hash(_this.parameters));
+  return Object.hash(runtimeType,_this.name,_this.parameters);
 }
 
 @override
@@ -116,30 +116,24 @@ String toString() {
 
 
 class _AnalyticsEvent extends AnalyticsEvent {
-  const _AnalyticsEvent(this.name,  Map<AnalyticsName, AnalyticsValue> parameters): _parameters = parameters,super._();
+  const _AnalyticsEvent(this.name, this.parameters): super._();
   
 
 @override final  AnalyticsName name;
- final  Map<AnalyticsName, AnalyticsValue> _parameters;
-@override Map<AnalyticsName, AnalyticsValue> get parameters {
-  if (_parameters is EqualUnmodifiableMapView) return _parameters;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(_parameters);
-}
-
+@override final  IMap<AnalyticsName, AnalyticsValue> parameters;
 
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnalyticsEvent&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.parameters, _parameters));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnalyticsEvent&&(identical(other.name, name) || other.name == name)&&(identical(other.parameters, parameters) || other.parameters == parameters));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,name,const DeepCollectionEquality().hash(_parameters));
+    return Object.hash(runtimeType,name,parameters);
 }
 
 @override

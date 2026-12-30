@@ -337,7 +337,7 @@ as PushPlatform,
 /// @nodoc
 mixin _$PushMessage {
 
- Option<String> get id; Option<String> get title; Option<String> get body; Map<String, String> get data;
+ Option<String> get id; Option<String> get title; Option<String> get body; IMap<String, String> get data;
 /// Create a copy of PushMessage
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -349,14 +349,14 @@ $PushMessageCopyWith<PushMessage> get copyWith => _$PushMessageCopyWithImpl<Push
 @override
 bool operator ==(Object other) {
   final _this = this as PushMessage;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PushMessage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.body, _this.body) || other.body == _this.body)&&const DeepCollectionEquality().equals(other.data, _this.data));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PushMessage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.data, _this.data) || other.data == _this.data));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PushMessage;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.body,const DeepCollectionEquality().hash(_this.data));
+  return Object.hash(runtimeType,_this.id,_this.title,_this.body,_this.data);
 }
 
 @override
@@ -373,7 +373,7 @@ abstract mixin class $PushMessageCopyWith<$Res>  {
   factory $PushMessageCopyWith(PushMessage value, $Res Function(PushMessage) _then) = _$PushMessageCopyWithImpl;
 @useResult
 $Res call({
- Option<String> id, Option<String> title, Option<String> body, Map<String, String> data
+ Option<String> id, Option<String> title, Option<String> body, IMap<String, String> data
 });
 
 
@@ -396,7 +396,7 @@ id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as Option<String>,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as Option<String>,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as Option<String>,data: null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
-as Map<String, String>,
+as IMap<String, String>,
   ));
 }
 
@@ -481,7 +481,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Option<String> id,  Option<String> title,  Option<String> body,  Map<String, String> data)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Option<String> id,  Option<String> title,  Option<String> body,  IMap<String, String> data)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PushMessage() when $default != null:
 return $default(_that.id,_that.title,_that.body,_that.data);case _:
@@ -502,7 +502,7 @@ return $default(_that.id,_that.title,_that.body,_that.data);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Option<String> id,  Option<String> title,  Option<String> body,  Map<String, String> data)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Option<String> id,  Option<String> title,  Option<String> body,  IMap<String, String> data)  $default,) {final _that = this;
 switch (_that) {
 case _PushMessage():
 return $default(_that.id,_that.title,_that.body,_that.data);case _:
@@ -522,7 +522,7 @@ return $default(_that.id,_that.title,_that.body,_that.data);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Option<String> id,  Option<String> title,  Option<String> body,  Map<String, String> data)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Option<String> id,  Option<String> title,  Option<String> body,  IMap<String, String> data)?  $default,) {final _that = this;
 switch (_that) {
 case _PushMessage() when $default != null:
 return $default(_that.id,_that.title,_that.body,_that.data);case _:
@@ -537,19 +537,13 @@ return $default(_that.id,_that.title,_that.body,_that.data);case _:
 
 
 class _PushMessage implements PushMessage {
-  const _PushMessage({required this.id, required this.title, required this.body, required  Map<String, String> data}): _data = data;
+  const _PushMessage({required this.id, required this.title, required this.body, required this.data});
   
 
 @override final  Option<String> id;
 @override final  Option<String> title;
 @override final  Option<String> body;
- final  Map<String, String> _data;
-@override Map<String, String> get data {
-  if (_data is EqualUnmodifiableMapView) return _data;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(_data);
-}
-
+@override final  IMap<String, String> data;
 
 /// Create a copy of PushMessage
 /// with the given fields replaced by the non-null parameter values.
@@ -561,13 +555,13 @@ _$PushMessageCopyWith<_PushMessage> get copyWith => __$PushMessageCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PushMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&const DeepCollectionEquality().equals(other.data, _data));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PushMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&(identical(other.data, data) || other.data == data));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,body,const DeepCollectionEquality().hash(_data));
+    return Object.hash(runtimeType,id,title,body,data);
 }
 
 @override
@@ -583,7 +577,7 @@ abstract mixin class _$PushMessageCopyWith<$Res> implements $PushMessageCopyWith
   factory _$PushMessageCopyWith(_PushMessage value, $Res Function(_PushMessage) _then) = __$PushMessageCopyWithImpl;
 @override @useResult
 $Res call({
- Option<String> id, Option<String> title, Option<String> body, Map<String, String> data
+ Option<String> id, Option<String> title, Option<String> body, IMap<String, String> data
 });
 
 
@@ -605,8 +599,8 @@ class __$PushMessageCopyWithImpl<$Res>
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as Option<String>,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as Option<String>,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
-as Option<String>,data: null == data ? _self._data : data // ignore: cast_nullable_to_non_nullable
-as Map<String, String>,
+as Option<String>,data: null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as IMap<String, String>,
   ));
 }
 

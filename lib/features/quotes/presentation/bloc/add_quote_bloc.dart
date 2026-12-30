@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -65,9 +66,9 @@ class AddQuoteBloc extends Bloc<AddQuoteEvent, AddQuoteState> {
     final people = await _getPeople(const NoParams());
     emit(
       state.copyWith(
-        recentSpeakers: names.getOrElse((_) => state.recentSpeakers),
-        knownTags: tags.getOrElse((_) => state.knownTags),
-        people: people.match((_) => state.people, PeopleDirectory.new),
+        recentSpeakers: names.match((_) => state.recentSpeakers, IList.new),
+        knownTags: tags.match((_) => state.knownTags, IList.new),
+        people: people.match((_) => state.people, PeopleDirectory.of),
       ),
     );
   }

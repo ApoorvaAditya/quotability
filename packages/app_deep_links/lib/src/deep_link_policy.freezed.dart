@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$DeepLinkPolicy {
 
- Set<String> get schemes; Set<String> get hosts;
+ ISet<String> get schemes; ISet<String> get hosts;
 
 
 
@@ -49,36 +49,24 @@ String toString() {
 
 
 class _DeepLinkPolicy extends DeepLinkPolicy {
-  const _DeepLinkPolicy( Set<String> schemes,  Set<String> hosts): _schemes = schemes,_hosts = hosts,super._();
+  const _DeepLinkPolicy(this.schemes, this.hosts): super._();
   
 
- final  Set<String> _schemes;
-@override Set<String> get schemes {
-  if (_schemes is EqualUnmodifiableSetView) return _schemes;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(_schemes);
-}
-
- final  Set<String> _hosts;
-@override Set<String> get hosts {
-  if (_hosts is EqualUnmodifiableSetView) return _hosts;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(_hosts);
-}
-
+@override final  ISet<String> schemes;
+@override final  ISet<String> hosts;
 
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeepLinkPolicy&&const DeepCollectionEquality().equals(other.schemes, _schemes)&&const DeepCollectionEquality().equals(other.hosts, _hosts));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeepLinkPolicy&&const DeepCollectionEquality().equals(other.schemes, schemes)&&const DeepCollectionEquality().equals(other.hosts, hosts));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_schemes),const DeepCollectionEquality().hash(_hosts));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(schemes),const DeepCollectionEquality().hash(hosts));
 }
 
 @override

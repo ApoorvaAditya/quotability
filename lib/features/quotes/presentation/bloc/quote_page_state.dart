@@ -10,7 +10,7 @@ sealed class QuotePageState with _$QuotePageState {
   /// or after; [people] colour who said what. [problem] is set when the last
   /// change could not be saved.
   const factory ready({
-    required List<Quote> quotes,
+    required IList<Quote> quotes,
     @Default(PeopleDirectory.empty) PeopleDirectory people,
     @Default(None()) Option<QuotesFailure> problem,
   }) = QuotePageReady;

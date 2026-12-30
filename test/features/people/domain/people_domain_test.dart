@@ -61,7 +61,7 @@ void main() {
   });
 
   group('PeopleDirectory', () {
-    final directory = PeopleDirectory([
+    final directory = PeopleDirectory.of([
       personOf(1, 'Priya Shah', aliases: ['Pri']),
       personOf(2, 'Sam'),
     ]);

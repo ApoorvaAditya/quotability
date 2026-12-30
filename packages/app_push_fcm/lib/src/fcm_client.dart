@@ -1,4 +1,5 @@
 import 'package:app_push/app_push.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:fpdart/fpdart.dart';
@@ -103,7 +104,7 @@ final class FirebaseFcmClient implements FcmClient {
         .filter((s) => s.isNotEmpty),
     data: {
       for (final entry in message.data.entries) entry.key: '${entry.value}',
-    },
+    }.lock,
   );
 
   /// The package's permission for an FCM [status].

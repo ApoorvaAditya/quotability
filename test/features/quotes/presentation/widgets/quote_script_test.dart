@@ -23,7 +23,7 @@ void main() {
         body: SingleChildScrollView(
           child: QuoteScript(
             quote: quote,
-            people: PeopleDirectory([mom]),
+            people: PeopleDirectory.of([mom]),
             onSpeakerPressed: canOpen ? opened.add : null,
           ),
         ),

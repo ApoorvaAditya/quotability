@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:app_core/app_core.dart';
 import 'package:app_push/app_push.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart' show GetItHelper;
@@ -111,7 +112,7 @@ void main() {
         id: Some('1'),
         title: Some('Hi'),
         body: None(),
-        data: {'a': 'b'},
+        data: IMapConst({'a': 'b'}),
       );
       expect(
         message,
@@ -119,7 +120,7 @@ void main() {
           id: Some('1'),
           title: Some('Hi'),
           body: None(),
-          data: {'a': 'b'},
+          data: IMapConst({'a': 'b'}),
         ),
       );
       String name(PushFailure f) => switch (f) {

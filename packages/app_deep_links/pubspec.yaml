@@ -12,6 +12,7 @@ dependencies:
   app_core:
     path: ../app_core
   app_links: ^7.2.2
+  fast_immutable_collections: ^12.1.0
   flutter:
     sdk: flutter
   fpdart: ^1.2.0

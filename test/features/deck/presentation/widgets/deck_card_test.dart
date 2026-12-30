@@ -56,7 +56,7 @@ void main() {
     final opened = await pump(
       tester,
       quoteOf(1, turns: [turnOf('Hi', speaker: 'Sam')]),
-      people: PeopleDirectory([sam]),
+      people: PeopleDirectory.of([sam]),
     );
     expect(ground(tester), PersonHue.lime.color);
     await tester.tap(find.text('Sam said'));
@@ -69,7 +69,7 @@ void main() {
     await pump(
       tester,
       quoteOf(1, turns: [turnOf('Hi', speaker: 'Sam')]),
-      people: PeopleDirectory([sam]),
+      people: PeopleDirectory.of([sam]),
       canOpen: false,
     );
     expect(find.byType(InkWell), findsNothing);

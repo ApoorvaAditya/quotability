@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -118,7 +119,7 @@ abstract class TrayConfig with _$TrayConfig {
   const factory _internal(
     String iconAsset,
     String tooltip,
-    List<TrayItem> items,
+    IList<TrayItem> items,
   ) = _TrayConfig;
 
   /// Validates the combination.
@@ -135,11 +136,7 @@ abstract class TrayConfig with _$TrayConfig {
       return left(const ValueFailure.invalidFormat(failedValue: 'items'));
     }
     return right(
-      TrayConfig._internal(
-        iconAsset.trim(),
-        tooltip.trim(),
-        List.unmodifiable(items),
-      ),
+      TrayConfig._internal(iconAsset.trim(), tooltip.trim(), items.lock),
     );
   }
 }

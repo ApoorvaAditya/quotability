@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
@@ -64,7 +65,7 @@ void main() {
   PeopleBloc build() =>
       PeopleBloc(getPeople, getQuotes, save, update, merge, delete);
 
-  final ready = PeopleState.ready(people: [priya], quotes: [quote]);
+  final ready = PeopleState.ready(people: [priya].lock, quotes: [quote].lock);
 
   blocTest<PeopleBloc, PeopleState>(
     'loads the people and their quotes',
@@ -81,7 +82,7 @@ void main() {
     build: build,
     act: (bloc) => bloc.add(const PeopleEvent.started()),
     expect: () => [
-      PeopleState.ready(people: [priya], quotes: const []),
+      PeopleState.ready(people: [priya].lock, quotes: const IListConst([])),
     ],
   );
 
@@ -139,7 +140,10 @@ void main() {
         '$name, then shows what is stored',
         setUp: () => answer(right(priya), right(unit)),
         build: build,
-        seed: () => PeopleState.ready(people: [priya, pirya], quotes: const []),
+        seed: () => PeopleState.ready(
+          people: [priya, pirya].lock,
+          quotes: const IListConst([]),
+        ),
         act: (bloc) => bloc.add(event),
         expect: () => [ready],
         verify: (_) => verified(),
@@ -153,8 +157,8 @@ void main() {
         act: (bloc) => bloc.add(event),
         expect: () => [
           PeopleState.ready(
-            people: [priya],
-            quotes: [quote],
+            people: [priya].lock,
+            quotes: [quote].lock,
             problem: const Some(failure),
           ),
         ],
@@ -173,7 +177,7 @@ void main() {
   group('what the screens show', () {
     final sam = personOf(3, 'Sam', aliases: ['Sammy']);
     final view = PeopleReady(
-      people: [priya, pirya, sam],
+      people: [priya, pirya, sam].lock,
       quotes: [
         quoteOf(
           1,
@@ -191,11 +195,11 @@ void main() {
             turnOf('Three', speaker: 'Sammy'),
           ],
         ),
-      ],
+      ].lock,
     );
 
     test('a directory of the saved people', () {
-      expect(view.directory, PeopleDirectory([priya, pirya, sam]));
+      expect(view.directory, PeopleDirectory.of([priya, pirya, sam]));
     });
 
     test('a person by id', () {

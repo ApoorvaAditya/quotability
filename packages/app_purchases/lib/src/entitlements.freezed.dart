@@ -15,21 +15,21 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Entitlements {
 
- Map<ProductId, Option<DateTime>> get granted;
+ IMap<ProductId, Option<DateTime>> get granted;
 
 
 
 @override
 bool operator ==(Object other) {
   final _this = this as Entitlements;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Entitlements&&const DeepCollectionEquality().equals(other.granted, _this.granted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Entitlements&&(identical(other.granted, _this.granted) || other.granted == _this.granted));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Entitlements;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.granted));
+  return Object.hash(runtimeType,_this.granted);
 }
 
 @override
@@ -49,29 +49,23 @@ String toString() {
 
 
 class _Entitlements extends Entitlements {
-  const _Entitlements( Map<ProductId, Option<DateTime>> granted): _granted = granted,super._();
+  const _Entitlements(this.granted): super._();
   
 
- final  Map<ProductId, Option<DateTime>> _granted;
-@override Map<ProductId, Option<DateTime>> get granted {
-  if (_granted is EqualUnmodifiableMapView) return _granted;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(_granted);
-}
-
+@override final  IMap<ProductId, Option<DateTime>> granted;
 
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Entitlements&&const DeepCollectionEquality().equals(other.granted, _granted));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Entitlements&&(identical(other.granted, granted) || other.granted == granted));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_granted));
+    return Object.hash(runtimeType,granted);
 }
 
 @override

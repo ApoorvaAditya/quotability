@@ -50,6 +50,7 @@ dependencies:
   cupertino_native_better: ^2.26.1
   cupertino_ui: ^1.1.8
   dio: ^5.12.0
+  fast_immutable_collections: ^12.1.0
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.4

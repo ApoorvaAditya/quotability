@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:quotability/features/quotes/application/add_quote.dart';
@@ -42,10 +43,10 @@ void main() {
   test('builds the quote to save from every line and detail', () {
     final draft = QuoteDraft(
       saidOn: day,
-      turns: const [
+      turns: const IListConst([
         TurnDraft(key: 0, words: 'Hello', speaker: 'Sam'),
         TurnDraft(key: 1, words: 'Hi'),
-      ],
+      ]),
       place: 'Chicago',
       situation: 'At lunch',
       isPrivate: true,
@@ -70,7 +71,7 @@ void main() {
   test('any invalid line or detail means nothing to save', () {
     final good = QuoteDraft(
       saidOn: day,
-      turns: const [TurnDraft(key: 0, words: 'Hello')],
+      turns: const IListConst([TurnDraft(key: 0, words: 'Hello')]),
     );
     expect(good.newQuote.isSome(), isTrue);
     expect(good.withNewTurn().newQuote, const None(), reason: 'empty line');
@@ -119,11 +120,14 @@ void main() {
     test('go into the quote to save', () {
       final draft = QuoteDraft(
         saidOn: day,
-        turns: const [TurnDraft(key: 0, words: 'Hi')],
+        turns: const IListConst([TurnDraft(key: 0, words: 'Hi')]),
       ).withTag('family');
-      expect(draft.newQuote.map((quote) => quote.tags).getOrElse(() => []), [
-        tagOf('family'),
-      ]);
+      expect(
+        draft.newQuote
+            .map((quote) => quote.tags)
+            .getOrElse(() => const IListConst([])),
+        [tagOf('family')],
+      );
     });
   });
 

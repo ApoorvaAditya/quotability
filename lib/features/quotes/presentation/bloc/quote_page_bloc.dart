@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -42,13 +43,13 @@ class QuotePageBloc extends Bloc<QuotePageEvent, QuotePageState> {
     if (state case QuotePageError()) emit(const QuotePageState.loading());
     final quotes = await _getQuotes(const NoParams());
     // People only colour the names: without them the quote still shows.
-    final people = PeopleDirectory(
+    final people = PeopleDirectory.of(
       (await _getPeople(const NoParams())).getOrElse((_) => const []),
     );
     emit(
       quotes.match(
         QuotePageState.error,
-        (quotes) => QuotePageState.ready(quotes: quotes, people: people),
+        (quotes) => QuotePageState.ready(quotes: quotes.lock, people: people),
       ),
     );
   }
@@ -63,7 +64,7 @@ class QuotePageBloc extends Bloc<QuotePageEvent, QuotePageState> {
             quotes: [
               for (final q in ready.quotes)
                 if (q.id == updated.id) updated else q,
-            ],
+            ].lock,
             problem: const None(),
           ),
         ),

@@ -291,7 +291,7 @@ as String,
 /// @nodoc
 mixin _$QuoteDraft {
 
- CalendarDate get saidOn; List<TurnDraft> get turns; String get situation; String get place; bool get isPrivate; List<TagName> get tags;
+ CalendarDate get saidOn; IList<TurnDraft> get turns; String get situation; String get place; bool get isPrivate; IList<TagName> get tags;
 /// Create a copy of QuoteDraft
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -327,7 +327,7 @@ abstract mixin class $QuoteDraftCopyWith<$Res>  {
   factory $QuoteDraftCopyWith(QuoteDraft value, $Res Function(QuoteDraft) _then) = _$QuoteDraftCopyWithImpl;
 @useResult
 $Res call({
- CalendarDate saidOn, List<TurnDraft> turns, String situation, String place, bool isPrivate, List<TagName> tags
+ CalendarDate saidOn, IList<TurnDraft> turns, String situation, String place, bool isPrivate, IList<TagName> tags
 });
 
 
@@ -348,11 +348,11 @@ class _$QuoteDraftCopyWithImpl<$Res>
   return _then(QuoteDraft(
 saidOn: null == saidOn ? _self.saidOn : saidOn // ignore: cast_nullable_to_non_nullable
 as CalendarDate,turns: null == turns ? _self.turns : turns // ignore: cast_nullable_to_non_nullable
-as List<TurnDraft>,situation: null == situation ? _self.situation : situation // ignore: cast_nullable_to_non_nullable
+as IList<TurnDraft>,situation: null == situation ? _self.situation : situation // ignore: cast_nullable_to_non_nullable
 as String,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as String,isPrivate: null == isPrivate ? _self.isPrivate : isPrivate // ignore: cast_nullable_to_non_nullable
 as bool,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
-as List<TagName>,
+as IList<TagName>,
   ));
 }
 
@@ -437,7 +437,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CalendarDate saidOn,  List<TurnDraft> turns,  String situation,  String place,  bool isPrivate,  List<TagName> tags)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CalendarDate saidOn,  IList<TurnDraft> turns,  String situation,  String place,  bool isPrivate,  IList<TagName> tags)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _QuoteDraft() when $default != null:
 return $default(_that.saidOn,_that.turns,_that.situation,_that.place,_that.isPrivate,_that.tags);case _:
@@ -458,7 +458,7 @@ return $default(_that.saidOn,_that.turns,_that.situation,_that.place,_that.isPri
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CalendarDate saidOn,  List<TurnDraft> turns,  String situation,  String place,  bool isPrivate,  List<TagName> tags)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CalendarDate saidOn,  IList<TurnDraft> turns,  String situation,  String place,  bool isPrivate,  IList<TagName> tags)  $default,) {final _that = this;
 switch (_that) {
 case _QuoteDraft():
 return $default(_that.saidOn,_that.turns,_that.situation,_that.place,_that.isPrivate,_that.tags);case _:
@@ -478,7 +478,7 @@ return $default(_that.saidOn,_that.turns,_that.situation,_that.place,_that.isPri
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CalendarDate saidOn,  List<TurnDraft> turns,  String situation,  String place,  bool isPrivate,  List<TagName> tags)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CalendarDate saidOn,  IList<TurnDraft> turns,  String situation,  String place,  bool isPrivate,  IList<TagName> tags)?  $default,) {final _that = this;
 switch (_that) {
 case _QuoteDraft() when $default != null:
 return $default(_that.saidOn,_that.turns,_that.situation,_that.place,_that.isPrivate,_that.tags);case _:
@@ -493,27 +493,15 @@ return $default(_that.saidOn,_that.turns,_that.situation,_that.place,_that.isPri
 
 
 class _QuoteDraft extends QuoteDraft {
-  const _QuoteDraft({required this.saidOn,  List<TurnDraft> turns = const [TurnDraft(key: 0)], this.situation = '', this.place = '', this.isPrivate = false,  List<TagName> tags = const []}): _turns = turns,_tags = tags,super._();
+  const _QuoteDraft({required this.saidOn, this.turns = const IListConst([TurnDraft(key: 0)]), this.situation = '', this.place = '', this.isPrivate = false, this.tags = const IListConst<TagName>([])}): super._();
   
 
 @override final  CalendarDate saidOn;
- final  List<TurnDraft> _turns;
-@override@JsonKey() List<TurnDraft> get turns {
-  if (_turns is EqualUnmodifiableListView) return _turns;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_turns);
-}
-
+@override@JsonKey() final  IList<TurnDraft> turns;
 @override@JsonKey() final  String situation;
 @override@JsonKey() final  String place;
 @override@JsonKey() final  bool isPrivate;
- final  List<TagName> _tags;
-@override@JsonKey() List<TagName> get tags {
-  if (_tags is EqualUnmodifiableListView) return _tags;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_tags);
-}
-
+@override@JsonKey() final  IList<TagName> tags;
 
 /// Create a copy of QuoteDraft
 /// with the given fields replaced by the non-null parameter values.
@@ -525,13 +513,13 @@ _$QuoteDraftCopyWith<_QuoteDraft> get copyWith => __$QuoteDraftCopyWithImpl<_Quo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuoteDraft&&(identical(other.saidOn, saidOn) || other.saidOn == saidOn)&&const DeepCollectionEquality().equals(other.turns, _turns)&&(identical(other.situation, situation) || other.situation == situation)&&(identical(other.place, place) || other.place == place)&&(identical(other.isPrivate, isPrivate) || other.isPrivate == isPrivate)&&const DeepCollectionEquality().equals(other.tags, _tags));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuoteDraft&&(identical(other.saidOn, saidOn) || other.saidOn == saidOn)&&const DeepCollectionEquality().equals(other.turns, turns)&&(identical(other.situation, situation) || other.situation == situation)&&(identical(other.place, place) || other.place == place)&&(identical(other.isPrivate, isPrivate) || other.isPrivate == isPrivate)&&const DeepCollectionEquality().equals(other.tags, tags));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,saidOn,const DeepCollectionEquality().hash(_turns),situation,place,isPrivate,const DeepCollectionEquality().hash(_tags));
+    return Object.hash(runtimeType,saidOn,const DeepCollectionEquality().hash(turns),situation,place,isPrivate,const DeepCollectionEquality().hash(tags));
 }
 
 @override
@@ -547,7 +535,7 @@ abstract mixin class _$QuoteDraftCopyWith<$Res> implements $QuoteDraftCopyWith<$
   factory _$QuoteDraftCopyWith(_QuoteDraft value, $Res Function(_QuoteDraft) _then) = __$QuoteDraftCopyWithImpl;
 @override @useResult
 $Res call({
- CalendarDate saidOn, List<TurnDraft> turns, String situation, String place, bool isPrivate, List<TagName> tags
+ CalendarDate saidOn, IList<TurnDraft> turns, String situation, String place, bool isPrivate, IList<TagName> tags
 });
 
 
@@ -567,12 +555,12 @@ class __$QuoteDraftCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? saidOn = null,Object? turns = null,Object? situation = null,Object? place = null,Object? isPrivate = null,Object? tags = null,}) {
   return _then(_QuoteDraft(
 saidOn: null == saidOn ? _self.saidOn : saidOn // ignore: cast_nullable_to_non_nullable
-as CalendarDate,turns: null == turns ? _self._turns : turns // ignore: cast_nullable_to_non_nullable
-as List<TurnDraft>,situation: null == situation ? _self.situation : situation // ignore: cast_nullable_to_non_nullable
+as CalendarDate,turns: null == turns ? _self.turns : turns // ignore: cast_nullable_to_non_nullable
+as IList<TurnDraft>,situation: null == situation ? _self.situation : situation // ignore: cast_nullable_to_non_nullable
 as String,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
 as String,isPrivate: null == isPrivate ? _self.isPrivate : isPrivate // ignore: cast_nullable_to_non_nullable
-as bool,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
-as List<TagName>,
+as bool,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as IList<TagName>,
   ));
 }
 

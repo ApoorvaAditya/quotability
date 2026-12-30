@@ -320,7 +320,7 @@ $NewQuoteCopyWith<$Res> get quote {
 /// @nodoc
 mixin _$AddQuoteState {
 
- AddQuoteTarget get target; List<PersonName> get recentSpeakers; List<TagName> get knownTags; PeopleDirectory get people; AddQuoteStatus get status;
+ AddQuoteTarget get target; IList<PersonName> get recentSpeakers; IList<TagName> get knownTags; PeopleDirectory get people; AddQuoteStatus get status;
 /// Create a copy of AddQuoteState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -356,7 +356,7 @@ abstract mixin class $AddQuoteStateCopyWith<$Res>  {
   factory $AddQuoteStateCopyWith(AddQuoteState value, $Res Function(AddQuoteState) _then) = _$AddQuoteStateCopyWithImpl;
 @useResult
 $Res call({
- AddQuoteTarget target, List<PersonName> recentSpeakers, List<TagName> knownTags, PeopleDirectory people, AddQuoteStatus status
+ AddQuoteTarget target, IList<PersonName> recentSpeakers, IList<TagName> knownTags, PeopleDirectory people, AddQuoteStatus status
 });
 
 
@@ -377,8 +377,8 @@ class _$AddQuoteStateCopyWithImpl<$Res>
   return _then(AddQuoteState(
 target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
 as AddQuoteTarget,recentSpeakers: null == recentSpeakers ? _self.recentSpeakers : recentSpeakers // ignore: cast_nullable_to_non_nullable
-as List<PersonName>,knownTags: null == knownTags ? _self.knownTags : knownTags // ignore: cast_nullable_to_non_nullable
-as List<TagName>,people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
+as IList<PersonName>,knownTags: null == knownTags ? _self.knownTags : knownTags // ignore: cast_nullable_to_non_nullable
+as IList<TagName>,people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
 as PeopleDirectory,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AddQuoteStatus,
   ));
@@ -492,7 +492,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AddQuoteTarget target,  List<PersonName> recentSpeakers,  List<TagName> knownTags,  PeopleDirectory people,  AddQuoteStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AddQuoteTarget target,  IList<PersonName> recentSpeakers,  IList<TagName> knownTags,  PeopleDirectory people,  AddQuoteStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AddQuoteState() when $default != null:
 return $default(_that.target,_that.recentSpeakers,_that.knownTags,_that.people,_that.status);case _:
@@ -513,7 +513,7 @@ return $default(_that.target,_that.recentSpeakers,_that.knownTags,_that.people,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AddQuoteTarget target,  List<PersonName> recentSpeakers,  List<TagName> knownTags,  PeopleDirectory people,  AddQuoteStatus status)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AddQuoteTarget target,  IList<PersonName> recentSpeakers,  IList<TagName> knownTags,  PeopleDirectory people,  AddQuoteStatus status)  $default,) {final _that = this;
 switch (_that) {
 case _AddQuoteState():
 return $default(_that.target,_that.recentSpeakers,_that.knownTags,_that.people,_that.status);case _:
@@ -533,7 +533,7 @@ return $default(_that.target,_that.recentSpeakers,_that.knownTags,_that.people,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AddQuoteTarget target,  List<PersonName> recentSpeakers,  List<TagName> knownTags,  PeopleDirectory people,  AddQuoteStatus status)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AddQuoteTarget target,  IList<PersonName> recentSpeakers,  IList<TagName> knownTags,  PeopleDirectory people,  AddQuoteStatus status)?  $default,) {final _that = this;
 switch (_that) {
 case _AddQuoteState() when $default != null:
 return $default(_that.target,_that.recentSpeakers,_that.knownTags,_that.people,_that.status);case _:
@@ -548,24 +548,12 @@ return $default(_that.target,_that.recentSpeakers,_that.knownTags,_that.people,_
 
 
 class _AddQuoteState implements AddQuoteState {
-  const _AddQuoteState({this.target = const AddQuoteTarget.newQuote(),  List<PersonName> recentSpeakers = const [],  List<TagName> knownTags = const [], this.people = PeopleDirectory.empty, this.status = const AddQuoteStatus.editing()}): _recentSpeakers = recentSpeakers,_knownTags = knownTags;
+  const _AddQuoteState({this.target = const AddQuoteTarget.newQuote(), this.recentSpeakers = const IListConst<PersonName>([]), this.knownTags = const IListConst<TagName>([]), this.people = PeopleDirectory.empty, this.status = const AddQuoteStatus.editing()});
   
 
 @override@JsonKey() final  AddQuoteTarget target;
- final  List<PersonName> _recentSpeakers;
-@override@JsonKey() List<PersonName> get recentSpeakers {
-  if (_recentSpeakers is EqualUnmodifiableListView) return _recentSpeakers;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_recentSpeakers);
-}
-
- final  List<TagName> _knownTags;
-@override@JsonKey() List<TagName> get knownTags {
-  if (_knownTags is EqualUnmodifiableListView) return _knownTags;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_knownTags);
-}
-
+@override@JsonKey() final  IList<PersonName> recentSpeakers;
+@override@JsonKey() final  IList<TagName> knownTags;
 @override@JsonKey() final  PeopleDirectory people;
 @override@JsonKey() final  AddQuoteStatus status;
 
@@ -579,13 +567,13 @@ _$AddQuoteStateCopyWith<_AddQuoteState> get copyWith => __$AddQuoteStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddQuoteState&&(identical(other.target, target) || other.target == target)&&const DeepCollectionEquality().equals(other.recentSpeakers, _recentSpeakers)&&const DeepCollectionEquality().equals(other.knownTags, _knownTags)&&(identical(other.people, people) || other.people == people)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddQuoteState&&(identical(other.target, target) || other.target == target)&&const DeepCollectionEquality().equals(other.recentSpeakers, recentSpeakers)&&const DeepCollectionEquality().equals(other.knownTags, knownTags)&&(identical(other.people, people) || other.people == people)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,target,const DeepCollectionEquality().hash(_recentSpeakers),const DeepCollectionEquality().hash(_knownTags),people,status);
+    return Object.hash(runtimeType,target,const DeepCollectionEquality().hash(recentSpeakers),const DeepCollectionEquality().hash(knownTags),people,status);
 }
 
 @override
@@ -601,7 +589,7 @@ abstract mixin class _$AddQuoteStateCopyWith<$Res> implements $AddQuoteStateCopy
   factory _$AddQuoteStateCopyWith(_AddQuoteState value, $Res Function(_AddQuoteState) _then) = __$AddQuoteStateCopyWithImpl;
 @override @useResult
 $Res call({
- AddQuoteTarget target, List<PersonName> recentSpeakers, List<TagName> knownTags, PeopleDirectory people, AddQuoteStatus status
+ AddQuoteTarget target, IList<PersonName> recentSpeakers, IList<TagName> knownTags, PeopleDirectory people, AddQuoteStatus status
 });
 
 
@@ -621,9 +609,9 @@ class __$AddQuoteStateCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? target = null,Object? recentSpeakers = null,Object? knownTags = null,Object? people = null,Object? status = null,}) {
   return _then(_AddQuoteState(
 target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
-as AddQuoteTarget,recentSpeakers: null == recentSpeakers ? _self._recentSpeakers : recentSpeakers // ignore: cast_nullable_to_non_nullable
-as List<PersonName>,knownTags: null == knownTags ? _self._knownTags : knownTags // ignore: cast_nullable_to_non_nullable
-as List<TagName>,people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
+as AddQuoteTarget,recentSpeakers: null == recentSpeakers ? _self.recentSpeakers : recentSpeakers // ignore: cast_nullable_to_non_nullable
+as IList<PersonName>,knownTags: null == knownTags ? _self.knownTags : knownTags // ignore: cast_nullable_to_non_nullable
+as IList<TagName>,people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
 as PeopleDirectory,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AddQuoteStatus,
   ));

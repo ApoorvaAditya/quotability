@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:app_responsive/app_responsive.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart' show None, Option, Some;
@@ -324,7 +325,7 @@ class _LineEditor extends HookWidget {
   final bool isFirst;
   final bool autofocus;
   final bool canRemove;
-  final List<PersonName> recentSpeakers;
+  final IList<PersonName> recentSpeakers;
   final PeopleDirectory people;
   final ValueChanged<TurnDraft Function(TurnDraft)> onChanged;
 
@@ -630,8 +631,8 @@ class _TagsField extends HookWidget {
     required this.onRemoved,
   });
 
-  final List<TagName> tags;
-  final List<TagName> known;
+  final IList<TagName> tags;
+  final IList<TagName> known;
   final ValueChanged<String> onAdded;
   final ValueChanged<TagName> onRemoved;
 

@@ -1,4 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
@@ -106,7 +107,7 @@ void main() {
   ) async {
     await pump(
       tester,
-      state: AddQuoteState(recentSpeakers: [nameOf('Sam'), nameOf('Mom')]),
+      state: AddQuoteState(recentSpeakers: [nameOf('Sam'), nameOf('Mom')].lock),
     );
     await tester.enterTextVisible(words(), 'Who ate my leftovers?');
     await tap(tester, find.widgetWithText(ChoiceChip, 'Mom'));
@@ -149,7 +150,10 @@ void main() {
   });
 
   testWidgets('a chosen speaker and verb can be taken back', (tester) async {
-    await pump(tester, state: AddQuoteState(recentSpeakers: [nameOf('Sam')]));
+    await pump(
+      tester,
+      state: AddQuoteState(recentSpeakers: [nameOf('Sam')].lock),
+    );
     await tester.enterTextVisible(words(), 'Hi');
     await tap(tester, find.widgetWithText(ChoiceChip, 'Sam'));
     await tap(tester, find.widgetWithText(ChoiceChip, 'whispered'));
@@ -189,8 +193,8 @@ void main() {
     await pump(
       tester,
       state: AddQuoteState(
-        recentSpeakers: [nameOf('Priya'), nameOf('Pat'), nameOf('Sam')],
-        people: PeopleDirectory([
+        recentSpeakers: [nameOf('Priya'), nameOf('Pat'), nameOf('Sam')].lock,
+        people: PeopleDirectory.of([
           personOf(1, 'Pirya', aliases: ['Priya']),
         ]),
       ),
@@ -243,7 +247,7 @@ void main() {
     ) async {
       await pump(
         tester,
-        state: AddQuoteState(knownTags: [tagOf('family'), tagOf('work')]),
+        state: AddQuoteState(knownTags: [tagOf('family'), tagOf('work')].lock),
       );
       await tester.enterTextVisible(words(), 'Hi');
       await reveal(tester, find.text('Tag'));
@@ -485,7 +489,7 @@ void main() {
       final semantics = tester.ensureSemantics();
       await pump(
         tester,
-        state: AddQuoteState(recentSpeakers: [nameOf('Sam')]),
+        state: AddQuoteState(recentSpeakers: [nameOf('Sam')].lock),
         theme: theme,
       );
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));

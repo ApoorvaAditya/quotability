@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:quotability/features/quotes/domain/entities/quote.dart';
@@ -105,7 +106,7 @@ abstract class QuoteModel with _$QuoteModel {
                     place: place,
                     isFavorite: isFavorite,
                     isPrivate: isPrivate,
-                    tags: tags,
+                    tags: tags.lock,
                   ),
                 ),
               ),

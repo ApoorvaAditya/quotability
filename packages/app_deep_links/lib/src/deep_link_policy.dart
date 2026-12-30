@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -14,7 +15,7 @@ part 'deep_link_policy.freezed.dart';
 abstract class DeepLinkPolicy with _$DeepLinkPolicy {
   const new _();
 
-  const factory _internal(Set<String> schemes, Set<String> hosts) =
+  const factory _internal(ISet<String> schemes, ISet<String> hosts) =
       _DeepLinkPolicy;
 
   static final RegExp _scheme = RegExp(r'^[a-z][a-z0-9+.-]{1,31}$');
@@ -53,11 +54,6 @@ abstract class DeepLinkPolicy with _$DeepLinkPolicy {
     if (schemes.isEmpty && hosts.isEmpty) {
       return left(const ValueFailure.invalidFormat(failedValue: 'nothing'));
     }
-    return right(
-      DeepLinkPolicy._internal(
-        Set.unmodifiable(schemes),
-        Set.unmodifiable(hosts),
-      ),
-    );
+    return right(DeepLinkPolicy._internal(schemes.lock, hosts.lock));
   }
 }

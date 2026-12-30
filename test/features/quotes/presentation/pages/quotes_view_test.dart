@@ -151,7 +151,7 @@ void main() {
       QuotesState.loaded(
         quotes: NonEmptyList.of(one),
         query: SearchText.of(''),
-        people: PeopleDirectory([ben]),
+        people: PeopleDirectory.of([ben]),
       ),
     );
     await tester.tap(find.text('Ben said'));

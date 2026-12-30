@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:quotability/features/people/domain/entities/person.dart';
@@ -79,7 +80,7 @@ Quote quoteOf(
     situation: Option.fromNullable(situation).map(situationOf),
     isFavorite: isFavorite,
     isPrivate: isPrivate,
-    tags: [for (final tag in tags) tagOf(tag)],
+    tags: [for (final tag in tags) tagOf(tag)].lock,
   );
 }
 
@@ -93,7 +94,7 @@ Person personOf(
   id: idOf(100 + id),
   name: nameOf(name),
   color: color,
-  aliases: [for (final alias in aliases) nameOf(alias)],
+  aliases: [for (final alias in aliases) nameOf(alias)].lock,
   createdAt: DateTime.utc(2026, 12),
   updatedAt: DateTime.utc(2026, 12),
 );

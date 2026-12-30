@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:app_core/app_core.dart';
 import 'package:app_push/app_push.dart';
 import 'package:app_push_fcm/app_push_fcm.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -80,7 +81,7 @@ void main() {
           id: Some('m1'),
           title: Some('Hi'),
           body: None(),
-          data: {'a': 'b', 'n': '5'},
+          data: IMapConst({'a': 'b', 'n': '5'}),
         ),
       );
     });
@@ -92,7 +93,7 @@ void main() {
           id: None(),
           title: None(),
           body: None(),
-          data: {'k': 'v'},
+          data: IMapConst({'k': 'v'}),
         ),
       );
       expect(
@@ -143,7 +144,7 @@ void main() {
         id: Some('1'),
         title: None(),
         body: None(),
-        data: {},
+        data: IMapConst({}),
       );
       expect((await start()).launchMessage.isSome(), isTrue);
     });
@@ -225,7 +226,7 @@ void main() {
         id: Some('1'),
         title: Some('t'),
         body: None(),
-        data: {},
+        data: IMapConst({}),
       );
       final foreground = <PushMessage>[];
       final opened = <PushMessage>[];

@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -80,7 +81,7 @@ abstract class PushMessage with _$PushMessage {
     required Option<String> id,
     required Option<String> title,
     required Option<String> body,
-    required Map<String, String> data,
+    required IMap<String, String> data,
   }) = _PushMessage;
 }
 

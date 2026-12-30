@@ -226,14 +226,14 @@ void main() {
       );
     });
 
-    test('is unmodifiable', () {
-      expect(
-        () => liveUnits().android[AdFormat.native] = AdUnitId.testUnit(
-          AdFormat.native,
-          AdPlatform.android,
-        ),
-        throwsUnsupportedError,
+    test('is immutable', () {
+      final units = liveUnits();
+      final changed = units.android.add(
+        AdFormat.native,
+        AdUnitId.testUnit(AdFormat.native, AdPlatform.android),
       );
+      expect(changed.containsKey(AdFormat.native), isTrue);
+      expect(units.android.containsKey(AdFormat.native), isFalse);
     });
   });
 

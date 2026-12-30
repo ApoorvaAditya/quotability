@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
@@ -71,7 +72,7 @@ void main() {
     build: build,
     act: (bloc) => bloc.add(const AddQuoteEvent.started()),
     expect: () => [
-      AddQuoteState(recentSpeakers: [nameOf('Sam')]),
+      AddQuoteState(recentSpeakers: [nameOf('Sam')].lock),
     ],
   );
 
@@ -85,7 +86,7 @@ void main() {
     build: build,
     act: (bloc) => bloc.add(const AddQuoteEvent.started()),
     expect: () => [
-      AddQuoteState(people: PeopleDirectory([personOf(1, 'Mom')])),
+      AddQuoteState(people: PeopleDirectory.of([personOf(1, 'Mom')])),
     ],
   );
 
@@ -142,7 +143,7 @@ void main() {
     build: build,
     act: (bloc) => bloc.add(const AddQuoteEvent.started()),
     expect: () => [
-      AddQuoteState(knownTags: [tagOf('family')]),
+      AddQuoteState(knownTags: [tagOf('family')].lock),
     ],
   );
 
@@ -153,7 +154,7 @@ void main() {
       when(() => tags(any())).thenAnswer((_) async => left(failure));
     },
     build: build,
-    seed: () => AddQuoteState(knownTags: [tagOf('work')]),
+    seed: () => AddQuoteState(knownTags: [tagOf('work')].lock),
     act: (bloc) => bloc.add(const AddQuoteEvent.started()),
     expect: () => <AddQuoteState>[],
   );
