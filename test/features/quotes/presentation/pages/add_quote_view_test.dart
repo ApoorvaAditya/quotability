@@ -1,0 +1,324 @@
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:quotability/features/quotes/application/add_quote.dart';
+import 'package:quotability/features/quotes/domain/failures/quotes_failure.dart';
+import 'package:quotability/features/quotes/presentation/bloc/add_quote_bloc.dart';
+import 'package:quotability/features/quotes/presentation/pages/add_quote_view.dart';
+import 'package:quotability/theme/app_theme.dart';
+
+import '../../../../helpers/fixtures.dart';
+import 'router_harness.dart';
+
+class _MockBloc extends MockBloc<AddQuoteEvent, AddQuoteState>
+    implements AddQuoteBloc;
+
+void main() {
+  late _MockBloc bloc;
+  final today = dayOf('2026-12-29');
+  const home = Key('home');
+
+  setUpAll(() => registerFallbackValue(const AddQuoteEvent.started()));
+
+  setUp(() => bloc = _MockBloc());
+
+  Future<void> pump(
+    WidgetTester tester, {
+    AddQuoteState state = const AddQuoteState(),
+    Stream<AddQuoteState>? states,
+    ThemeData? theme,
+  }) async {
+    whenListen(
+      bloc,
+      states ?? const Stream<AddQuoteState>.empty(),
+      initialState: state,
+    );
+    await pumpWithRouter(
+      tester,
+      const Scaffold(key: home),
+      newScreen: BlocProvider<AddQuoteBloc>.value(
+        value: bloc,
+        child: AddQuoteView(today: today),
+      ),
+      initialLocation: '/new',
+      theme: theme,
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Finder words([int index = 0]) => find.byType(TextField).at(index);
+
+  /// Scrolls [finder] into view, then taps it.
+  Future<void> tap(WidgetTester tester, Finder finder) async {
+    // Typing scrolls the caret into view with an animation: let it finish.
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
+  }
+
+  ButtonStyleButton saveButton(WidgetTester tester) =>
+      tester.widget<ButtonStyleButton>(
+        find.ancestor(
+          of: find.text('Save'),
+          matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+        ),
+      );
+
+  NewQuote savedQuote() {
+    final event = verify(() => bloc.add(captureAny())).captured.last;
+    return switch (event) {
+      AddQuoteSaved(:final quote) => quote,
+      _ => fail('expected a save, got $event'),
+    };
+  }
+
+  testWidgets('saving needs words, and saves just the words', (tester) async {
+    await pump(tester);
+    expect(saveButton(tester).onPressed, isNull);
+
+    await tester.enterTextVisible(words(), '  Not today  ');
+    await tester.pump();
+    await tap(tester, find.text('Save'));
+    final quote = savedQuote();
+    expect(quote.turns.items, [turnOf('Not today')]);
+    expect(quote.saidOn, today);
+    expect(quote.place, const None());
+    expect(quote.isPrivate, isFalse);
+  });
+
+  testWidgets('who, how, to whom, where, when and private all go in', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      state: AddQuoteState(recentSpeakers: [nameOf('Sam'), nameOf('Mom')]),
+    );
+    await tester.enterTextVisible(words(), 'Who ate my leftovers?');
+    await tap(tester, find.widgetWithText(ChoiceChip, 'Mom'));
+    await tap(tester, find.widgetWithText(ChoiceChip, 'yelled'));
+    await tester.pump();
+    await tap(tester, find.text('To whom'));
+    await tester.pump();
+    await tester.enterTextVisible(
+      find.widgetWithText(TextField, 'Said to'),
+      'Dad',
+    );
+    await tap(tester, find.text('Where'));
+    await tester.pump();
+    await tester.enterTextVisible(
+      find.widgetWithText(TextField, 'Where'),
+      'Kitchen',
+    );
+    await tap(tester, find.text('When'));
+    await tester.pump();
+    await tester.enterTextVisible(
+      find.widgetWithText(TextField, 'When'),
+      'Sunday',
+    );
+    await tap(tester, find.text('Private'));
+    await tester.pump();
+    await tap(tester, find.text('Save'));
+
+    final quote = savedQuote();
+    expect(quote.turns.items, [
+      turnOf(
+        'Who ate my leftovers?',
+        speaker: 'Mom',
+        verb: 'yelled',
+        saidTo: 'Dad',
+      ),
+    ]);
+    expect(quote.place, Some(placeOf('Kitchen')));
+    expect(quote.situation, Some(situationOf('Sunday')));
+    expect(quote.isPrivate, isTrue);
+  });
+
+  testWidgets('a chosen speaker and verb can be taken back', (tester) async {
+    await pump(tester, state: AddQuoteState(recentSpeakers: [nameOf('Sam')]));
+    await tester.enterTextVisible(words(), 'Hi');
+    await tap(tester, find.widgetWithText(ChoiceChip, 'Sam'));
+    await tap(tester, find.widgetWithText(ChoiceChip, 'whispered'));
+    await tester.pump();
+    await tap(tester, find.widgetWithText(ChoiceChip, 'Sam'));
+    await tap(tester, find.widgetWithText(ChoiceChip, 'said'));
+    await tester.pump();
+    await tap(tester, find.text('Save'));
+    expect(savedQuote().turns.items, [turnOf('Hi')]);
+  });
+
+  testWidgets('a new name is typed, then shown as a chosen chip', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.enterTextVisible(words(), 'Hi');
+    await tap(tester, find.text('Name'));
+    await tester.pump();
+    await tester.enterTextVisible(
+      find.widgetWithText(TextField, 'Who said it'),
+      'Priya',
+    );
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump();
+    expect(find.widgetWithText(ChoiceChip, 'Priya'), findsOneWidget);
+    await tap(tester, find.text('Save'));
+    expect(savedQuote().turns.items, [turnOf('Hi', speaker: 'Priya')]);
+
+    await tap(tester, find.widgetWithText(ChoiceChip, 'Priya'));
+    await tester.pump();
+    expect(find.widgetWithText(ChoiceChip, 'Priya'), findsNothing);
+  });
+
+  testWidgets('Return adds a reply line, which can be removed', (tester) async {
+    await pump(tester);
+    await tester.enterTextVisible(words(), 'Hello');
+    await tester.testTextInput.receiveAction(TextInputAction.next);
+    await tester.pump();
+    expect(find.text('Their reply'), findsOneWidget);
+    expect(saveButton(tester).onPressed, isNull, reason: 'reply is empty');
+
+    await tester.enterTextVisible(
+      find.widgetWithText(TextField, 'Their reply'),
+      'Hi',
+    );
+    await tester.pump();
+    await tap(tester, find.text('Save'));
+    expect(savedQuote().turns.items, [turnOf('Hello'), turnOf('Hi')]);
+
+    await tester.tap(find.byTooltip('Remove this line').last);
+    await tester.pump();
+    expect(find.byTooltip('Remove this line'), findsNothing);
+  });
+
+  testWidgets('the day can be changed', (tester) async {
+    await pump(tester);
+    expect(find.text('Today'), findsOneWidget);
+    await tap(tester, find.text('Today'));
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('15'));
+    await tap(tester, find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dec 15, 2026'), findsOneWidget);
+
+    await tester.enterTextVisible(words(), 'Hi');
+    await tester.pump();
+    await tap(tester, find.text('Save'));
+    expect(savedQuote().saidOn, dayOf('2026-12-15'));
+  });
+
+  testWidgets('swiping up saves', (tester) async {
+    await pump(tester);
+    await tester.enterTextVisible(words(), 'Hi');
+    await tester.pump();
+    await tester.fling(
+      find.text('Swipe up to save · Return for a reply'),
+      const Offset(0, -300),
+      1500,
+    );
+    await tester.pump();
+    expect(savedQuote().turns.items, [turnOf('Hi')]);
+  });
+
+  testWidgets('Cancel closes at once when nothing is typed', (tester) async {
+    await pump(tester);
+    await tester.tap(find.byTooltip('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(home), findsOneWidget);
+  });
+
+  testWidgets('Cancel asks before throwing away what was typed', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.enterTextVisible(words(), 'Hi');
+    await tester.tap(find.byTooltip('Cancel'));
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Keep editing'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(home), findsNothing);
+
+    await tester.tap(find.byTooltip('Cancel'));
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Discard'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(home), findsOneWidget);
+  });
+
+  testWidgets('closes once saved', (tester) async {
+    await pump(
+      tester,
+      states: Stream.value(
+        AddQuoteState(status: AddQuoteStatus.saved(quoteOf(1))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(home), findsOneWidget);
+  });
+
+  testWidgets('reports a failed save and keeps what was typed', (tester) async {
+    await pump(
+      tester,
+      states: Stream.value(
+        const AddQuoteState(
+          status: AddQuoteStatus.failed(QuotesFailure.storage()),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(SnackBar), findsOneWidget);
+  });
+
+  testWidgets('nothing happens on screen while saving starts', (tester) async {
+    await pump(
+      tester,
+      states: Stream.value(
+        const AddQuoteState(status: AddQuoteStatus.saving()),
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(SnackBar), findsNothing);
+    expect(find.byKey(home), findsNothing);
+  });
+
+  testWidgets('cannot save twice while saving', (tester) async {
+    await pump(
+      tester,
+      state: const AddQuoteState(status: AddQuoteStatus.saving()),
+    );
+    await tester.enterTextVisible(words(), 'Hi');
+    await tester.pump();
+    expect(saveButton(tester).onPressed, isNull);
+  });
+
+  for (final (name, theme) in [
+    ('light', AppTheme.light()),
+    ('dark', AppTheme.dark()),
+  ]) {
+    testWidgets('meets accessibility guidelines ($name)', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pump(
+        tester,
+        state: AddQuoteState(recentSpeakers: [nameOf('Sam')]),
+        theme: theme,
+      );
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      semantics.dispose();
+    });
+  }
+}
+
+extension on WidgetTester {
+  /// Scrolls [finder] into view, then types [text] into it.
+  Future<void> enterTextVisible(Finder finder, String text) async {
+    await pumpAndSettle();
+    await ensureVisible(finder);
+    await pumpAndSettle();
+    await enterText(finder, text);
+  }
+}

@@ -1,0 +1,334 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class AppLocalizationsEs extends AppLocalizations {
+  AppLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get appTitle => 'Quotability';
+
+  @override
+  String get loadingSemanticLabel => 'Cargando';
+
+  @override
+  String get retryButtonLabel => 'Reintentar';
+
+  @override
+  String get doneButtonLabel => 'Listo';
+
+  @override
+  String get notFoundTitle => 'Página no encontrada';
+
+  @override
+  String get notFoundMessage => 'La página que buscas no existe.';
+
+  @override
+  String get goHomeButtonLabel => 'Ir al inicio';
+
+  @override
+  String get startupErrorMessage =>
+      'La aplicación no pudo iniciarse. Ciérrala e inténtalo de nuevo.';
+
+  @override
+  String get errorScreenMessage =>
+      'Algo salió mal en esta pantalla. Vuelve atrás e inténtalo de nuevo.';
+
+  @override
+  String get networkErrorNoConnection =>
+      'Sin conexión. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get networkErrorTimeout =>
+      'La solicitud tardó demasiado. Inténtalo de nuevo.';
+
+  @override
+  String get networkErrorUnauthorized =>
+      'Tu sesión ha caducado. Vuelve a iniciar sesión.';
+
+  @override
+  String get networkErrorForbidden => 'No tienes permiso para hacer eso.';
+
+  @override
+  String get networkErrorNotFound => 'No encontramos lo que buscabas.';
+
+  @override
+  String get networkErrorRequestRejected =>
+      'No se pudo completar la solicitud.';
+
+  @override
+  String get networkErrorServer =>
+      'Algo salió mal en nuestro servidor. Inténtalo más tarde.';
+
+  @override
+  String get networkErrorBadResponse =>
+      'Recibimos una respuesta inesperada. Inténtalo de nuevo.';
+
+  @override
+  String get networkErrorCancelled => 'La solicitud se canceló.';
+
+  @override
+  String get networkErrorBadCertificate =>
+      'No se pudo establecer una conexión segura.';
+
+  @override
+  String get networkErrorUnexpected => 'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get languageName => 'Español';
+
+  @override
+  String get settingsTitle => 'Ajustes';
+
+  @override
+  String get settingsOpenTooltip => 'Abrir ajustes';
+
+  @override
+  String get settingsThemeSection => 'Tema';
+
+  @override
+  String get settingsThemeSystem => 'Predeterminado del sistema';
+
+  @override
+  String get settingsThemeLight => 'Claro';
+
+  @override
+  String get settingsThemeDark => 'Oscuro';
+
+  @override
+  String get settingsLanguageSection => 'Idioma';
+
+  @override
+  String get settingsLanguageSystem => 'Predeterminado del sistema';
+
+  @override
+  String get settingsErrorStorage =>
+      'No se pudieron guardar tus ajustes. Inténtalo de nuevo.';
+
+  @override
+  String get settingsErrorCorruptedData =>
+      'No se pudieron leer tus ajustes guardados; se usan los predeterminados.';
+
+  @override
+  String get offlineDataSection => 'Datos sin conexión';
+
+  @override
+  String get offlineDataDescription =>
+      'Las copias guardadas permiten mostrar tus últimos datos cuando no tienes conexión. Borrarlas libera espacio; la próxima vez que estés sin conexión esos datos no estarán disponibles.';
+
+  @override
+  String get offlineDataClearButton => 'Borrar datos sin conexión';
+
+  @override
+  String get offlineDataCleared => 'Datos sin conexión borrados.';
+
+  @override
+  String get offlineDataClearFailed =>
+      'No se pudieron borrar todos los datos sin conexión. Inténtalo de nuevo.';
+
+  @override
+  String get quotesAddButton => 'Añadir cita';
+
+  @override
+  String get quotesEmpty =>
+      'Todavía no hay nada. Cuando alguien diga algo que valga la pena guardar, toca Añadir cita.';
+
+  @override
+  String get quotesNoMatches => 'Ninguna cita coincide con tu búsqueda.';
+
+  @override
+  String get quotesSearchLabel => 'Busca citas, personas y lugares';
+
+  @override
+  String get quotesErrorStorage =>
+      'No se pudieron leer tus citas guardadas. Inténtalo de nuevo.';
+
+  @override
+  String quoteWords(String words) {
+    return '«$words»';
+  }
+
+  @override
+  String quoteAttribution(String attribution) {
+    return '— $attribution';
+  }
+
+  @override
+  String quoteBySpeaker(String speaker) {
+    return 'dijo $speaker';
+  }
+
+  @override
+  String quoteBySpeakerVerb(String speaker, String verb) {
+    return '$speaker $verb';
+  }
+
+  @override
+  String quoteBySpeakerTo(String speaker, String saidTo) {
+    return '$speaker le dijo a $saidTo';
+  }
+
+  @override
+  String quoteBySpeakerVerbTo(String speaker, String verb, String saidTo) {
+    return '$speaker $verb a $saidTo';
+  }
+
+  @override
+  String quoteTo(String saidTo) {
+    return 'Dicho a $saidTo';
+  }
+
+  @override
+  String quoteVerbTo(String verb, String saidTo) {
+    return '$verb a $saidTo';
+  }
+
+  @override
+  String quoteSaidOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String quoteDetails(String details) {
+    return '$details';
+  }
+
+  @override
+  String get quoteDetailsSeparator => ' · ';
+
+  @override
+  String get quotePrivateLabel => 'Privada';
+
+  @override
+  String get quoteFavoriteButton => 'Añadir a favoritas';
+
+  @override
+  String get quoteUnfavoriteButton => 'Quitar de favoritas';
+
+  @override
+  String get quoteDeleteButton => 'Eliminar cita';
+
+  @override
+  String get quoteDeleteTitle => '¿Eliminar esta cita?';
+
+  @override
+  String get quoteDeleteMessage =>
+      'Se elimina para siempre. No hay forma de recuperarla.';
+
+  @override
+  String get quoteDeleteConfirm => 'Eliminar';
+
+  @override
+  String get quoteDeleteCancel => 'Conservarla';
+
+  @override
+  String get addQuoteTitle => 'Nueva cita';
+
+  @override
+  String get addQuoteSaveButton => 'Guardar';
+
+  @override
+  String get addQuoteWordsLabel => 'Lo que se dijo';
+
+  @override
+  String get addQuoteRemoveLineButton => 'Quitar esta línea';
+
+  @override
+  String get addQuoteSpeakerLabel => 'Quién lo dijo';
+
+  @override
+  String get addQuoteVerbLabel => 'Cómo se dijo';
+
+  @override
+  String get addQuoteSaidToLabel => 'A quién';
+
+  @override
+  String get addQuoteAddLineButton => 'Su respuesta';
+
+  @override
+  String get addQuoteSaidOnPickerTitle => 'Día en que se dijo';
+
+  @override
+  String get addQuotePlaceLabel => 'Dónde';
+
+  @override
+  String get addQuoteSituationLabel => 'Cuándo';
+
+  @override
+  String get addQuoteSituationHint => 'cuando se prendió fuego el horno';
+
+  @override
+  String get addQuotePrivateLabel => 'Privada';
+
+  @override
+  String quotePrivateBy(String speaker) {
+    return 'Privada · $speaker';
+  }
+
+  @override
+  String get quoteShowPrivateButton => 'Mostrar';
+
+  @override
+  String get addQuoteCancelButton => 'Cancelar';
+
+  @override
+  String get addQuoteDiscardTitle => '¿Descartar esta cita?';
+
+  @override
+  String get addQuoteDiscardMessage => 'Lo que escribiste no se guardará.';
+
+  @override
+  String get addQuoteDiscardConfirm => 'Descartar';
+
+  @override
+  String get addQuoteKeepEditing => 'Seguir editando';
+
+  @override
+  String get addQuoteNewNameChip => 'Nombre';
+
+  @override
+  String get addQuoteSaidToChip => 'A quién';
+
+  @override
+  String get addQuoteWhereChip => 'Dónde';
+
+  @override
+  String get addQuoteWhenChip => 'Cuándo';
+
+  @override
+  String get addQuoteToday => 'Hoy';
+
+  @override
+  String addQuoteDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String get addQuoteSwipeHint =>
+      'Desliza hacia arriba para guardar · Intro para una respuesta';
+
+  @override
+  String get addQuoteVerbSaid => 'dijo';
+
+  @override
+  String get addQuoteVerbYelled => 'gritó';
+
+  @override
+  String get addQuoteVerbWhispered => 'susurró';
+
+  @override
+  String get addQuoteVerbSang => 'cantó';
+
+  @override
+  String get addQuoteVerbAsked => 'preguntó';
+}
