@@ -40,9 +40,6 @@ class QuoteScript extends HookWidget {
   /// Opens the saved person who said a line, when the name is tapped.
   final ValueChanged<Person>? onSpeakerPressed;
 
-  /// The largest a line of a back-and-forth is set.
-  static const double largestScriptLine = QuoteSizes.large;
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -75,10 +72,11 @@ class QuoteScript extends HookWidget {
               people: people,
               endSide: sides[index],
               size: single
-                  ? QuoteSizes.forLength(turn.words.value.length)
+                  ? context.quoteTokens.textFor(turn.words.value.length)
                   : math.min(
-                      QuoteSizes.forLength(turn.words.value.length),
-                      largestScriptLine,
+                      context.quoteTokens.textFor(turn.words.value.length),
+                      // A back-and-forth is set no larger than this.
+                      context.quoteTokens.textLarge,
                     ),
               onSpeakerPressed: onSpeakerPressed,
             ),
@@ -160,6 +158,7 @@ class _Line extends StatelessWidget {
             verbStyle: verbStyle,
             textAlign: align,
             style: quoteTextStyle(
+              tokens: context.quoteTokens,
               size: size,
               color: context.colorScheme.onSurface,
               verbStyle: verbStyle,
@@ -221,7 +220,8 @@ class _Hidden extends StatelessWidget {
         RedactedText(
           text: quote.turns.items.map((turn) => turn.words.value).join('\n'),
           style: quoteTextStyle(
-            size: QuoteSizes.medium,
+            tokens: context.quoteTokens,
+            size: context.quoteTokens.textMedium,
             color: context.colorScheme.onSurface,
           ),
           semanticLabel: l10n.quotePrivateLabel,

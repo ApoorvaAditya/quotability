@@ -1,5 +1,6 @@
 import 'package:app_skeleton/src/skeleton.dart';
 import 'package:app_skeleton/src/skeleton_label.dart';
+import 'package:app_theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A list-row placeholder: an optional round leading shape and two text
@@ -12,31 +13,35 @@ class SkeletonListTile extends StatelessWidget {
   final bool hasLeading;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.symmetric(
-      horizontal: 16,
-      vertical: 12,
-    ),
-    child: Row(
-      children: [
-        if (hasLeading) ...[
-          const SkeletonBone.circle(diameter: 40),
-          const SizedBox(width: 16),
-        ],
-        const Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SkeletonBone.line(widthFactor: 0.7, height: 16),
-              SizedBox(height: 8),
-              SkeletonBone.line(widthFactor: 0.45),
-            ],
+  Widget build(BuildContext context) {
+    final spacing = context.spacing;
+    final sizes = context.sizes;
+    return Padding(
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: spacing.md,
+        vertical: spacing.smPlus,
+      ),
+      child: Row(
+        children: [
+          if (hasLeading) ...[
+            SkeletonBone.circle(diameter: sizes.avatar),
+            SizedBox(width: spacing.md),
+          ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SkeletonBone.line(widthFactor: 0.7, height: sizes.titleLine),
+                SizedBox(height: spacing.sm),
+                const SkeletonBone.line(widthFactor: 0.45),
+              ],
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 /// A skeleton of a list: [itemCount] [SkeletonListTile]s, 1 to [maxItems].

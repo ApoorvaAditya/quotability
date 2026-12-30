@@ -1,8 +1,9 @@
-import 'package:app_sheets/src/sheet.dart';
+import 'package:app_theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The top of a page on a sheet: its name, and the button that closes it. The
-/// app supplies the button, in its own style. Starts below the handle.
+/// app supplies the button, in its own style. Starts below the handle
+/// (`context.sizes.sheetGrip`).
 class SheetTitleBar extends StatelessWidget {
   /// Creates the bar.
   const new({required this.title, required this.closeButton, super.key});
@@ -15,14 +16,14 @@ class SheetTitleBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.fromSTEB(
-      24,
-      AppSheet.handleHeight,
-      16,
-      8,
+    padding: EdgeInsetsDirectional.fromSTEB(
+      context.spacing.lg,
+      context.sizes.sheetGrip,
+      context.spacing.md,
+      context.spacing.sm,
     ),
     child: Row(
-      spacing: 8,
+      spacing: context.spacing.sm,
       children: [
         Expanded(
           child: Semantics(

@@ -50,9 +50,6 @@ class QuoteRow extends HookWidget {
   /// Opens the quote on its own page, when the words are tapped.
   final VoidCallback? onPressed;
 
-  /// The size lines are set at in the list.
-  static const double lineSize = 22;
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -158,7 +155,7 @@ class _Tappable extends StatelessWidget {
   Widget build(BuildContext context) => switch (onPressed) {
     final VoidCallback open => InkWell(
       onTap: open,
-      borderRadius: BorderRadius.circular(AppRadii.input),
+      borderRadius: BorderRadius.circular(context.quoteTokens.inputRadius),
       child: child,
     ),
     null => child,
@@ -192,7 +189,8 @@ class _Line extends StatelessWidget {
             l10n.quoteWords(turn.words.value),
             verbStyle: verbStyle,
             style: quoteTextStyle(
-              size: QuoteRow.lineSize,
+              tokens: context.quoteTokens,
+              size: context.quoteTokens.rowText,
               color: context.colorScheme.onSurface,
               verbStyle: verbStyle,
             ),
@@ -267,7 +265,8 @@ class _Hidden extends StatelessWidget {
         RedactedText(
           text: quote.turns.items.map((turn) => turn.words.value).join('\n'),
           style: quoteTextStyle(
-            size: QuoteRow.lineSize,
+            tokens: context.quoteTokens,
+            size: context.quoteTokens.rowText,
             color: context.colorScheme.onSurface,
           ),
           semanticLabel: l10n.quotePrivateLabel,

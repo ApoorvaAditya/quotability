@@ -1,5 +1,6 @@
 import 'package:app_sheets/app_sheets.dart';
 import 'package:app_sheets/src/sheet_height.dart' show SharedHeight;
+import 'package:app_theme/app_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -310,7 +311,7 @@ void main() {
       await pull(tester, -300);
       expect(height(tester), closeTo(298, 1));
       await pull(tester, 200);
-      expect(height(tester), closeTo(AppSheet.peekHeight, 1));
+      expect(height(tester), closeTo(AppSizes.regular.sheetPeek, 1));
       await pull(tester, -200);
       expect(height(tester), closeTo(298, 1));
     });

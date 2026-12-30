@@ -61,7 +61,7 @@ class DeckCard extends StatelessWidget {
       0,
       (sum, turn) => sum + turn.words.value.length,
     );
-    final size = QuoteSizes.forLength(length);
+    final size = context.quoteTokens.textFor(length);
     final meta = context.textTheme.labelMedium?.copyWith(color: ink);
     final details = [
       l10n.quoteSaidOn(quote.saidOn.local),
@@ -70,7 +70,7 @@ class DeckCard extends StatelessWidget {
     ];
     return Material(
       color: ground,
-      borderRadius: BorderRadius.circular(AppRadii.card),
+      borderRadius: BorderRadius.circular(context.quoteTokens.cardRadius),
       clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: EdgeInsets.all(spacing.lg),
@@ -124,6 +124,7 @@ class DeckCard extends StatelessWidget {
                               l10n.quoteWords(turn.words.value),
                               verbStyle: VerbStyle.of(turn.verb),
                               style: quoteTextStyle(
+                                tokens: context.quoteTokens,
                                 size: size,
                                 color: ink,
                                 verbStyle: VerbStyle.of(turn.verb),

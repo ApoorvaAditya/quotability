@@ -68,7 +68,8 @@ Page<void> buildPage(BuildContext context, GoRouterState state) => SheetPage(
 - **Accessible:** screen readers and the arrow keys change the height; only the
   sheet on top can be reached.
 - **Wide windows** and phones on their side get a panel at the start side
-  instead, `AppSheet.asideWidth` wide. Leave that much room beside your content.
+  instead, `context.layout.sheetAsideWidth` wide (an `AppLayout` token from
+  `app_theme`). Leave that much room beside your content.
 - **Drags** on a list scroll it. Once it has been scrolled, the same drag never
   moves the sheet too.
 - **State is kept:** a sheet that is covered stays built, out of sight. A new

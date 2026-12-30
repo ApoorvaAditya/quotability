@@ -1,4 +1,5 @@
 import 'package:app_skeleton/src/skeleton_label.dart';
+import 'package:app_theme/app_theme.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -24,21 +25,20 @@ class Skeleton extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final opacities = context.opacities;
     final base = Color.alphaBlend(
-      scheme.onSurface.withValues(alpha: 0.10),
+      scheme.onSurface.withValues(alpha: opacities.placeholder),
       scheme.surface,
     );
     final highlight = Color.alphaBlend(
-      scheme.onSurface.withValues(alpha: 0.04),
+      scheme.onSurface.withValues(alpha: opacities.placeholderShine),
       scheme.surface,
     );
     final still = MediaQuery.disableAnimationsOf(context);
 
     // The controller is created and disposed by the hook; the effect runs or
     // stops the sweep as the reduced-motion setting changes.
-    final controller = useAnimationController(
-      duration: const Duration(milliseconds: 1500),
-    );
+    final controller = useAnimationController(duration: context.motion.shimmer);
     useEffect(() {
       if (still) {
         controller.stop();
@@ -110,16 +110,21 @@ class _SkeletonColor extends InheritedWidget {
 ///
 /// Sizes are checked in debug builds (and at compile time for `const`
 /// bones): dimensions are positive and finite, a line's width is a fraction
-/// of the space it is given.
+/// of the space it is given. What is left out comes from the theme: a line is
+/// `context.sizes.textLine` high with `context.radii.xs` corners, a box has
+/// `context.radii.sm` corners.
 class SkeletonBone extends StatelessWidget {
   /// A line of text: [widthFactor] of the available width (greater than 0,
-  /// at most 1), [height] tall.
-  const new line({double widthFactor = 1, this.height = 14, super.key})
+  /// at most 1), [height] tall (a line of body text when `null`).
+  const new line({double widthFactor = 1, this.height, super.key})
     : assert(widthFactor > 0 && widthFactor <= 1, 'widthFactor is in (0, 1]'),
-      assert(height > 0 && height < double.infinity, 'height is positive'),
+      assert(
+        height == null || height > 0 && height < double.infinity,
+        'height is positive',
+      ),
       widthFactor = widthFactor,
       width = null,
-      radius = 4;
+      radius = null;
 
   /// A circle (avatar, icon) of [diameter].
   const new circle({required double diameter, super.key})
@@ -132,15 +137,16 @@ class SkeletonBone extends StatelessWidget {
       widthFactor = null,
       radius = diameter / 2;
 
-  /// A rectangle (image, card) of [width] by [height] with rounded corners.
+  /// A rectangle (image, card) of [width] by [height] with rounded corners
+  /// ([radius], or the theme's small radius when `null`).
   const new box({
     required double this.width,
-    required this.height,
-    this.radius = 8,
+    required double this.height,
+    this.radius,
     super.key,
   }) : assert(width > 0 && width < double.infinity, 'width is positive'),
        assert(height > 0 && height < double.infinity, 'height is positive'),
-       assert(radius >= 0, 'radius is not negative'),
+       assert(radius == null || radius >= 0, 'radius is not negative'),
        widthFactor = null;
 
   /// Fraction of the available width, for lines.
@@ -149,11 +155,11 @@ class SkeletonBone extends StatelessWidget {
   /// Fixed width, for circles and boxes.
   final double? width;
 
-  /// Height.
-  final double height;
+  /// Height; the theme's line height for a line given none.
+  final double? height;
 
-  /// Corner radius.
-  final double radius;
+  /// Corner radius; the theme's for a line or a box given none.
+  final double? radius;
 
   @override
   Widget build(BuildContext context) {
@@ -164,9 +170,15 @@ class SkeletonBone extends StatelessWidget {
     final shape = DecoratedBox(
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(radius),
+        borderRadius: BorderRadius.circular(
+          radius ??
+              switch (widthFactor) {
+                null => context.radii.sm,
+                _ => context.radii.xs,
+              },
+        ),
       ),
-      child: SizedBox(width: width, height: height),
+      child: SizedBox(width: width, height: height ?? context.sizes.textLine),
     );
     final factor = widthFactor;
     return factor == null

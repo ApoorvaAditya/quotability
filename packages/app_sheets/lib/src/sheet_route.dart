@@ -1,6 +1,7 @@
 import 'package:app_sheets/src/sheet.dart';
 import 'package:app_sheets/src/sheet_kind.dart';
 import 'package:app_sheets/src/stand_aside.dart';
+import 'package:app_theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A page on a sheet that comes up over the one before, for a `Navigator` or a
@@ -35,9 +36,6 @@ class SheetPage<T> extends Page<T> {
 class SheetRoute<T> extends PageRoute<T> {
   /// Creates the route.
   new(SheetPage<T> page) : super(settings: page);
-
-  /// How long a sheet takes to come or go.
-  static const Duration duration = Duration(milliseconds: 420);
 
   // The curve of Apple's sheets.
   static const Curve _curve = Cubic(0.32, 0.72, 0, 1);
@@ -84,8 +82,11 @@ class SheetRoute<T> extends PageRoute<T> {
   @override
   String? get barrierLabel => null;
 
+  /// How long a sheet takes to come or go: `context.motion.sheet` of the
+  /// navigator's theme.
   @override
-  Duration get transitionDuration => duration;
+  Duration get transitionDuration =>
+      navigator?.context.motion.sheet ?? AppMotion.regular.sheet;
 
   /// Whether the sheet below has to get out of sight: a lower sheet on top
   /// would leave it visible. A [PageSheet] dims it instead.
@@ -136,6 +137,7 @@ class SheetRoute<T> extends PageRoute<T> {
                 // the tree play their entrance again when they come back.
                 PageSheet() ||
                 ResizableSheet() ||
+                // not-a-token: a share of the sheet's own height, not a size
                 null => _covered.isCompleted ? 1 : 0,
               },
         ),
@@ -173,7 +175,8 @@ class _Dim extends StatelessWidget {
           child: FadeTransition(
             opacity: shown,
             child: ModalBarrier(
-              color: Theme.of(context).colorScheme.scrim.withValues(alpha: 0.5),
+              color: Theme.of(context).colorScheme.scrim
+                  .withValues(alpha: context.opacities.scrim),
               dismissible: false,
             ),
           ),

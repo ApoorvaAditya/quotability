@@ -7,6 +7,7 @@ import 'package:quotability/features/quotes/domain/entities/quote.dart';
 import 'package:quotability/features/quotes/presentation/widgets/favorite_stamp.dart';
 import 'package:quotability/features/quotes/presentation/widgets/quote_row.dart';
 import 'package:quotability/features/quotes/presentation/widgets/redacted_text.dart';
+import 'package:quotability/theme/theme_context.dart';
 
 import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/pump_app.dart';
@@ -166,7 +167,7 @@ void main() {
     testWidgets('swells once when it changes', (tester) async {
       await pumpStar(tester, favorite: false);
       await pumpStar(tester, favorite: true);
-      await tester.pump(FavoriteStamp.duration ~/ 2);
+      await tester.pump(AppQuoteTokens.regular.stamp ~/ 2);
       expect(scale(tester), greaterThan(1.2));
       await tester.pumpAndSettle();
       expect(scale(tester), closeTo(1, 0.001));

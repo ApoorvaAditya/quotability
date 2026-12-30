@@ -25,6 +25,7 @@ Short records of the decisions this template is built on: what the situation was
 | 19 | [Paper and ink, with the colour from people](0019-paper-and-ink-with-colour-from-people.md) |
 | 20 | [A saved person is a set of names](0020-a-saved-person-is-a-set-of-names.md) |
 | 21 | [The deck is home](0021-the-deck-is-home.md) |
+| 22 | [Every design value is a theme token](0022-every-design-value-is-a-theme-token.md) |
 
 ## Adding one
 

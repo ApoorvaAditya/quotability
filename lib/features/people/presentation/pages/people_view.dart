@@ -126,6 +126,8 @@ class _Dot extends StatelessWidget {
   final Person person;
 
   @override
-  Widget build(BuildContext context) =>
-      CircleAvatar(radius: 12, backgroundColor: person.color.hue.color);
+  Widget build(BuildContext context) => CircleAvatar(
+    radius: context.quoteTokens.personDotRadius,
+    backgroundColor: person.color.hue.color,
+  );
 }

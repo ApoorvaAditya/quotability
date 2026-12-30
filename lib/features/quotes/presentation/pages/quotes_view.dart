@@ -128,7 +128,8 @@ class _List extends StatelessWidget {
             ),
             sliver: SliverList.separated(
               itemCount: quotes.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
+              separatorBuilder: (_, _) =>
+                  Divider(height: context.strokes.divider),
               itemBuilder: (context, index) {
                 final quote = quotes[index];
                 final bloc = context.read<QuotesBloc>();
@@ -183,8 +184,10 @@ class _SearchField extends HookWidget {
       decoration: InputDecoration(
         prefixIcon: Icon(AppIcons.search.of(context)),
         hintText: context.l10n.quotesSearchLabel,
-        border: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(AppRadii.pill)),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(context.quoteTokens.pillRadius),
+          ),
           borderSide: BorderSide.none,
         ),
       ),

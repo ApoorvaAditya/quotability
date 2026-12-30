@@ -5,6 +5,7 @@ import 'package:app_sheets/src/sheet_height.dart';
 import 'package:app_sheets/src/sheet_kind.dart';
 import 'package:app_sheets/src/sheet_texts.dart';
 import 'package:app_sheets/src/stand_aside.dart';
+import 'package:app_theme/app_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
@@ -12,19 +13,15 @@ import 'package:material_ui/material_ui.dart';
 
 /// What a page lies on: a sheet at the bottom of narrow windows, a panel
 /// at the side of wide ones.
+///
+/// Its measures are design tokens: the panel is
+/// `context.layout.sheetAsideWidth` wide (with the space around it), the top
+/// `context.sizes.sheetGrip` is room for what the sheet is dragged by (nothing
+/// may scroll there: a cover over it would also cut off buttons that grow),
+/// and [SheetHeight.peek] is `context.sizes.sheetPeek` high.
 class AppSheet extends StatelessWidget {
   /// Creates the sheet.
   const new({required this.kind, required this.child, super.key});
-
-  /// Width of the panel, with the space around it.
-  static const double asideWidth = 432;
-
-  /// Room at the top for what the sheet is dragged by. Nothing may scroll
-  /// there: a cover over it would also cut off buttons that grow.
-  static const double handleHeight = 20;
-
-  /// How many pixels [SheetHeight.peek] covers.
-  static const double peekHeight = 188;
 
   /// What it is for.
   final SheetKind kind;
@@ -41,10 +38,10 @@ class AppSheet extends StatelessWidget {
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: SizedBox(
-        width: asideWidth,
+        width: context.layout.sheetAsideWidth,
         height: double.infinity,
         child: SafeArea(
-          minimum: const EdgeInsets.all(16),
+          minimum: EdgeInsets.all(context.spacing.md),
           child: _Panel(
             child: _WhenOnTop(isOnTop: isOnTop, child: child),
           ),
@@ -59,13 +56,14 @@ class _BottomSheet extends HookWidget {
   const new({required this.kind, required this.isOnTop, required this.child});
 
   /// Part of the height that [SheetHeight.half] covers.
+  // not-a-token: a share of the screen's height, not a size
   static const double _halfFraction = 0.5;
 
+  // not-a-token: a share of the screen's height, not a size
   static const double _fullFraction = 0.86;
 
-  static const double _margin = 8;
-
   /// Two heights closer to each other than this are one.
+  // not-a-token: when two stops count as one, not something anyone sees
   static const double _sameHeight = 48;
 
   final SheetKind kind;
@@ -95,6 +93,7 @@ class _BottomSheet extends HookWidget {
     final screen = MediaQuery.sizeOf(context).height;
     final page = useState<double?>(null);
     final full = min(screen * _fullFraction, page.value ?? double.infinity);
+    final peekHeight = context.sizes.sheetPeek;
     // The height at which a low page is all in sight. It keeps the one it has,
     // so that the sheet does not count as moved.
     final raised = useRef(start);
@@ -102,13 +101,13 @@ class _BottomSheet extends HookWidget {
       PageSheet() => const [SheetHeight.full],
       ResizableSheet() when full > screen * _halfFraction + _sameHeight =>
         SheetHeight.values,
-      ResizableSheet() when full > AppSheet.peekHeight + _sameHeight => [
+      ResizableSheet() when full > peekHeight + _sameHeight => [
         SheetHeight.peek,
         raised.value,
       ],
       ResizableSheet() => [raised.value],
     };
-    final peek = min(AppSheet.peekHeight, full * 0.75);
+    final peek = min(peekHeight, full * 0.75);
     void moveTo(SheetHeight height, {bool animate = true}) =>
         controller.snapToState(
           _stateOf(stops.contains(height) ? height : stops.last),
@@ -124,7 +123,7 @@ class _BottomSheet extends HookWidget {
       });
       return null;
     }, [page.value]);
-    final low = min(screen * _halfFraction, full + _margin);
+    final low = min(screen * _halfFraction, full + context.spacing.sm);
     final wasCovered = useRef(false);
     useEffect(() {
       if (!isOnTop) {
@@ -277,6 +276,7 @@ class _SheetDrags extends HookWidget {
   const new({required this.height, required this.child});
 
   /// How far a finger moves before the package decides.
+  // not-a-token: how far a drag goes before it counts, not a size
   static const double _undecided = 10;
 
   final SheetHeight height;
@@ -385,7 +385,7 @@ class _OnScreen extends StatelessWidget {
         child: SizedBox(
           // The sheet gets wider when it is full. Its text must not wrap
           // in other places because of that.
-          width: MediaQuery.sizeOf(context).width - 2 * _BottomSheet._margin,
+          width: MediaQuery.sizeOf(context).width - 2 * context.spacing.sm,
           child: child,
         ),
       ),
@@ -456,7 +456,7 @@ class _Grabber extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IgnorePointer(
     child: SizedBox(
-      height: AppSheet.handleHeight,
+      height: context.sizes.sheetGrip,
       child: Center(
         child: DecoratedBox(
           decoration: ShapeDecoration(
@@ -465,7 +465,10 @@ class _Grabber extends StatelessWidget {
                 ? Theme.of(context).colorScheme.primary
                 : Theme.of(context).colorScheme.outline,
           ),
-          child: const SizedBox(width: 36, height: 5),
+          child: SizedBox(
+            width: context.sizes.sheetHandleWidth,
+            height: context.sizes.sheetHandleThickness,
+          ),
         ),
       ),
     ),
@@ -482,8 +485,8 @@ class _Panel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     color: Theme.of(context).colorScheme.surfaceContainerLow,
-    shape: const RoundedSuperellipseBorder(
-      borderRadius: BorderRadius.all(Radius.circular(28)),
+    shape: RoundedSuperellipseBorder(
+      borderRadius: BorderRadius.all(Radius.circular(context.radii.sheet)),
     ),
     clipBehavior: Clip.antiAlias,
     child: child,

@@ -42,7 +42,8 @@ class AddQuoteView extends StatelessWidget {
   static final CalendarDate earliest = CalendarDate.of(DateTime(1900));
 
   /// How fast an upward swipe must be to save, in logical pixels a second.
-  static const double saveSwipeVelocity = 600;
+  static const double saveSwipeVelocity =
+      600; // not-a-token: a swipe speed that saves, not a look
 
   @override
   Widget build(BuildContext context) {
@@ -373,7 +374,8 @@ class _LineEditor extends HookWidget {
                   textInputAction: TextInputAction.next,
                   textCapitalization: TextCapitalization.sentences,
                   style: quoteTextStyle(
-                    size: QuoteSizes.forLength(turn.words.length),
+                    tokens: context.quoteTokens,
+                    size: context.quoteTokens.textFor(turn.words.length),
                     color: context.colorScheme.onSurface,
                     verbStyle: verbStyle,
                   ),

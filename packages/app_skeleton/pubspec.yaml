@@ -11,6 +11,8 @@ environment:
 dependencies:
   app_core:
     path: ../app_core
+  app_theme:
+    path: ../app_theme
   flutter:
     sdk: flutter
   flutter_hooks: ^0.21.4
