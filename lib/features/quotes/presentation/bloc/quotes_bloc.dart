@@ -74,9 +74,7 @@ class QuotesBloc extends Bloc<QuotesEvent, QuotesState> {
     Quote quote,
     Emitter<QuotesState> emit,
   ) async {
-    final result = await _updateQuote(
-      quote.copyWith(isFavorite: !quote.isFavorite),
-    );
+    final result = await _updateQuote(quote.toggledFavorite());
     _afterChange(
       result.map(
         (updated) => [

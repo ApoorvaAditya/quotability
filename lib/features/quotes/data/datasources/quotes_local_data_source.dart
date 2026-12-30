@@ -5,7 +5,7 @@ import 'package:quotability/features/quotes/data/models/quote_model.dart';
 
 /// What is stored: the quotes that could be read, and how many entries could
 /// not be understood (they are kept on disk, but not shown).
-typedef StoredQuotes = ({List<QuoteModel> models, int unreadable});
+typedef StoredQuotes = StoredModels<QuoteModel>;
 
 /// Local storage contract for [QuoteModel]s, one entry per quote. Never
 /// throws: every problem is a [StorageFailure].

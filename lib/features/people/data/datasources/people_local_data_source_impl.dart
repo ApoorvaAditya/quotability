@@ -17,20 +17,8 @@ final class PeopleLocalDataSourceImpl implements PeopleLocalDataSource {
   final KeyValueStorage _storage;
 
   @override
-  Future<Either<StorageFailure, StoredPeople>> getPeople() async =>
-      (await _storage.readAll()).map((entries) {
-        final decoded = [
-          for (final raw in entries.values)
-            decodeJsonModel(raw, PersonModel.fromJson),
-        ];
-        return (
-          models: [
-            for (final model in decoded)
-              if (model case Some(:final value)) value,
-          ],
-          unreadable: decoded.where((model) => model.isNone()).length,
-        );
-      });
+  Future<Either<StorageFailure, StoredPeople>> getPeople() =>
+      _storage.readJsonModels(PersonModel.fromJson);
 
   @override
   Future<Either<StorageFailure, Unit>> savePerson(PersonModel model) =>

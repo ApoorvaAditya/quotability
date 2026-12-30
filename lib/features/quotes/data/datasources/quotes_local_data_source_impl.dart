@@ -17,20 +17,8 @@ final class QuotesLocalDataSourceImpl implements QuotesLocalDataSource {
   final KeyValueStorage _storage;
 
   @override
-  Future<Either<StorageFailure, StoredQuotes>> getQuotes() async =>
-      (await _storage.readAll()).map((entries) {
-        final decoded = [
-          for (final raw in entries.values)
-            decodeJsonModel(raw, QuoteModel.fromJson),
-        ];
-        return (
-          models: [
-            for (final model in decoded)
-              if (model case Some(:final value)) value,
-          ],
-          unreadable: decoded.where((model) => model.isNone()).length,
-        );
-      });
+  Future<Either<StorageFailure, StoredQuotes>> getQuotes() =>
+      _storage.readJsonModels(QuoteModel.fromJson);
 
   @override
   Future<Either<StorageFailure, Unit>> saveQuote(QuoteModel model) =>

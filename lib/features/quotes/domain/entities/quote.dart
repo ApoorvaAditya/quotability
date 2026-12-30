@@ -40,6 +40,10 @@ abstract class Quote with _$Quote {
         for (final tag in tags) tag.value,
       ].any((text) => query.finds(SearchText.of(text)));
 
+  /// This quote, marked as a favourite if it was not one, and unmarked if it
+  /// was.
+  Quote toggledFavorite() => copyWith(isFavorite: !isFavorite);
+
   /// Newest first: by the day it was said on, then by when it was saved.
   static int newestFirst(Quote a, Quote b) =>
       switch (b.saidOn.compareTo(a.saidOn)) {

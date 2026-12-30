@@ -22,3 +22,16 @@ abstract class PersonName with _$PersonName {
   static Either<ValueFailure<String>, PersonName> create(String input) =>
       boundedText(input, maxLength: maxLength).map(PersonName._internal);
 }
+
+/// Names offered or shown together.
+extension DistinctPersonNames on Iterable<PersonName> {
+  /// Each name once, in order. Names that differ only in case, accents or
+  /// spacing count as the same name (see [SearchText]).
+  List<PersonName> distinct() {
+    final seen = <SearchText>{};
+    return [
+      for (final name in this)
+        if (seen.add(SearchText.of(name.value))) name,
+    ];
+  }
+}

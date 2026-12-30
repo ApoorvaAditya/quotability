@@ -1,6 +1,7 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:quotability/features/quotes/domain/value_objects/bounded_text.dart';
 import 'package:quotability/features/quotes/domain/value_objects/person_name.dart';
 import 'package:quotability/features/quotes/domain/value_objects/quote_words.dart';
 import 'package:quotability/features/quotes/domain/value_objects/speech_verb.dart';
@@ -32,3 +33,21 @@ abstract class Turn with _$Turn {
   bool matches(SearchText query) =>
       searchableText.any((text) => query.finds(SearchText.of(text)));
 }
+
+/// The turn made of these raw parts, or `None` when any part is not valid.
+/// A part that is `None` was left out.
+Option<Turn> parseTurn({
+  required String words,
+  required Option<String> speaker,
+  required Option<String> verb,
+  required Option<String> saidTo,
+}) => QuoteWords.create(words).toOption().flatMap(
+  (words) => optionalPart(speaker, PersonName.create).flatMap(
+    (speaker) => optionalPart(verb, SpeechVerb.create).flatMap(
+      (verb) => optionalPart(saidTo, PersonName.create).map(
+        (saidTo) =>
+            Turn(words: words, speaker: speaker, verb: verb, saidTo: saidTo),
+      ),
+    ),
+  ),
+);

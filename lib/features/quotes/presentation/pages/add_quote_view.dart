@@ -350,14 +350,10 @@ class _LineEditor extends HookWidget {
     ];
     final typedName = PersonName.create(turn.speaker).toOption();
     // Who spoke lately first, then the other saved people.
-    final seen = <String>{};
     final offered = [
-      for (final name in [
-        ...recentSpeakers,
-        for (final person in people.people) person.name,
-      ])
-        if (seen.add(SearchText.of(name.value).folded)) name,
-    ].take(maxOffered).toList();
+      ...recentSpeakers,
+      for (final person in people.people) person.name,
+    ].distinct().take(maxOffered).toList();
     final typedNameIsNew =
         speakerKey.isNotEmpty &&
         !offered.any((name) => SearchText.of(name.value).folded == speakerKey);

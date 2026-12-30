@@ -55,9 +55,7 @@ class QuotePageBloc extends Bloc<QuotePageEvent, QuotePageState> {
 
   Future<void> _toggle(Quote quote, Emitter<QuotePageState> emit) async {
     if (state case final QuotePageReady ready) {
-      final result = await _updateQuote(
-        quote.copyWith(isFavorite: !quote.isFavorite),
-      );
+      final result = await _updateQuote(quote.toggledFavorite());
       emit(
         result.match(
           (failure) => ready.copyWith(problem: Some(failure)),

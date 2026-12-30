@@ -20,13 +20,11 @@ class GetRecentSpeakers
 
   @override
   Future<Either<QuotesFailure, List<PersonName>>> call(NoParams params) async =>
-      (await _repository.getQuotes()).map((quotes) {
-        final seen = <String>{};
-        return [
+      (await _repository.getQuotes()).map(
+        (quotes) => [
           for (final quote in quotes)
             for (final turn in quote.turns.items)
-              if (turn.speaker case Some(:final value))
-                if (seen.add(SearchText.of(value.value).folded)) value,
-        ].take(limit).toList();
-      });
+              if (turn.speaker case Some(:final value)) value,
+        ].distinct().take(limit).toList(),
+      );
 }
